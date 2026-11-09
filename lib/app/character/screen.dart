@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:myaniapp/common/cached_image.dart';
 import 'package:myaniapp/common/hiding_floating_button.dart';
+import 'package:myaniapp/common/html_render.dart';
 import 'package:myaniapp/common/image_viewer.dart';
 import 'package:myaniapp/common/ink_well_image.dart';
 import 'package:myaniapp/common/list_setting_button.dart';
@@ -224,11 +225,11 @@ class CharacterScreen extends HookConsumerWidget {
                                 ],
                               ),
                               if (metadata != null)
-                                MarkdownWidget.body(
+                                HTMLWidget.body(
                                   data: metadata,
                                   padding: const EdgeInsets.all(0),
                                 ),
-                              MarkdownWidget.body(
+                              HTMLWidget.body(
                                 data: description ?? "*No Description*",
                                 selectable: true,
                                 padding: const EdgeInsets.symmetric(

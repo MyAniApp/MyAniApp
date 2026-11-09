@@ -1,7 +1,7 @@
 query Review($id: Int) {
     Review(id: $id) {
         ...ReviewFragment
-        body
+        body(asHtml: true)
         userRating
         score
         createdAt

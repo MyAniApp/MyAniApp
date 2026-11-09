@@ -291,7 +291,12 @@ const fragmentDefinitionThreadComment = FragmentDefinitionNode(
       FieldNode(
         name: NameNode(value: 'comment'),
         alias: null,
-        arguments: [],
+        arguments: [
+          ArgumentNode(
+            name: NameNode(value: 'asHtml'),
+            value: BooleanValueNode(value: true),
+          ),
+        ],
         directives: [],
         selectionSet: null,
       ),

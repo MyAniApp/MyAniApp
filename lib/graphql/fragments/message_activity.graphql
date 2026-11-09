@@ -3,7 +3,7 @@
 fragment MessageActivity on MessageActivity {
   id
   type
-  message
+  message(asHtml: true)
   replyCount
   isPrivate
   isLocked

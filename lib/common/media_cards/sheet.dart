@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:myaniapp/common/cached_image.dart';
+import 'package:myaniapp/common/html_render.dart';
 import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/constants.dart';
 import 'package:myaniapp/extensions.dart';
@@ -74,7 +75,7 @@ class MediaSheet extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           ?leading,
-          MarkdownWidget.body(
+          HTMLWidget.body(
             data: media.description ?? "*No Description*",
             padding: const EdgeInsets.all(0),
             selectable: true,

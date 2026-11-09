@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:myaniapp/common/cached_image.dart';
+import 'package:myaniapp/common/html_render.dart';
 import 'package:myaniapp/common/image_viewer.dart';
 import 'package:myaniapp/common/ink_well_image.dart';
 import 'package:myaniapp/common/invisible_expanded_title.dart';
@@ -168,10 +169,7 @@ class ReviewScreen extends HookConsumerWidget {
                 )
               else
                 SliverToBoxAdapter(
-                  child: MarkdownWidget.body(
-                    data: data.body!,
-                    selectable: true,
-                  ),
+                  child: HTMLWidget.body(data: data.body!, selectable: true),
                 ),
               if (data != null)
                 SliverToBoxAdapter(

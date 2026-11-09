@@ -424,7 +424,12 @@ const documentNodeQueryUser = DocumentNode(
                 FieldNode(
                   name: NameNode(value: 'about'),
                   alias: null,
-                  arguments: [],
+                  arguments: [
+                    ArgumentNode(
+                      name: NameNode(value: 'asHtml'),
+                      value: BooleanValueNode(value: true),
+                    ),
+                  ],
                   directives: [],
                   selectionSet: null,
                 ),

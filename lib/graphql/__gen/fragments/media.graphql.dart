@@ -353,7 +353,7 @@ const fragmentDefinitionMediaFragment = FragmentDefinitionNode(
         arguments: [
           ArgumentNode(
             name: NameNode(value: 'asHtml'),
-            value: BooleanValueNode(value: false),
+            value: BooleanValueNode(value: true),
           ),
         ],
         directives: [],

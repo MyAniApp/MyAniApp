@@ -328,7 +328,12 @@ const documentNodeQueryCharacter = DocumentNode(
                 FieldNode(
                   name: NameNode(value: 'description'),
                   alias: null,
-                  arguments: [],
+                  arguments: [
+                    ArgumentNode(
+                      name: NameNode(value: 'asHtml'),
+                      value: BooleanValueNode(value: true),
+                    ),
+                  ],
                   directives: [],
                   selectionSet: null,
                 ),

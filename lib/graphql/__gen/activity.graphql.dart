@@ -475,7 +475,12 @@ const documentNodeQueryActivity = DocumentNode(
                       FieldNode(
                         name: NameNode(value: 'text'),
                         alias: null,
-                        arguments: [],
+                        arguments: [
+                          ArgumentNode(
+                            name: NameNode(value: 'asHtml'),
+                            value: BooleanValueNode(value: true),
+                          ),
+                        ],
                         directives: [],
                         selectionSet: null,
                       ),

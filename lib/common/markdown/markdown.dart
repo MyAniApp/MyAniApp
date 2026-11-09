@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import "package:markdown/markdown.dart" as md2;
+import 'package:myaniapp/common/html_render.dart';
 import 'package:myaniapp/common/markdown/generator/center.dart';
 import 'package:myaniapp/common/markdown/generator/image.dart';
 import 'package:myaniapp/common/markdown/generator/spoiler.dart';
 import 'package:myaniapp/common/markdown/syntax/center.dart';
 import 'package:myaniapp/common/markdown/syntax/heading.dart';
-import 'package:flutter_markdown_plus/flutter_markdown_plus.dart' as md3;
 import 'package:myaniapp/common/markdown/syntax/html.dart';
 import 'package:myaniapp/common/markdown/syntax/user_mention.dart';
 import 'package:myaniapp/routes.dart';
@@ -26,93 +26,93 @@ String stripHTML(String data) {
   // .replaceAll(removeFromMarkdown, "");
 }
 
-md2.ExtensionSet extensionSet = md2.ExtensionSet(
-  List<md2.BlockSyntax>.unmodifiable(<md2.BlockSyntax>[
-    const md2.TableSyntax(),
-    const md2.UnorderedListWithCheckboxSyntax(),
-    const md2.OrderedListWithCheckboxSyntax(),
-    const md2.FootnoteDefSyntax(),
-  ]),
-  List<md2.InlineSyntax>.unmodifiable(<md2.InlineSyntax>[
-    // md2.InlineHtmlSyntax(),
-    md2.StrikethroughSyntax(),
-    md2.AutolinkExtensionSyntax(),
-  ]),
-);
+// md2.ExtensionSet extensionSet = md2.ExtensionSet(
+//   List<md2.BlockSyntax>.unmodifiable(<md2.BlockSyntax>[
+//     const md2.TableSyntax(),
+//     const md2.UnorderedListWithCheckboxSyntax(),
+//     const md2.OrderedListWithCheckboxSyntax(),
+//     const md2.FootnoteDefSyntax(),
+//   ]),
+//   List<md2.InlineSyntax>.unmodifiable(<md2.InlineSyntax>[
+//     // md2.InlineHtmlSyntax(),
+//     md2.StrikethroughSyntax(),
+//     md2.AutolinkExtensionSyntax(),
+//   ]),
+// );
 
-({
-  md2.ExtensionSet extensionSet,
-  List<md2.InlineSyntax> inlineSynyax,
-  List<md2.InlineSyntax> inlineSyntaxNoHtml,
-  List<md2.BlockSyntax> blockSyntax,
-  Map<String, md3.MarkdownElementBuilder> builders,
-})
-markdownConfig = (
-  extensionSet: md2.ExtensionSet(
-    List<md2.BlockSyntax>.unmodifiable(<md2.BlockSyntax>[
-      const md2.TableSyntax(),
-      const md2.UnorderedListWithCheckboxSyntax(),
-      const md2.OrderedListWithCheckboxSyntax(),
-      const md2.FootnoteDefSyntax(),
-    ]),
-    List<md2.InlineSyntax>.unmodifiable(<md2.InlineSyntax>[
-      // md2.InlineHtmlSyntax(),
-      md2.StrikethroughSyntax(),
-      md2.AutolinkExtensionSyntax(),
-      md2.LinkSyntax(),
-    ]),
-  ),
-  inlineSynyax: [
-    SpoilerSyntax(),
-    HTMLInlineSynyax(),
-    CenterInlineSyntax(),
-    AnilistImageSyntax(),
-    // EmbedMediaCardSyntax(),
-    UserMentionSyntax(),
-    md2.EmailAutolinkSyntax(),
-    md2.AutolinkSyntax(),
-    md2.LineBreakSyntax(),
-    md2.EmphasisSyntax.asterisk(),
-    md2.EmphasisSyntax.underscore(),
-    md2.CodeSyntax(),
-    md2.ImageSyntax(),
-    md2.SoftLineBreakSyntax(),
-  ],
-  inlineSyntaxNoHtml: [
-    SpoilerSyntax(),
-    CenterInlineSyntax(),
-    AnilistImageSyntax(),
-    // EmbedMediaCardSyntax(),
-    UserMentionSyntax(),
-    md2.EmailAutolinkSyntax(),
-    md2.AutolinkSyntax(),
-    md2.LineBreakSyntax(),
-    md2.EmphasisSyntax.asterisk(),
-    md2.EmphasisSyntax.underscore(),
-    md2.CodeSyntax(),
-    md2.ImageSyntax(),
-    md2.SoftLineBreakSyntax(),
-  ],
-  blockSyntax: [
-    CustomHeaderSyntax(),
-    // HTMLBlockSyntax(),
-    const md2.EmptyBlockSyntax(),
-    const md2.SetextHeaderSyntax(),
-    const md2.HeaderSyntax(),
-    const md2.CodeBlockSyntax(),
-    const md2.BlockquoteSyntax(),
-    const md2.HorizontalRuleSyntax(),
-    const md2.UnorderedListSyntax(),
-    const md2.OrderedListSyntax(),
-    const md2.LinkReferenceDefinitionSyntax(),
-    const md2.ParagraphSyntax(),
-  ],
-  builders: {
-    'center': CenterNode(),
-    'spoiler': SpoilerBuilder(),
-    'img': ImageBuilder(),
-  },
-);
+// ({
+//   md2.ExtensionSet extensionSet,
+//   List<md2.InlineSyntax> inlineSynyax,
+//   List<md2.InlineSyntax> inlineSyntaxNoHtml,
+//   List<md2.BlockSyntax> blockSyntax,
+//   Map<String, md3.MarkdownElementBuilder> builders,
+// })
+// markdownConfig = (
+//   extensionSet: md2.ExtensionSet(
+//     List<md2.BlockSyntax>.unmodifiable(<md2.BlockSyntax>[
+//       const md2.TableSyntax(),
+//       const md2.UnorderedListWithCheckboxSyntax(),
+//       const md2.OrderedListWithCheckboxSyntax(),
+//       const md2.FootnoteDefSyntax(),
+//     ]),
+//     List<md2.InlineSyntax>.unmodifiable(<md2.InlineSyntax>[
+//       // md2.InlineHtmlSyntax(),
+//       md2.StrikethroughSyntax(),
+//       md2.AutolinkExtensionSyntax(),
+//       md2.LinkSyntax(),
+//     ]),
+//   ),
+//   inlineSynyax: [
+//     SpoilerSyntax(),
+//     HTMLInlineSynyax(),
+//     CenterInlineSyntax(),
+//     AnilistImageSyntax(),
+//     // EmbedMediaCardSyntax(),
+//     UserMentionSyntax(),
+//     md2.EmailAutolinkSyntax(),
+//     md2.AutolinkSyntax(),
+//     md2.LineBreakSyntax(),
+//     md2.EmphasisSyntax.asterisk(),
+//     md2.EmphasisSyntax.underscore(),
+//     md2.CodeSyntax(),
+//     md2.ImageSyntax(),
+//     md2.SoftLineBreakSyntax(),
+//   ],
+//   inlineSyntaxNoHtml: [
+//     SpoilerSyntax(),
+//     CenterInlineSyntax(),
+//     AnilistImageSyntax(),
+//     // EmbedMediaCardSyntax(),
+//     UserMentionSyntax(),
+//     md2.EmailAutolinkSyntax(),
+//     md2.AutolinkSyntax(),
+//     md2.LineBreakSyntax(),
+//     md2.EmphasisSyntax.asterisk(),
+//     md2.EmphasisSyntax.underscore(),
+//     md2.CodeSyntax(),
+//     md2.ImageSyntax(),
+//     md2.SoftLineBreakSyntax(),
+//   ],
+//   blockSyntax: [
+//     CustomHeaderSyntax(),
+//     // HTMLBlockSyntax(),
+//     const md2.EmptyBlockSyntax(),
+//     const md2.SetextHeaderSyntax(),
+//     const md2.HeaderSyntax(),
+//     const md2.CodeBlockSyntax(),
+//     const md2.BlockquoteSyntax(),
+//     const md2.HorizontalRuleSyntax(),
+//     const md2.UnorderedListSyntax(),
+//     const md2.OrderedListSyntax(),
+//     const md2.LinkReferenceDefinitionSyntax(),
+//     const md2.ParagraphSyntax(),
+//   ],
+//   builders: {
+//     'center': CenterNode(),
+//     'spoiler': SpoilerBuilder(),
+//     'img': ImageBuilder(),
+//   },
+// );
 
 class MarkdownWidget extends StatelessWidget {
   const MarkdownWidget({
@@ -141,51 +141,52 @@ class MarkdownWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final markdownStylesheet = md3.MarkdownStyleSheet.fromTheme(
-      Theme.of(context),
-    );
+    return HTMLWidget(data: data);
+    // final markdownStylesheet = md3.MarkdownStyleSheet.fromTheme(
+    //   Theme.of(context),
+    // );
 
-    // wrap error most likely from html parsing...
-    if (body) {
-      return MarkdownErrorBoundary(
-        fallback: () => SizedBox(),
-        child: Padding(
-          padding: padding,
-          child: md3.MarkdownBody(
-            data: data,
-            selectable: selectable ?? false,
-            shrinkWrap: shrinkWrap ?? false,
-            styleSheet: markdownStylesheet,
-            extensionSet: markdownConfig.extensionSet,
-            inlineSyntaxes: markdownConfig.inlineSynyax,
-            blockSyntaxes: markdownConfig.blockSyntax,
-            builders: markdownConfig.builders,
-            withDefaultBlockSyntaxes: false,
-            withDefaultInlineSyntaxes: false,
-            onTapLink: (text, href, title) =>
-                onTapLink(context, text, href, title),
-          ),
-        ),
-      );
-    }
-    return MarkdownErrorBoundary(
-      fallback: () => SizedBox(),
-      child: md3.Markdown(
-        data: data,
-        selectable: selectable ?? false,
-        shrinkWrap: shrinkWrap ?? false,
-        padding: padding,
-        noScroll: body,
-        styleSheet: markdownStylesheet,
-        extensionSet: markdownConfig.extensionSet,
-        inlineSyntaxes: markdownConfig.inlineSynyax,
-        blockSyntaxes: markdownConfig.blockSyntax,
-        builders: markdownConfig.builders,
-        withDefaultBlockSyntaxes: false,
-        withDefaultInlineSyntaxes: false,
-        onTapLink: (text, href, title) => onTapLink(context, text, href, title),
-      ),
-    );
+    // // wrap error most likely from html parsing...
+    // if (body) {
+    //   return MarkdownErrorBoundary(
+    //     fallback: () => SizedBox(),
+    //     child: Padding(
+    //       padding: padding,
+    //       child: md3.MarkdownBody(
+    //         data: data,
+    //         selectable: selectable ?? false,
+    //         shrinkWrap: shrinkWrap ?? false,
+    //         styleSheet: markdownStylesheet,
+    //         extensionSet: markdownConfig.extensionSet,
+    //         inlineSyntaxes: markdownConfig.inlineSynyax,
+    //         blockSyntaxes: markdownConfig.blockSyntax,
+    //         builders: markdownConfig.builders,
+    //         withDefaultBlockSyntaxes: false,
+    //         withDefaultInlineSyntaxes: false,
+    //         onTapLink: (text, href, title) =>
+    //             onTapLink(context, text, href, title),
+    //       ),
+    //     ),
+    //   );
+    // }
+    // return MarkdownErrorBoundary(
+    //   fallback: () => SizedBox(),
+    //   child: md3.Markdown(
+    //     data: data,
+    //     selectable: selectable ?? false,
+    //     shrinkWrap: shrinkWrap ?? false,
+    //     padding: padding,
+    //     noScroll: body,
+    //     styleSheet: markdownStylesheet,
+    //     extensionSet: markdownConfig.extensionSet,
+    //     inlineSyntaxes: markdownConfig.inlineSynyax,
+    //     blockSyntaxes: markdownConfig.blockSyntax,
+    //     builders: markdownConfig.builders,
+    //     withDefaultBlockSyntaxes: false,
+    //     withDefaultInlineSyntaxes: false,
+    //     onTapLink: (text, href, title) => onTapLink(context, text, href, title),
+    //   ),
+    // );
   }
 
   void onTapLink(

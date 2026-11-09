@@ -1,7 +1,7 @@
 query Character($id: Int, $page: Int, $onList: Boolean) {
     Character(id: $id) {
         ...CharacterFragment
-        description
+        description(asHtml: true)
         gender
         age
         bloodType

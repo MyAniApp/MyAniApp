@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:myaniapp/common/cached_image.dart';
 import 'package:myaniapp/common/comment.dart';
 import 'package:myaniapp/common/dialogs/confirmation.dart';
+import 'package:myaniapp/common/html_render.dart';
 import 'package:myaniapp/common/ink_well_image.dart';
 import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/common/media_cards/grid_card.dart';
@@ -164,7 +165,7 @@ class ActivityCard extends StatelessWidget {
           username: a.user!.name,
           createdAt: a.createdAt,
           footer: footer,
-          body: MarkdownWidget.body(data: a.text!, selectable: !hasTap),
+          body: HTMLWidget.body(data: a.text!, selectable: !hasTap),
         ),
       );
     } else if (activity is Fragment$MessageActivity) {
@@ -176,7 +177,7 @@ class ActivityCard extends StatelessWidget {
           avatar: a.messenger!.avatar!.large!,
           username: a.messenger!.name,
           createdAt: a.createdAt,
-          body: MarkdownWidget.body(data: a.message!, selectable: true),
+          body: HTMLWidget.body(data: a.message!, selectable: true),
           footer: footer,
           collapsible: false,
           onTap: hasTap

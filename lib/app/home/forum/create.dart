@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:myaniapp/app/home/forum/screen.dart';
 import 'package:myaniapp/common/cached_image.dart';
 import 'package:myaniapp/common/comment.dart';
+import 'package:myaniapp/common/html_render.dart';
 import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/common/markdown_editor.dart';
 import 'package:myaniapp/constants.dart';
@@ -218,7 +219,7 @@ class _ThreadPreview extends StatelessWidget {
           avatar:
               mockThread?.user?.avatar?.large ??
               'https://s4.anilist.co/file/anilistcdn/user/avatar/large/default.png',
-          body: MarkdownWidget.body(data: mockThread!.body!),
+          body: HTMLWidget.body(data: mockThread!.body!),
           collapsible: false,
           createdAt:
               mockThread?.createdAt ?? DateTime.now().millisecondsSinceEpoch,

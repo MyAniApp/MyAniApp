@@ -2,7 +2,8 @@
 // import 'package:flutter_hooks/flutter_hooks.dart';
 // import 'package:flutter_riverpod/flutter_riverpod.dart';
 // import 'package:go_router/go_router.dart';
-// import 'package:markdown/markdown.dart' as m;
+import 'package:markdown/markdown.dart' as m;
+
 // import 'package:markdown_widget/markdown_widget.dart' as md;
 // import 'package:myaniapp/common/cached_image.dart';
 // import 'package:myaniapp/common/gql_widget.dart';
@@ -24,24 +25,24 @@
 //       MediaCardNode(e.attributes, config.p, config.a),
 // );
 
-// class EmbedMediaCardSyntax extends m.InlineSyntax {
-//   EmbedMediaCardSyntax()
-//       : super(r"https:\/\/anilist\.co\/(?:anime|manga)\/(\d+)\/.*?(?:\/|\s)");
+class EmbedMediaCardSyntax extends m.InlineSyntax {
+  EmbedMediaCardSyntax()
+    : super(r"https:\/\/anilist\.co\/(?:anime|manga)\/(\d+)\/.*?(?:\/|\s)");
 
-//   @override
-//   bool onMatch(m.InlineParser parser, Match match) {
-//     var mediaId = match.group(1);
+  @override
+  bool onMatch(m.InlineParser parser, Match match) {
+    var mediaId = match.group(1);
 
-//     if (mediaId != null && int.tryParse(mediaId) != null) {
-//       m.Element el = m.Element("mediaCard", []);
-//       el.attributes["id"] = mediaId;
-//       el.attributes["href"] = match.input.substring(match.start, match.end);
-//       parser.addNode(el);
-//     }
+    if (mediaId != null && int.tryParse(mediaId) != null) {
+      m.Element el = m.Element("mediaCard", []);
+      el.attributes["id"] = mediaId;
+      el.attributes["href"] = match.input.substring(match.start, match.end);
+      parser.addNode(el);
+    }
 
-//     return true;
-//   }
-// }
+    return true;
+  }
+}
 
 // class MediaCardNode extends md.ElementNode {
 //   final Map<String, String> attributes;

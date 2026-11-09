@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:myaniapp/app/user/favorites.screen.dart';
+import 'package:myaniapp/common/html_render.dart';
 import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/common/media_cards/grid_card.dart';
 import 'package:myaniapp/common/media_cards/sheet.dart';
@@ -31,7 +32,7 @@ class UserInfoTab extends StatelessWidget {
               ),
               borderRadius: imageRadius,
             ),
-            child: MarkdownWidget(
+            child: HTMLWidget(
               data: user.about!,
               padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
               shrinkWrap: true,

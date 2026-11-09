@@ -5,6 +5,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:myaniapp/app/home/forum/screen.dart';
 import 'package:myaniapp/common/comment.dart';
 import 'package:myaniapp/common/hiding_floating_button.dart';
+import 'package:myaniapp/common/html_render.dart';
 import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/common/markdown_editor.dart';
 import 'package:myaniapp/common/pagination.dart';
@@ -97,11 +98,12 @@ class ThreadScreen extends HookConsumerWidget {
                   body: Show(
                     when: threadData != null,
                     fallback: const SizedBox(height: 150),
-                    child: () => MarkdownWidget.body(
-                      data: threadData!.body!,
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      selectable: true,
-                    ),
+                    child: () => HTMLWidget.body(data: threadData!.body!),
+                    // child: () => MarkdownWidget.body(
+                    //   data: threadData!.body!,
+                    //   padding: const EdgeInsets.symmetric(horizontal: 8),
+                    //   selectable: true,
+                    // ),
                   ),
                   footer: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 8),
@@ -221,7 +223,7 @@ class ThreadScreen extends HookConsumerWidget {
                             (threadData ?? placeholder)!.user!.avatar!.large!,
                         username: (threadData ?? placeholder)!.user!.name,
                         createdAt: (threadData ?? placeholder)!.createdAt,
-                        body: MarkdownWidget.body(
+                        body: HTMLWidget.body(
                           data: threadData!.body!,
                           padding: const EdgeInsets.only(
                             left: 8,
@@ -478,7 +480,7 @@ class ThreadComment extends HookConsumerWidget {
       createdAt: createdAt,
       isReply: isReply ?? false,
       onAvatarTap: () => context.push(Routes.user(username)),
-      body: MarkdownWidget.body(
+      body: HTMLWidget.body(
         data: comment,
         selectable: true,
         padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -559,7 +561,7 @@ class ThreadComment extends HookConsumerWidget {
                     avatar: avatar,
                     username: username,
                     createdAt: createdAt,
-                    body: MarkdownWidget.body(
+                    body: HTMLWidget.body(
                       data: comment,
                       selectable: true,
                       padding: const EdgeInsets.only(

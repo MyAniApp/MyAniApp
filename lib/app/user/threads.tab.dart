@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:myaniapp/common/comment.dart';
+import 'package:myaniapp/common/html_render.dart';
 import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/common/pagination.dart';
 import 'package:myaniapp/common/thread_card.dart';
@@ -20,11 +21,13 @@ class UserThreadsTab extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    var (:snapshot, :fetchMore, :refetch) = gqlClient.useQuery(GQLRequest(
-      userThreadsQuery,
-      variables: Variables$Query$UserThreads(userId: id).toJson(),
-      parseData: Query$UserThreads.fromJson,
-    ));
+    var (:snapshot, :fetchMore, :refetch) = gqlClient.useQuery(
+      GQLRequest(
+        userThreadsQuery,
+        variables: Variables$Query$UserThreads(userId: id).toJson(),
+        parseData: Query$UserThreads.fromJson,
+      ),
+    );
 
     return GQLWidget(
       refetch: refetch,
@@ -64,17 +67,20 @@ class _ThreadsViewState extends State<ThreadsView> {
           ? widget.data.thread!.pageInfo!
           : widget.data.comments!.pageInfo!,
       req: (nextPage) {
-        var vars =
-            Variables$Query$UserThreads.fromJson(widget.request.variables);
+        var vars = Variables$Query$UserThreads.fromJson(
+          widget.request.variables,
+        );
 
         if (selected == 0) {
           return widget.fetchMore(
-              variables: vars.copyWith(threadPage: nextPage).toJson(),
-              mergeResults: defaultMergeResults("thread.threads"));
+            variables: vars.copyWith(threadPage: nextPage).toJson(),
+            mergeResults: defaultMergeResults("thread.threads"),
+          );
         }
         return widget.fetchMore(
-            variables: vars.copyWith(commentsPage: nextPage).toJson(),
-            mergeResults: defaultMergeResults("comment.threadComments"));
+          variables: vars.copyWith(commentsPage: nextPage).toJson(),
+          mergeResults: defaultMergeResults("comment.threadComments"),
+        );
       },
       // depth: ,
       // req: (nextPage) => widget.req.rebuild((b) {
@@ -101,18 +107,8 @@ class _ThreadsViewState extends State<ThreadsView> {
                 selected: {selected},
                 onSelectionChanged: (p0) => setState(() => selected = p0.first),
                 segments: const [
-                  ButtonSegment(
-                    value: 0,
-                    label: Text(
-                      "Posts",
-                    ),
-                  ),
-                  ButtonSegment(
-                    value: 1,
-                    label: Text(
-                      "Comments",
-                    ),
-                  ),
+                  ButtonSegment(value: 0, label: Text("Posts")),
+                  ButtonSegment(value: 1, label: Text("Comments")),
                 ],
               ),
             ),
@@ -149,14 +145,14 @@ class _ThreadsViewState extends State<ThreadsView> {
                       avatar: thread.user!.avatar!.large!,
                       username: thread.user!.name,
                       createdAt: thread.createdAt,
-                      body: MarkdownWidget.body(data: thread.comment!),
+                      body: HTMLWidget.body(data: thread.comment!),
                       collapsible: true,
                     ),
                   ],
                 );
               },
               itemCount: widget.data.comments!.threadComments!.length,
-            )
+            ),
         ],
       ),
     );

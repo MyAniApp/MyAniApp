@@ -3,7 +3,7 @@
 fragment ThreadComment on ThreadComment {
   id
   threadId
-  comment
+  comment(asHtml: true)
   isLiked
   likeCount
   createdAt

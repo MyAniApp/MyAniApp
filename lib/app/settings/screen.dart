@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:myaniapp/app/settings/widgets.dart';
+import 'package:myaniapp/common/html_render.dart';
 import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/constants.dart';
 import 'package:myaniapp/extensions.dart';
@@ -89,25 +90,6 @@ class SettingsScreen extends ConsumerWidget {
                 value: settings.blurCovers,
                 onChanged: (value) =>
                     ref.read(settingsProvider.notifier).updateBlurCovers(value),
-              ),
-            ],
-          ),
-          SettingsSection(
-            title: "Chat",
-            tiles: [
-              SwitchSettingsTile(
-                value: settings.showEmbedMediaCard,
-                onChanged: (p0) => ref
-                    .read(settingsProvider.notifier)
-                    .updateEmbedMediaCard(p0),
-                title:
-                    "Show embed media card (more likely to hit the rate limit)",
-                subtitle: const SizedBox(
-                  height: 120,
-                  child: MarkdownWidget(
-                    data: "https://anilist.co/anime/21/ONE-PIECE/",
-                  ),
-                ),
               ),
             ],
           ),

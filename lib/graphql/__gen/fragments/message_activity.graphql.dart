@@ -421,7 +421,12 @@ const fragmentDefinitionMessageActivity = FragmentDefinitionNode(
       FieldNode(
         name: NameNode(value: 'message'),
         alias: null,
-        arguments: [],
+        arguments: [
+          ArgumentNode(
+            name: NameNode(value: 'asHtml'),
+            value: BooleanValueNode(value: true),
+          ),
+        ],
         directives: [],
         selectionSet: null,
       ),
