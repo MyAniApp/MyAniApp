@@ -20,14 +20,14 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     var user = ref.watch(userProvider);
 
-    if (user.isLoading || user.hasError || user.value?.loading == true) {
+    if (user.isLoading || user.hasError) {
       return const Scaffold(
         body: Center(child: CircularProgressIndicator.adaptive()),
       );
     }
 
     var destinations = [
-      if (user.value?.data != null) ...[
+      if (user.value != null) ...[
         const NavigationDestination(icon: Icon(Icons.home), label: "Home"),
         const NavigationDestination(
           icon: Icon(Icons.view_list_sharp),
@@ -111,32 +111,31 @@ class Drawer extends ConsumerWidget {
     return NavigationDrawer(
       children: [
         InkWell(
-          onTap: user.value?.data == null
+          onTap: user.value == null
               ? () => context.replace(Routes.login)
               : () => context.push(
-                  Routes.user(user.value!.parsedData!.Viewer!.name),
-                  extra: {"placeholder": user.value!.parsedData!.Viewer!.name},
+                  Routes.user(user.value!.name),
+                  extra: {"placeholder": user.value!.name},
                 ),
           child: UserAccountsDrawerHeader(
             accountName: Show(
-              when: user.value?.parsedData != null,
+              when: user.value != null,
               fallback: Text(
                 "Guest",
                 style: TextStyle(color: context.theme.colorScheme.onSurface),
               ),
               child: () => Text(
-                user.requireValue.parsedData!.Viewer!.name,
+                user.value!.name,
                 style: TextStyle(color: context.theme.colorScheme.onSurface),
               ),
             ),
             currentAccountPicture: Show(
-              when: user.value?.parsedData != null,
-              child: () =>
-                  CachedImage(user.value!.parsedData!.Viewer!.avatar!.large!),
+              when: user.value != null,
+              child: () => CachedImage(user.value!.avatar!.large!),
             ),
             currentAccountPictureSize: const Size.square(90),
             decoration: const BoxDecoration(),
-            accountEmail: user.value?.parsedData != null
+            accountEmail: user.value != null
                 ? null
                 : Text(
                     "Sign in!",
@@ -161,7 +160,7 @@ class Drawer extends ConsumerWidget {
           leading: const Icon(Icons.info),
           title: const Text('About'),
         ),
-        if (user.value?.data != null)
+        if (user.value != null)
           ListTile(
             leading: const Icon(Icons.logout, color: Colors.red),
             title: const Text("Logout"),
@@ -181,7 +180,7 @@ class HomeLeadingIcon extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     var userAvatar = ref.watch(
-      userProvider.select((value) => value.value?.parsedData?.Viewer?.avatar),
+      userProvider.select((value) => value.value?.avatar),
     );
 
     return Show(

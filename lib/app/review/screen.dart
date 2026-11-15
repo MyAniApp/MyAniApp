@@ -7,7 +7,6 @@ import 'package:myaniapp/common/image_viewer.dart';
 import 'package:myaniapp/common/ink_well_image.dart';
 import 'package:myaniapp/common/invisible_expanded_title.dart';
 import 'package:myaniapp/common/list_tile_circle_avatar.dart';
-import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/common/widget_gradient.dart';
 import 'package:myaniapp/constants.dart';
 import 'package:myaniapp/extensions.dart';

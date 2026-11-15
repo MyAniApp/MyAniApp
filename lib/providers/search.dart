@@ -7,7 +7,7 @@ SearchController useSearchController({List<Object?>? keys}) {
 }
 
 class _SearchControllerHook extends Hook<SearchController> {
-  const _SearchControllerHook({List<Object?>? keys}) : super(keys: keys);
+  const _SearchControllerHook({super.keys});
 
   @override
   HookState<SearchController, Hook<SearchController>> createState() =>

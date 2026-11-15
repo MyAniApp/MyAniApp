@@ -36,6 +36,7 @@ fragment ThisUser on User {
     staffNameLanguage
     activityMergeTime
     restrictMessagesToFollowing
+    profileColor
   }
   mediaListOptions {
     scoreFormat

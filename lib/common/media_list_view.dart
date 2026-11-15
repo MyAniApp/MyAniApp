@@ -519,12 +519,7 @@ class RandomMediaEntry extends ConsumerWidget {
                     context: context,
                     media: entry.media!,
                     refetch: refetch,
-                    userId: ref
-                        .read(userProvider)
-                        .value
-                        ?.parsedData
-                        ?.Viewer
-                        ?.id,
+                    userId: ref.read(userProvider).value?.id,
                   ),
                   onTap: () => context.push(
                     Routes.media(entry.mediaId),

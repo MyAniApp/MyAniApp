@@ -4,7 +4,6 @@ import 'package:flutter/gestures.dart' show TapGestureRecognizer;
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:go_router/go_router.dart';
-// import 'package:hyper_render/hyper_render.dart' hide CachedImage;
 // import 'package:markdown/markdown.dart' show markdownToHtml;
 // import 'package:markdown_widget/markdown_widget.dart' hide ImageViewer;
 import 'package:myaniapp/common/cached_image.dart';
@@ -13,9 +12,7 @@ import 'package:myaniapp/common/ink_well_image.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:html/parser.dart' as html_parser;
 import 'package:markdown/markdown.dart' as md;
-import 'package:myaniapp/common/markdown/generator/media_card.dart';
 import 'package:myaniapp/common/markdown/generator/spoiler.dart';
-import 'package:myaniapp/common/markdown/syntax/user_mention.dart';
 import 'package:myaniapp/routes.dart';
 import 'package:markdown/src/util.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -47,19 +44,26 @@ class HTMLWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // return SelectionArea(child: Text(convertMixedMarkdownToHtml(html)));
+    // return SelectionArea(child: Text((data)));
 
     final widget = Padding(
       padding: padding,
       child: HtmlWidget(
-        convertMixedMarkdownToHtml(data),
-        renderMode: (!body || shrinkWrap == true) ? .listView : .column,
+        convertMarkdownToHtml(data),
+        renderMode: shrinkWrap == true
+            ? ListViewMode(shrinkWrap: true)
+            : !body
+            ? .listView
+            : .column,
+        buildAsync: false,
         factoryBuilder: () => MyWidgetFactory(),
         customWidgetBuilder: (element) {
           if (element.localName == 'spoiler' ||
               element.attributes['rel'] == 'spoiler' ||
               element.classes.contains("markdown_spoiler")) {
-            return SpoilerText(text: element.innerHtml);
+            return InlineCustomWidget(
+              child: SpoilerText(text: element.innerHtml),
+            );
           }
 
           return null;
@@ -73,8 +77,7 @@ class HTMLWidget extends StatelessWidget {
     return widget;
   }
 
-  FutureOr<bool> onTapLink(BuildContext context, String? href) {
-    print(href);
+  static FutureOr<bool> onTapLink(BuildContext context, String? href) {
     if (href == null) return false;
     var uri = Uri.tryParse(href);
     if (uri?.host == 'anilist.co') {
@@ -131,61 +134,46 @@ class SpoilerText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InlineCustomWidget(
-      child: RichText(
-        text: TextSpan(
-          text: "[Spoiler]",
-          style: (TextStyle()).copyWith(color: Colors.blue),
-          recognizer: TapGestureRecognizer()
-            ..onTap = () => showDialog(
-              context: goRouter.configuration.navigatorKey.currentContext!,
-              builder: (context) => Dialog(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 20,
-                    horizontal: 50,
-                  ),
-                  child: HTMLWidget(
-                    data: text,
-                    // shrinkWrap: true,
-                  ),
+    return RichText(
+      text: TextSpan(
+        text: "[Spoiler]",
+        style: TextStyle().copyWith(color: Colors.blue),
+        recognizer: TapGestureRecognizer()
+          ..onTap = () => showDialog(
+            context: context,
+            builder: (context) => Dialog(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: 20,
+                  horizontal: 50,
                 ),
+                child: HTMLWidget.body(data: text, selectable: true),
               ),
             ),
-        ),
+          ),
       ),
     );
   }
 }
 
-// class MyCardPlugin implements HyperNodePlugin {
-//   @override
-//   List<String> get tagNames => ['my-card'];
-//   @override
-//   bool get isInline => false;
-
-//   @override
-//   Widget? buildWidget(UDTNode node, HyperPluginBuildContext ctx) {
-//     return Center(child: Text(node.textContent));
-//     // Return null to fall through to default rendering.
-//   }
-// }
-
 final _codeBlock = RegExp(r'(`+(?!`))((?:.|\n)*?[^`])\1(?!`)');
 
-String convertMixedMarkdownToHtml(String rawInput) {
-  // 1. Run initial Markdown-to-HTML pass (handles outer Markdown & inline HTML)
-  // final initialHtml = md.markdownToHtml(
-  //   rawInput,
-  //   extensionSet: md.ExtensionSet.gitHubWeb,
-  //   inlineSyntaxes: [SpoilerSyntax()],
-  // );
+String convertMarkdownToHtml(String rawInput) {
+  // final spoiler = RegExp(r'~!(?:{(.*?)})?([\s\S]*?)!~');
 
-  // return initialHtml;
-
-  final fragment = html_parser.parseFragment(
-    rawInput.replaceAllMapped(_codeBlock, (match) => escapeHtml(match[0]!)),
+  final initialHtml = md.markdownToHtml(
+    rawInput.replaceAllMapped(_codeBlock, (match) => escapeHtml(match[2]!)),
+    extensionSet: md.ExtensionSet.gitHubFlavored,
+    inlineSyntaxes: [md.CodeSyntax(), SpoilerSyntax()],
+    // extensionSet: markdownConfig.extensionSet,
+    // blockSyntaxes: markdownConfig.blockSyntax,
+    // blockSyntaxes: [md.FencedCodeBlockSyntax(), BlockSpoilerSyntax()],
+    // inlineSyntaxes: markdownConfig.inlineSynyax,
+    // withDefaultBlockSyntaxes: false,
+    // withDefaultInlineSyntaxes: false,
+    // encodeHtml: false,
   );
+  final fragment = html_parser.parseFragment(initialHtml);
 
   void parseTextNodes(dom.Node node) {
     for (final child in List<dom.Node>.from(node.nodes)) {
@@ -195,14 +183,15 @@ String convertMixedMarkdownToHtml(String rawInput) {
           continue;
         }
         final parsedInline = md.markdownToHtml(
-          child.text.trim(),
-          extensionSet: md.ExtensionSet.gitHubWeb,
+          child.text,
+          extensionSet: md.ExtensionSet.gitHubFlavored,
+          // blockSyntaxes: markdownConfig.blockSyntax,
+          // blockSyntaxes: [md.FencedCodeBlockSyntax(), BlockSpoilerSyntax()],
+          // inlineSyntaxes: markdownConfig.inlineSynyax,
+          inlineSyntaxes: [md.CodeSyntax(), SpoilerSyntax()],
+          // withDefaultBlockSyntaxes: false,
+          // withDefaultInlineSyntaxes: false,
           inlineOnly: true,
-          inlineSyntaxes: [
-            md.CodeSyntax(),
-            SpoilerSyntax(),
-            UserMentionSyntax(),
-          ],
         );
         if (parsedInline != child.text) {
           child.replaceWith(html_parser.parseFragment(parsedInline));
@@ -224,7 +213,11 @@ mixin CachedNetworkImageFactory on WidgetFactory {
   // BaseCacheManager? get cacheManager => null;
 
   @override
-  Widget? buildImageWidget(BuildTree meta, ImageSource src) {
+  Widget? buildImage(BuildTree meta, ImageMetadata data) {
+    final src = data.sources.isNotEmpty ? data.sources.first : null;
+    if (src == null) {
+      return null;
+    }
     final url = src.url;
     if (!url.startsWith(RegExp('https?://'))) {
       return super.buildImageWidget(meta, src);
@@ -233,6 +226,12 @@ mixin CachedNetworkImageFactory on WidgetFactory {
     return Builder(
       builder: (context) {
         return InkWellImage(
+          onTap: meta.element.parent?.localName == 'a'
+              ? () => HTMLWidget.onTapLink(
+                  context,
+                  meta.element.parent?.attributes['href'],
+                )
+              : null,
           onLongPress: () => ImageViewer.showImage(context, url, tag: url),
           child: Hero(
             tag: url,

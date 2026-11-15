@@ -48,6 +48,7 @@ class ThreadCommentScreen extends HookWidget {
               ),
             ),
             ThreadComment(
+              threadId: snapshot.parsedData!.ThreadComment!.first!.threadId!,
               comment: snapshot.parsedData!.ThreadComment!.first!.comment!,
               avatar: snapshot
                   .parsedData!

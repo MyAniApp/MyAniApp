@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:myaniapp/common/comment.dart';
 import 'package:myaniapp/common/html_render.dart';
-import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/extensions.dart';
 import 'package:myaniapp/providers/user.dart';
 
@@ -46,7 +45,7 @@ class MarkdownEditor extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     var pageController = usePageController();
-    var bodyController = useTextEditingController();
+    var bodyController = useTextEditingController(text: text);
     var focusNode = useFocusNode();
 
     return Scaffold(
@@ -103,9 +102,7 @@ class _Preview extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     var text = useValueListenable(bodyController);
-    var user = ref.read(
-      userProvider.select((u) => u.value?.parsedData?.Viewer),
-    );
+    var user = ref.read(userProvider.select((u) => u.value));
 
     return ListView(
       children: [
@@ -177,12 +174,7 @@ class _PageButton extends HookWidget {
         child: Text('Preview'),
       );
     }
-    return IconButton(
-      icon: Icon(Icons.send),
-      onPressed: () {
-        onSave?.call();
-      },
-    );
+    return IconButton(icon: Icon(Icons.send), onPressed: onSave);
   }
 }
 

@@ -15,6 +15,15 @@ extension Capitalize on String {
   }
 }
 
+extension HexColorr on String {
+  Color hexToColor() {
+    final buffer = StringBuffer();
+    if (length == 6 || length == 7) buffer.write('ff');
+    buffer.write(replaceFirst('#', ''));
+    return Color(int.parse(buffer.toString(), radix: 16));
+  }
+}
+
 // used for icon colors in links at the bottom viewing a media
 extension HexColor on Color {
   /// String is in the format "aabbcc" or "ffaabbcc" with an optional leading "#".

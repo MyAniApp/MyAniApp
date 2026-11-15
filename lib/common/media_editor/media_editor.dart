@@ -87,11 +87,10 @@ class MediaEditorDialog extends HookConsumerWidget {
             media: Query$MediaEntry$MediaList$media.fromJson(media.toJson()),
           );
 
-          if (user.value?.parsedData != null &&
-              user.value!.parsedData!.Viewer!.id == userId) {
+          if (user.value != null && user.value!.id == userId) {
             mediaList = mediaList.copyWith(
               user: Query$MediaEntry$MediaList$user.fromJson(
-                user.value!.parsedData!.Viewer!.toJson(),
+                user.value!.toJson(),
               ),
             );
           }
@@ -171,9 +170,7 @@ class __MediaEditorViewState extends ConsumerState<_MediaEditorView> {
 
   @override
   Widget build(BuildContext context) {
-    var userId = ref.watch(
-      userProvider.select((value) => value.value?.parsedData?.Viewer?.id),
-    );
+    var userId = ref.watch(userProvider.select((value) => value.value?.id));
     var enabled = userId == widget.entry.user?.id;
     // print(widget.entry.customLists);
     // var builtCustomList = options.customLists.build();

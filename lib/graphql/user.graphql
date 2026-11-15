@@ -6,6 +6,9 @@ query User($name: String) {
         mediaListOptions {
             scoreFormat
         }
+        options {
+            profileColor
+        }
         statistics {
             anime {
                 count

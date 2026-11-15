@@ -6,7 +6,6 @@ import 'package:myaniapp/app/home/forum/screen.dart';
 import 'package:myaniapp/common/comment.dart';
 import 'package:myaniapp/common/hiding_floating_button.dart';
 import 'package:myaniapp/common/html_render.dart';
-import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/common/markdown_editor.dart';
 import 'package:myaniapp/common/pagination.dart';
 import 'package:myaniapp/common/show.dart';
@@ -98,7 +97,10 @@ class ThreadScreen extends HookConsumerWidget {
                   body: Show(
                     when: threadData != null,
                     fallback: const SizedBox(height: 150),
-                    child: () => HTMLWidget.body(data: threadData!.body!),
+                    child: () => HTMLWidget.body(
+                      data: threadData!.body!,
+                      selectable: true,
+                    ),
                     // child: () => MarkdownWidget.body(
                     //   data: threadData!.body!,
                     //   padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -275,6 +277,7 @@ class ThreadScreen extends HookConsumerWidget {
                   return ThreadComment(
                     id: comment.id,
                     parentId: comment.id,
+                    threadId: threadData!.id,
                     avatar: comment.user?.avatar?.large,
                     username: comment.user?.name ?? "unknown",
                     comment: comment.comment!,
@@ -393,6 +396,7 @@ class ThreadComment extends HookConsumerWidget {
     this.modRoles,
     String? avatar,
     int? depth,
+    required this.threadId,
   }) : avatar = avatar ?? anilistDefaultImage,
        depth = depth ?? 1;
 
@@ -406,6 +410,7 @@ class ThreadComment extends HookConsumerWidget {
   final bool? isReply;
   final bool isLiked;
   final int likeCount;
+  final int threadId;
   final QueryRefetch refetch;
   final String? donatorText;
   final List<String>? modRoles;
@@ -501,6 +506,7 @@ class ThreadComment extends HookConsumerWidget {
               isReply: true,
               refetch: refetch,
               depth: depth + 1,
+              threadId: threadId,
               donatorText: reply.user?.donatorTier != 0
                   ? reply.user?.donatorBadge
                   : null,
@@ -555,6 +561,7 @@ class ThreadComment extends HookConsumerWidget {
                   onSave: (text) => mutationSaveComment(
                     text,
                     parentCommentId: id,
+                    threadId: threadId,
                   ).then((value) => refetch()),
                   leading: Comment(
                     collapsible: false,

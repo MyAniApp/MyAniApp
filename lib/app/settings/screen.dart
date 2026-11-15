@@ -1,19 +1,20 @@
+
+import 'package:collection/collection.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:myaniapp/app/settings/widgets.dart';
-import 'package:myaniapp/common/html_render.dart';
-import 'package:myaniapp/common/markdown/markdown.dart';
+import 'package:myaniapp/common/markdown_editor.dart';
 import 'package:myaniapp/constants.dart';
 import 'package:myaniapp/extensions.dart';
 import 'package:myaniapp/graphql/__gen/schema.graphql.dart';
 import 'package:myaniapp/graphql/__gen/viewer.graphql.dart';
 import 'package:myaniapp/graphql/mutations.dart';
-import 'package:myaniapp/graphql/queries.dart';
-import 'package:myaniapp/main.dart';
 import 'package:myaniapp/providers/settings.dart';
 import 'package:myaniapp/providers/user.dart';
 import 'package:myaniapp/utils.dart';
-import 'package:mygraphql/graphql.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 var mergeTimes = [
   0,
@@ -31,6 +32,65 @@ var mergeTimes = [
   29160,
 ];
 
+const defaultProfileColors = {
+  'blue': '3db4f2',
+  'purple': 'c063ff',
+  'green': '4cca51',
+  'orange': 'ef881a',
+  'red': 'e13333',
+  'pink': 'fc9dd6',
+  'gray': '677b94',
+};
+
+const defaultSectionOrder = [
+  // no split
+  {
+    "anime": [
+      'Watching',
+      'Rewatching',
+      'Completed',
+      'Paused',
+      'Dropped',
+      'Planning',
+    ],
+    "manga": [
+      'Reading',
+      'Rereading',
+      'Completed',
+      'Paused',
+      'Dropped',
+      'Planning',
+    ],
+  },
+  // split
+  {
+    "anime": [
+      'Watching',
+      'Rewatching',
+      'Completed TV',
+      'Completed Movie',
+      'Completed OVA',
+      'Completed ONA',
+      'Completed TV Short',
+      'Completed Special',
+      'Completed Music',
+      'Paused',
+      'Dropped',
+      'Planning',
+    ],
+    "manga": [
+      'Reading',
+      'Rereading',
+      'Completed Manga',
+      'Completed Novel',
+      'Completed One-Shot',
+      'Paused',
+      'Dropped',
+      'Planning',
+    ],
+  },
+];
+
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -40,7 +100,20 @@ class SettingsScreen extends ConsumerWidget {
     var user = ref.watch(userProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text("Settings")),
+      appBar: AppBar(
+        title: const Text("Settings"),
+        actions: [
+          IconButton(
+            onPressed: () {
+              launchUrl(
+                Uri.parse("https://anilist.co/settings"),
+                mode: .externalApplication,
+              );
+            },
+            icon: Icon(Icons.open_in_browser),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 8, left: 8, right: 8),
         children: [
@@ -93,13 +166,84 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ],
           ),
-          if (user.value?.data != null)
+          if (user.value != null) ...[
+            SettingsSection(
+              title: "Profile",
+              tiles: [
+                PopupSettingsTile(
+                  title: 'Profile Color',
+                  icon: Icon(Icons.palette),
+                  value: user.value?.options?.profileColor,
+                  onSelected: (value) =>
+                      mutationUpdateUser(
+                        Variables$Mutation$UpdateUser(profileColor: value),
+                      ).then(
+                        (value) => ref
+                            .read(userProvider.notifier)
+                            .updateUser(value.parsedData),
+                      ),
+                  subtitle: Container(
+                    color: switch (user.value?.options?.profileColor) {
+                      'blue' => defaultProfileColors['blue']!.hexToColor(),
+                      'purple' => defaultProfileColors['purple']!.hexToColor(),
+                      'green' => defaultProfileColors['green']!.hexToColor(),
+                      'orange' => defaultProfileColors['orange']!.hexToColor(),
+                      'red' => defaultProfileColors['red']!.hexToColor(),
+                      'pink' => defaultProfileColors['pink']!.hexToColor(),
+                      'gray' => defaultProfileColors['gray']!.hexToColor(),
+                      String() =>
+                        user.value?.options!.profileColor!.hexToColor(),
+                      null => null,
+                    },
+                    height: 20,
+                    width: 20,
+                  ),
+                  items: defaultProfileColors.entries
+                      .map(
+                        (entry) => PopupSettingItem(
+                          label: null,
+                          value: entry.key,
+                          child: Container(
+                            color: entry.value.hexToColor(),
+                            height: 40,
+                          ),
+                        ),
+                      )
+                      .toList(),
+                ),
+                SettingsTile(
+                  title: Text("About"),
+                  subtitle: Text("(Click to edit)"),
+                  onTap: () => MarkdownEditor.show(
+                    context,
+                    text: user.value!.about,
+                    onSave: (text) =>
+                        mutationUpdateUser(
+                          Variables$Mutation$UpdateUser(about: text),
+                        ).then(
+                          (value) => ref
+                              .read(userProvider.notifier)
+                              .updateUser(value.parsedData),
+                        ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text(
+                    "(Click top right to visit site for more settings)",
+                    style: context.theme.textTheme.labelMedium?.copyWith(
+                      color: context.theme.hintColor,
+                    ),
+                  ),
+                ),
+              ],
+            ),
             SettingsSection(
               title: "Anime & Manga",
               tiles: [
                 PopupSettingsTile(
                   title: "Title Language",
-                  value: user.value?.parsedData?.Viewer?.options?.titleLanguage,
+                  value: user.value?.options?.titleLanguage,
                   items: [
                     PopupSettingItem(
                       value: Enum$UserTitleLanguage.NATIVE,
@@ -114,18 +258,18 @@ class SettingsScreen extends ConsumerWidget {
                       label: Enum$UserTitleLanguage.ENGLISH.name.capitalize(),
                     ),
                   ],
-                  onSelected: (value) => mutationUpdateUser(
-                    Variables$Mutation$UpdateUser(titleLanguage: value),
-                  ).then((value) => ref.refresh(userProvider)),
+                  onSelected: (value) =>
+                      mutationUpdateUser(
+                        Variables$Mutation$UpdateUser(titleLanguage: value),
+                      ).then(
+                        (value) => ref
+                            .read(userProvider.notifier)
+                            .updateUser(value.parsedData),
+                      ),
                 ),
                 PopupSettingsTile(
                   title: "Staff & Character Name Language",
-                  value: user
-                      .value
-                      ?.parsedData
-                      ?.Viewer
-                      ?.options
-                      ?.staffNameLanguage,
+                  value: user.value?.options?.staffNameLanguage,
                   items: [
                     PopupSettingItem(
                       value: Enum$UserStaffNameLanguage.NATIVE,
@@ -143,18 +287,18 @@ class SettingsScreen extends ConsumerWidget {
                           .capitalize(),
                     ),
                   ],
-                  onSelected: (value) => mutationUpdateUser(
-                    Variables$Mutation$UpdateUser(staffNameLanguage: value),
-                  ).then((value) => ref.refresh(userProvider)),
+                  onSelected: (value) =>
+                      mutationUpdateUser(
+                        Variables$Mutation$UpdateUser(staffNameLanguage: value),
+                      ).then(
+                        (value) => ref
+                            .read(userProvider.notifier)
+                            .updateUser(value.parsedData),
+                      ),
                 ),
                 PopupSettingsTile(
                   title: "Activity Time",
-                  value: user
-                      .value!
-                      .parsedData!
-                      .Viewer!
-                      .options!
-                      .activityMergeTime!,
+                  value: user.value!.options!.activityMergeTime!,
                   items: mergeTimes
                       .map(
                         (e) => PopupSettingItem(
@@ -178,66 +322,71 @@ class SettingsScreen extends ConsumerWidget {
                         ),
                       )
                       .toList(),
-                  onSelected: (value) => mutationUpdateUser(
-                    Variables$Mutation$UpdateUser(activityMergeTime: value),
-                  ).then((value) => ref.refresh(userProvider)),
+                  onSelected: (value) =>
+                      mutationUpdateUser(
+                        Variables$Mutation$UpdateUser(activityMergeTime: value),
+                      ).then(
+                        (value) => ref
+                            .read(userProvider.notifier)
+                            .updateUser(value.parsedData),
+                      ),
                 ),
                 SwitchSettingsTile(
                   title: "Airing Anime Notifications",
-                  value: user
-                      .value!
-                      .parsedData!
-                      .Viewer!
-                      .options!
-                      .airingNotifications!,
-                  onChanged: (value) => mutationUpdateUser(
-                    Variables$Mutation$UpdateUser(airingNotifications: value),
-                  ).then((value) => ref.refresh(userProvider)),
+                  value: user.value!.options!.airingNotifications!,
+                  onChanged: (value) =>
+                      mutationUpdateUser(
+                        Variables$Mutation$UpdateUser(
+                          airingNotifications: value,
+                        ),
+                      ).then(
+                        (value) => ref
+                            .read(userProvider.notifier)
+                            .updateUser(value.parsedData),
+                      ),
                 ),
                 if (!hideAdultContent) ...[
                   SwitchSettingsTile(
                     title: "Dsiplay 18+ Content",
-                    value: user
-                        .value!
-                        .parsedData!
-                        .Viewer!
-                        .options!
-                        .displayAdultContent!,
-                    onChanged: (value) => mutationUpdateUser(
-                      Variables$Mutation$UpdateUser(displayAdultContent: value),
-                    ).then((value) => ref.refresh(userProvider)),
+                    value: user.value!.options!.displayAdultContent!,
+                    onChanged: (value) =>
+                        mutationUpdateUser(
+                          Variables$Mutation$UpdateUser(
+                            displayAdultContent: value,
+                          ),
+                        ).then(
+                          (value) => ref
+                              .read(userProvider.notifier)
+                              .updateUser(value.parsedData),
+                        ),
                   ),
                   SwitchSettingsTile(
                     title: "Include 18+ Media on Browse Page by Default",
                     value:
-                        user
-                            .value!
-                            .parsedData!
-                            .Viewer!
-                            .options!
-                            .includeAdultContentInSearch ??
+                        user.value!.options!.includeAdultContentInSearch ??
                         true,
-                    onChanged: (value) => mutationUpdateUser(
-                      Variables$Mutation$UpdateUser(
-                        includeAdultContentInSearch: value,
-                      ),
-                    ).then((_) => ref.refresh(userProvider)),
+                    onChanged: (value) =>
+                        mutationUpdateUser(
+                          Variables$Mutation$UpdateUser(
+                            includeAdultContentInSearch: value,
+                          ),
+                        ).then(
+                          (value) => ref
+                              .read(userProvider.notifier)
+                              .updateUser(value.parsedData),
+                        ),
                   ),
                 ],
               ],
             ),
-          if (user.value?.parsedData?.Viewer != null)
+          ],
+          if (user.value != null)
             SettingsSection(
               title: "Lists",
               tiles: [
                 PopupSettingsTile(
                   title: "Scoring System",
-                  value: user
-                      .value!
-                      .parsedData!
-                      .Viewer!
-                      .mediaListOptions!
-                      .scoreFormat!,
+                  value: user.value!.mediaListOptions!.scoreFormat!,
                   items: [
                     for (var score in Enum$ScoreFormat.values)
                       PopupSettingItem(
@@ -257,35 +406,38 @@ class SettingsScreen extends ConsumerWidget {
                         },
                       ),
                   ],
-                  onSelected: (value) => mutationUpdateUser(
-                    Variables$Mutation$UpdateUser(scoreFormat: value),
-                  ).then((value) => ref.refresh(userProvider)),
+                  onSelected: (value) =>
+                      mutationUpdateUser(
+                        Variables$Mutation$UpdateUser(scoreFormat: value),
+                      ).then(
+                        (value) => ref
+                            .read(userProvider.notifier)
+                            .updateUser(value.parsedData),
+                      ),
                 ),
                 PopupSettingsTile(
                   title: "Default List Order",
-                  value: user
-                      .value!
-                      .parsedData!
-                      .Viewer!
-                      .mediaListOptions!
-                      .rowOrder!,
+                  value: user.value!.mediaListOptions!.rowOrder!,
                   items: [
                     PopupSettingItem(value: "score", label: "Score"),
                     PopupSettingItem(value: "title", label: "Title"),
                     PopupSettingItem(value: "updatedAt", label: "Last Updated"),
                     PopupSettingItem(value: "id", label: "Last Added"),
                   ],
-                  onSelected: (value) => mutationUpdateUser(
-                    Variables$Mutation$UpdateUser(rowOrder: value),
-                  ).then((value) => ref.refresh(userProvider)),
+                  onSelected: (value) =>
+                      mutationUpdateUser(
+                        Variables$Mutation$UpdateUser(rowOrder: value),
+                      ).then(
+                        (value) => ref
+                            .read(userProvider.notifier)
+                            .updateUser(value.parsedData),
+                      ),
                 ),
                 MultiPopupSettingsTile(
                   title: "Split Completed List Section By Format",
                   initialValues: [
                     user
                                 .value!
-                                .parsedData!
-                                .Viewer!
                                 .mediaListOptions!
                                 .animeList!
                                 .splitCompletedSectionByFormat ==
@@ -294,8 +446,6 @@ class SettingsScreen extends ConsumerWidget {
                         : null,
                     user
                                 .value!
-                                .parsedData!
-                                .Viewer!
                                 .mediaListOptions!
                                 .mangaList!
                                 .splitCompletedSectionByFormat ==
@@ -315,15 +465,17 @@ class SettingsScreen extends ConsumerWidget {
                             splitCompletedSectionByFormat:
                                 !(user
                                         .value!
-                                        .parsedData!
-                                        .Viewer!
                                         .mediaListOptions!
                                         .animeList!
                                         .splitCompletedSectionByFormat ??
                                     false),
                           ),
                         ),
-                      ).then((value) => ref.refresh(userProvider));
+                      ).then(
+                        (value) => ref
+                            .read(userProvider.notifier)
+                            .updateUser(value.parsedData),
+                      );
                     }
                     if (values.contains("manga")) {
                       mutationUpdateUser(
@@ -332,15 +484,17 @@ class SettingsScreen extends ConsumerWidget {
                             splitCompletedSectionByFormat:
                                 !(user
                                         .value!
-                                        .parsedData!
-                                        .Viewer!
                                         .mediaListOptions!
                                         .mangaList!
                                         .splitCompletedSectionByFormat ??
                                     false),
                           ),
                         ),
-                      ).then((value) => ref.refresh(userProvider));
+                      ).then(
+                        (value) => ref
+                            .read(userProvider.notifier)
+                            .updateUser(value.parsedData),
+                      );
                     }
 
                     if (values.length == 1 && values.first == null) {
@@ -353,7 +507,11 @@ class SettingsScreen extends ConsumerWidget {
                             splitCompletedSectionByFormat: false,
                           ),
                         ),
-                      ).then((value) => ref.refresh(userProvider));
+                      ).then(
+                        (value) => ref
+                            .read(userProvider.notifier)
+                            .updateUser(value.parsedData),
+                      );
                     }
                   },
                 ),
@@ -374,9 +532,283 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                   ],
                 ),
+                SettingsTile(
+                  title: Text("Reorder Anime List"),
+                  onTap: () async {
+                    final initialList = combineList(
+                      user.value!.mediaListOptions!.animeList!.customLists!,
+                      user
+                                  .value!
+                                  .mediaListOptions!
+                                  .animeList!
+                                  .splitCompletedSectionByFormat ==
+                              true
+                          ? defaultSectionOrder[1]['anime']!
+                          : defaultSectionOrder[0]['anime']!,
+                    );
+                    final updatedList = await showDialog<List<String?>>(
+                      context: context,
+                      builder: (context) =>
+                          ReorderSections(initialList: initialList),
+                    );
+                    if (updatedList != null &&
+                        !updatedList.equals(initialList)) {
+                      mutationUpdateUser(
+                        Variables$Mutation$UpdateUser(
+                          animeListOptions: Input$MediaListOptionsInput(
+                            sectionOrder: updatedList,
+                          ),
+                        ),
+                      ).then(
+                        (value) => ref
+                            .read(userProvider.notifier)
+                            .updateUser(value.parsedData),
+                      );
+                    }
+                  },
+                ),
+                SettingsTile(
+                  title: Text("Reorder Manga List"),
+                  onTap: () async {
+                    final initialList = combineList(
+                      user.value!.mediaListOptions!.mangaList!.customLists!,
+                      user
+                                  .value!
+                                  .mediaListOptions!
+                                  .mangaList!
+                                  .splitCompletedSectionByFormat ==
+                              true
+                          ? defaultSectionOrder[1]['manga']!
+                          : defaultSectionOrder[0]['manga']!,
+                    );
+                    final updatedList = await showDialog<List<String?>>(
+                      context: context,
+                      builder: (context) =>
+                          ReorderSections(initialList: initialList),
+                    );
+                    if (updatedList != null &&
+                        !updatedList.equals(initialList)) {
+                      mutationUpdateUser(
+                        Variables$Mutation$UpdateUser(
+                          mangaListOptions: Input$MediaListOptionsInput(
+                            sectionOrder: updatedList,
+                          ),
+                        ),
+                      ).then(
+                        (value) => ref
+                            .read(userProvider.notifier)
+                            .updateUser(value.parsedData),
+                      );
+                    }
+                  },
+                ),
+                CustomListSetting(
+                  type: .ANIME,
+                  initialList:
+                      user.value!.mediaListOptions!.animeList!.customLists ??
+                      [],
+                  onUpdate: (values) =>
+                      mutationUpdateUser(
+                        Variables$Mutation$UpdateUser(
+                          animeListOptions: Input$MediaListOptionsInput(
+                            customLists: values,
+                          ),
+                        ),
+                      ).then(
+                        (value) => ref
+                            .read(userProvider.notifier)
+                            .updateUser(value.parsedData),
+                      ),
+                ),
+                CustomListSetting(
+                  type: .MANGA,
+                  initialList:
+                      user.value!.mediaListOptions!.mangaList!.customLists ??
+                      [],
+                  onUpdate: (values) =>
+                      mutationUpdateUser(
+                        Variables$Mutation$UpdateUser(
+                          mangaListOptions: Input$MediaListOptionsInput(
+                            customLists: values,
+                          ),
+                        ),
+                      ).then(
+                        (value) => ref
+                            .read(userProvider.notifier)
+                            .updateUser(value.parsedData),
+                      ),
+                ),
               ],
             ),
         ],
+      ),
+    );
+  }
+
+  List<String?> combineList(
+    List<String?> customList,
+    List<String> defaultOrder,
+  ) {
+    final list = [...defaultOrder, ...customList];
+
+    return list;
+  }
+}
+
+class ReorderSections extends HookWidget {
+  const ReorderSections({super.key, required this.initialList});
+
+  final List<String?> initialList;
+
+  @override
+  Widget build(BuildContext context) {
+    final list = useState([...initialList]);
+
+    return Dialog(
+      child: ReorderableListView(
+        shrinkWrap: true,
+        onReorderItem: (oldIndex, newIndex) => list.value = [
+          ...list.value..insert(newIndex, list.value.removeAt(oldIndex)),
+        ],
+        footer: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Row(
+            spacing: 5,
+            children: [
+              TextButton(onPressed: () => context.pop(), child: Text("Cancel")),
+              if (!list.value
+                  .whereNot((l) => l == null)
+                  .toList()
+                  .equals(initialList)) ...[
+                FilledButton(
+                  onPressed: () => context.pop(
+                    list.value.whereNot((v) => v == null).toList(),
+                  ),
+                  child: Text("Save"),
+                ),
+                FilledButton(
+                  onPressed: () => list.value = [...initialList],
+                  child: Text("Revert"),
+                ),
+              ],
+            ],
+          ),
+        ),
+        children: [
+          for (var (idx, list) in list.value.indexed)
+            ListTile(key: Key("$idx"), title: Text(list ?? "")),
+        ],
+      ),
+    );
+  }
+}
+
+class CustomListSetting extends HookWidget {
+  const CustomListSetting({
+    super.key,
+    required this.initialList,
+    required this.onUpdate,
+    required this.type,
+  });
+
+  final List<String?> initialList;
+  final Enum$MediaType type;
+  final Function(List<String?> values) onUpdate;
+
+  @override
+  Widget build(BuildContext context) {
+    final customLists = useState([...initialList]);
+
+    return SettingsTile(
+      title: Text("Custom ${type == .ANIME ? "Anime" : "Manga"} List"),
+      subtitle: DefaultTextStyle(
+        style: TextStyle(),
+        child: Column(
+          crossAxisAlignment: .start,
+          children: [
+            for (var (idx, list) in customLists.value.indexed)
+              if (list != null)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: CustomListField(
+                    key: Key("$idx"),
+                    text: list,
+                    onChanged: (value) {
+                      customLists.value = [
+                        ...customLists.value
+                          ..replaceRange(idx, idx + 1, [value]),
+                      ];
+                    },
+                    onDelete: () => customLists.value = [
+                      ...customLists.value..removeAt(idx),
+                    ],
+                  ),
+                ),
+            Row(
+              children: [
+                TextButton(
+                  onPressed: () =>
+                      customLists.value = [...customLists.value, ""],
+                  child: Text('Add'),
+                ),
+                if (!customLists.value
+                    .whereNot((l) => l == null)
+                    .toList()
+                    .equals(initialList)) ...[
+                  FilledButton(
+                    onPressed: () {
+                      // remove empty strings
+                      final newLists = customLists.value
+                          .where((list) => list?.isNotEmpty == true)
+                          .toList();
+                      if (newLists.isEmpty) return;
+                      onUpdate(newLists);
+                    },
+                    child: Text('Save'),
+                  ),
+                  FilledButton(
+                    onPressed: () {
+                      customLists.value = [...initialList];
+                    },
+                    child: Text("Revert"),
+                  ),
+                ],
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class CustomListField extends HookWidget {
+  const CustomListField({
+    super.key,
+    required this.onChanged,
+    required this.onDelete,
+    required this.text,
+  });
+
+  final void Function(String value) onChanged;
+  final VoidCallback onDelete;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final textController = useTextEditingController(text: text);
+
+    // Assume the passed `text` will always be correct (Main purpose for text updates on revert)
+    useEffect(() {
+      if (text != textController.text) textController.text = text;
+      return null;
+    }, [text]);
+    return TextField(
+      controller: textController,
+      onChanged: onChanged,
+      decoration: InputDecoration(
+        border: OutlineInputBorder(borderRadius: imageRadius),
+        suffixIcon: IconButton(onPressed: onDelete, icon: Icon(Icons.clear)),
       ),
     );
   }

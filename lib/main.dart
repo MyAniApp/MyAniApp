@@ -139,8 +139,8 @@ class _MainAppState extends ConsumerState<MainApp> {
       routerConfig: goRouter,
       themeMode: themeMode,
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(color),
-      darkTheme: AppTheme.dark(color),
+      theme: AppTheme.create(color, .light),
+      darkTheme: AppTheme.create(color, .dark),
       scrollBehavior: _ScrollBehavior(),
       builder: (context, child) => MaterialUiCompatibilityBridge(child: child!),
     );
@@ -148,18 +148,10 @@ class _MainAppState extends ConsumerState<MainApp> {
 }
 
 class AppTheme {
-  static ThemeData dark(Color? seed) => ThemeData(
+  static ThemeData create(Color? seed, Brightness brightness) => ThemeData(
     colorScheme: ColorScheme.fromSeed(
       seedColor: seed ?? Colors.blue,
-      brightness: Brightness.dark,
-    ),
-    tabBarTheme: const TabBarThemeData(tabAlignment: TabAlignment.start),
-  );
-
-  static ThemeData light(Color? seed) => ThemeData(
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: seed ?? Colors.blue,
-      brightness: Brightness.light,
+      brightness: brightness,
     ),
     tabBarTheme: const TabBarThemeData(tabAlignment: TabAlignment.start),
   );

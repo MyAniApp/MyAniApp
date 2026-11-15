@@ -7,7 +7,6 @@ import 'package:myaniapp/app/home/forum/screen.dart';
 import 'package:myaniapp/common/cached_image.dart';
 import 'package:myaniapp/common/comment.dart';
 import 'package:myaniapp/common/html_render.dart';
-import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/common/markdown_editor.dart';
 import 'package:myaniapp/constants.dart';
 import 'package:myaniapp/extensions.dart';
@@ -15,6 +14,7 @@ import 'package:myaniapp/graphql/__gen/fragments/media.graphql.dart';
 import 'package:myaniapp/graphql/__gen/schema.graphql.dart';
 import 'package:myaniapp/graphql/__gen/search_media.graphql.dart';
 import 'package:myaniapp/graphql/__gen/thread.graphql.dart';
+import 'package:myaniapp/graphql/mutations.dart';
 import 'package:myaniapp/graphql/queries.dart';
 import 'package:myaniapp/main.dart';
 import 'package:myaniapp/providers/search.dart' show useSearchController;
@@ -69,14 +69,23 @@ class CreateThread extends HookConsumerWidget {
         actions: [
           _PageButton(
             pageController,
-            onSend: () {},
+            onSend: () {
+              mutationSaveThread(
+                Variables$Mutation$SaveThread(
+                  title: titleController.text,
+                  body: bodyController.text,
+                  media: selectedMedias.value.map((m) => m.id).toList(),
+                  categories: categories.map((c) => c.id).toList(),
+                ),
+              );
+            },
             onPreviewPress: () {
               mockThread.value = Query$Thread$thread(
                 createdAt: DateTime.now().millisecondsSinceEpoch ~/ 1000,
                 id: 0,
                 likeCount: 0,
                 userId: 1,
-                user: ref.read(userProvider).value?.parsedData?.Viewer,
+                user: ref.read(userProvider).value,
                 categories: selectedCategories.value
                     .map(
                       (c) => Query$Thread$thread$categories(
@@ -417,7 +426,7 @@ class _PageButton extends HookWidget {
         child: Text('Preview'),
       );
     }
-    return IconButton(icon: Icon(Icons.send), onPressed: () {});
+    return IconButton(icon: Icon(Icons.send), onPressed: onSend);
   }
 }
 

@@ -5,23 +5,64 @@ import 'package:myaniapp/main.dart';
 import 'package:myaniapp/providers/settings.dart';
 import 'package:mygraphql/graphql.dart';
 
-final userProvider = StreamProvider.autoDispose<GQLResponse<Query$Viewer>>((
-  ref,
-) async* {
-  var token = ref.watch(settingsProvider.select((value) => value.token));
-  if (token == null) {
-    yield GQLResponse(response: const {}, request: null);
-  } else {
-    var stream = gqlClient.query(
-      GQLRequest(
-        viewerQuery,
-        parseData: Query$Viewer.fromJson,
-        // fetchPolicy: FetchPolicy.noCache,
-      ),
-    );
+final userProvider =
+    StreamNotifierProvider<UserStreamProvider, Fragment$ThisUser?>(() {
+      return UserStreamProvider();
+    });
 
-    await for (var s in stream) {
-      yield s;
+class UserStreamProvider extends StreamNotifier<Fragment$ThisUser?> {
+  @override
+  Stream<Fragment$ThisUser?> build() async* {
+    var token = ref.watch(settingsProvider.select((value) => value.token));
+    if (token == null) {
+      yield null;
+    } else {
+      var stream = gqlClient.query(
+        GQLRequest(
+          viewerQuery,
+          parseData: Query$Viewer.fromJson,
+          // fetchPolicy: FetchPolicy.networkOnly,
+        ),
+      );
+
+      // ref.onDispose(() => stream)
+
+      await for (var s in stream) {
+        // ref.read(s);
+        if (!s.loading) yield s.parsedData?.Viewer;
+      }
     }
   }
-});
+
+  void updateUser(Fragment$ThisUser? user) {
+    if (user != null) state = AsyncData(user);
+  }
+
+  void logout() {
+    state = AsyncData(null);
+  }
+}
+
+// final userProvider = StreamProvider.autoDispose<Fragment$ThisUser?>((
+//   ref,
+// ) async* {
+//   var token = ref.watch(settingsProvider.select((value) => value.token));
+//   if (token == null) {
+//     yield null;
+//   } else {
+//     var stream = gqlClient.query(
+//       GQLRequest(
+//         viewerQuery,
+//         parseData: Query$Viewer.fromJson,
+//         // fetchPolicy: FetchPolicy.networkOnly,
+//       ),
+//     );
+
+//     // ref.onDispose(() => stream)
+
+//     await for (var s in stream) {
+//       // ref.read(s);
+//       if (!s.loading) yield s.parsedData?.Viewer;
+//     }
+//   }
+// });

@@ -141,10 +141,24 @@ Future<GQLResponse> mutationSaveRecommendation(
       .last;
 }
 
-Future<GQLResponse> mutationUpdateUser(
+Future<GQLResponse<Fragment$ThisUser>> mutationUpdateUser(
   Variables$Mutation$UpdateUser variables,
 ) {
   return gqlClient
-      .query(GQLRequest(updateUserQuery, variables: variables.toJson()))
+      .query(
+        GQLRequest(
+          updateUserQuery,
+          parseData: (json) => Fragment$ThisUser.fromJson(json['UpdateUser']),
+          variables: variables.toJson(),
+        ),
+      )
+      .last;
+}
+
+Future<GQLResponse> mutationSaveThread(
+  Variables$Mutation$SaveThread variables,
+) {
+  return gqlClient
+      .query(GQLRequest(saveThreadQuery, variables: variables.toJson()))
       .last;
 }

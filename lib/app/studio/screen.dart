@@ -101,7 +101,7 @@ class StudioScreen extends HookConsumerWidget {
                 context: context,
                 media: anime,
                 refetch: refetch,
-                userId: ref.read(userProvider).value?.parsedData?.Viewer?.id,
+                userId: ref.read(userProvider).value?.id,
               ),
               // onLongPress: () => MediaSheet.show(context, anime),
             );

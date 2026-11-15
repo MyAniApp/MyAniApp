@@ -1,19 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
 class SliverTabBarViewDelegate extends SliverPersistentHeaderDelegate {
-  SliverTabBarViewDelegate({
-    required this.child,
-  });
+  SliverTabBarViewDelegate({required this.child});
 
   final Widget child;
 
   @override
   Widget build(
-      BuildContext context, double shrinkOffset, bool overlapsContent) {
-    return Material(
-      elevation: 200,
-      child: child,
-    );
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) {
+    return Material(child: child);
   }
 
   @override

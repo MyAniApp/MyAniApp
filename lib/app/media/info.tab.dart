@@ -5,7 +5,6 @@ import 'package:intl/intl.dart';
 import 'package:myaniapp/common/cached_image.dart';
 import 'package:myaniapp/common/html_render.dart';
 import 'package:myaniapp/common/ink_well_image.dart';
-import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/constants.dart';
 import 'package:myaniapp/extensions.dart';
 import 'package:myaniapp/graphql/__gen/media.graphql.dart';
@@ -68,7 +67,9 @@ class MediaInfoTab extends StatelessWidget {
           ),
           child: HTMLWidget(
             key: Key(media.description ?? ''),
-            data: media.description ?? "*No description*",
+            data: media.description?.isEmpty == true
+                ? "*No description*"
+                : media.description ?? "*No description*",
             padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
             shrinkWrap: true,
             selectable: true,

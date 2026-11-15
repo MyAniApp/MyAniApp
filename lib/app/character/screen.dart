@@ -8,7 +8,6 @@ import 'package:myaniapp/common/image_viewer.dart';
 import 'package:myaniapp/common/ink_well_image.dart';
 import 'package:myaniapp/common/list_setting_button.dart';
 import 'package:myaniapp/common/list_tile_circle_avatar.dart';
-import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/common/media_cards/grid_card.dart';
 import 'package:myaniapp/common/media_cards/media_card.dart';
 import 'package:myaniapp/common/media_cards/sheet.dart';

@@ -10,7 +10,6 @@ import 'package:myaniapp/common/html_render.dart';
 import 'package:myaniapp/common/image_viewer.dart';
 import 'package:myaniapp/common/ink_well_image.dart';
 import 'package:myaniapp/common/list_setting_button.dart';
-import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/common/pagination.dart';
 import 'package:myaniapp/common/show.dart';
 import 'package:myaniapp/common/sliver_tabbar_view.dart';
@@ -504,9 +503,7 @@ class _StaffFiltersState extends ConsumerState<StaffFilters> {
           onSelected: (value) {
             setState(() {
               final userTitleLang = ref.read(
-                userProvider.select(
-                  (s) => s.value?.parsedData?.Viewer?.options?.titleLanguage,
-                ),
+                userProvider.select((s) => s.value?.options?.titleLanguage),
               );
               if (value == .TITLE_NATIVE && userTitleLang != null) {
                 vars = vars.copyWith(

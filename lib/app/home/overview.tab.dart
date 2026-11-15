@@ -35,7 +35,7 @@ class HomeLoggedInOverviewTab extends HookConsumerWidget {
       GQLRequest(
         homeOverviewQuery,
         variables: Variables$Query$HomeOverview(
-          userId: user.value!.parsedData!.Viewer!.id,
+          userId: user.value!.id,
         ).toJson(),
         parseData: Query$HomeOverview.fromJson,
       ),
@@ -174,7 +174,7 @@ class InProgress extends ConsumerWidget {
                   overlayItems: OverlayMenuItem.defaultMediaItem(
                     context: context,
                     media: entry.media!,
-                    userId: user.value?.parsedData?.Viewer?.id,
+                    userId: user.value?.id,
                     refetch: refetch,
                   ),
                 );
@@ -232,7 +232,7 @@ class InProgress extends ConsumerWidget {
                 overlayItems: OverlayMenuItem.defaultMediaItem(
                   context: context,
                   media: entry.media!,
-                  userId: user.value?.parsedData?.Viewer?.id,
+                  userId: user.value?.id,
                   refetch: refetch,
                 ),
               );
@@ -256,7 +256,7 @@ class InProgress extends ConsumerWidget {
                 overlayItems: OverlayMenuItem.defaultMediaItem(
                   context: context,
                   media: entry.media!,
-                  userId: user.value?.parsedData?.Viewer?.id,
+                  userId: user.value?.id,
                   refetch: refetch,
                 ),
               );

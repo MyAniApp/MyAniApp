@@ -3,7 +3,6 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:myaniapp/common/comment.dart';
 import 'package:myaniapp/common/html_render.dart';
-import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/common/pagination.dart';
 import 'package:myaniapp/common/thread_card.dart';
 import 'package:myaniapp/extensions.dart';

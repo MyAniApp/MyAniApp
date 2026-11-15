@@ -292,10 +292,7 @@ class GenresButton extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     var displayAdultContent = ref.watch(
-      userProvider.select(
-        (value) =>
-            value.value?.parsedData?.Viewer?.options?.displayAdultContent,
-      ),
+      userProvider.select((value) => value.value?.options?.displayAdultContent),
     );
     var (:snapshot, :fetchMore, :refetch) = gqlClient.useQuery(
       GQLRequest(

@@ -16,11 +16,31 @@ class SpoilerSyntax extends md.InlineSyntax {
 
     if (spoiler != null) {
       md.Element el = md.Element.text("spoiler", spoiler);
+      el.attributes['rel'] = 'spoiler';
       parser.addNode(el);
     }
 
     return true;
   }
+}
+
+class BlockSpoilerSyntax extends md.BlockSyntax {
+  BlockSpoilerSyntax();
+
+  @override
+  md.Node? parse(md.BlockParser parser) {
+    print("sjhkf");
+    return null;
+  }
+
+  @override
+  bool canParse(md.BlockParser parser) {
+    // TODO: implement canParse
+    return super.canParse(parser);
+  }
+
+  @override
+  RegExp get pattern => RegExp(r"~!(?:{(.*)})?([\s\S]*)!~");
 }
 
 // class SpoilerBuilder extends MarkdownElementBuilder {

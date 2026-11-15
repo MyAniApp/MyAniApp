@@ -69,53 +69,62 @@ class SettingsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: enabled == false ? null : onTap,
-      child: Padding(
-        padding: const EdgeInsetsDirectional.only(
-          start: 24,
-          end: 20,
-          top: 10,
-          bottom: 10,
-        ),
-        child: Row(
-          children: [
-            if (icon != null)
-              Padding(
-                padding: const EdgeInsets.only(right: 10),
-                child: IconTheme(
-                  data: IconThemeData(color: context.theme.hintColor),
-                  child: icon!,
-                ),
-              ),
-            Expanded(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  DefaultTextStyle(
-                    style:
-                        context.theme.textTheme.bodyLarge ?? const TextStyle(),
-                    child: title,
+    return Card(
+      clipBehavior: .hardEdge,
+      elevation: 0,
+      color: Colors.transparent,
+      borderOnForeground: false,
+      shadowColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
+      child: InkWell(
+        onTap: enabled == false ? null : onTap,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.only(
+            start: 24,
+            end: 20,
+            top: 10,
+            bottom: 10,
+          ),
+          child: Row(
+            children: [
+              if (icon != null)
+                Padding(
+                  padding: const EdgeInsets.only(right: 10),
+                  child: IconTheme(
+                    data: IconThemeData(color: context.theme.hintColor),
+                    child: icon!,
                   ),
-                  if (subtitle != null)
+                ),
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     DefaultTextStyle(
                       style:
-                          (context.theme.primaryTextTheme.bodyMedium ??
-                                  const TextStyle())
-                              .copyWith(
-                                color: context.theme.hintColor,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                      maxLines: 1,
-                      child: subtitle!,
+                          context.theme.textTheme.bodyLarge ??
+                          const TextStyle(),
+                      child: title,
                     ),
-                ],
+                    if (subtitle != null)
+                      DefaultTextStyle(
+                        style:
+                            (context.theme.primaryTextTheme.bodyMedium ??
+                                    const TextStyle())
+                                .copyWith(
+                                  color: context.theme.hintColor,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                        maxLines: 1,
+                        child: subtitle!,
+                      ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: 10),
-            ?child,
-          ],
+              const SizedBox(width: 10),
+              ?child,
+            ],
+          ),
         ),
       ),
     );

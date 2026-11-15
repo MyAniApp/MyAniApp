@@ -57,7 +57,7 @@ class _StaffProductionRolesScreenState
             context: context,
             media: media.node!,
             refetch: () {},
-            userId: ref.read(userProvider).value?.parsedData?.Viewer?.id,
+            userId: ref.read(userProvider).value?.id,
           ),
           underTitle: Show(
             when: media.staffRole != null,

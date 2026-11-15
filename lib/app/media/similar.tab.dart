@@ -73,7 +73,7 @@ class MediaSimilarTab extends HookConsumerWidget {
                   context: context,
                   media: media,
                   refetch: refetch,
-                  userId: ref.read(userProvider).value?.parsedData?.Viewer?.id,
+                  userId: ref.read(userProvider).value?.id,
                 ),
               );
             },
@@ -118,7 +118,7 @@ class MediaSimilarTab extends HookConsumerWidget {
                   context: context,
                   media: media,
                   refetch: refetch,
-                  userId: ref.read(userProvider).value?.parsedData?.Viewer?.id,
+                  userId: ref.read(userProvider).value?.id,
                 ),
               );
             },

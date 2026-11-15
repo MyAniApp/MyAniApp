@@ -1,8 +1,8 @@
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:myaniapp/app/user/favorites.screen.dart';
 import 'package:myaniapp/common/html_render.dart';
-import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/common/media_cards/grid_card.dart';
 import 'package:myaniapp/common/media_cards/sheet.dart';
 import 'package:myaniapp/common/text_viewall_button.dart';
@@ -10,19 +10,20 @@ import 'package:myaniapp/constants.dart';
 import 'package:myaniapp/extensions.dart';
 import 'package:myaniapp/graphql/__gen/user.graphql.dart';
 import 'package:myaniapp/graphql/__gen/schema.graphql.dart';
+import 'package:myaniapp/providers/user.dart';
 import 'package:myaniapp/routes.dart';
 
-class UserInfoTab extends StatelessWidget {
+class UserInfoTab extends ConsumerWidget {
   const UserInfoTab({super.key, required this.user});
 
   final Query$User$User user;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return ListView(
       padding: const EdgeInsets.all(0),
       children: [
-        if (user.about != null)
+        if (user.about != null || ref.read(userProvider).value?.id == user.id)
           Container(
             constraints: const BoxConstraints(maxHeight: 150),
             margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
@@ -33,7 +34,7 @@ class UserInfoTab extends StatelessWidget {
               borderRadius: imageRadius,
             ),
             child: HTMLWidget(
-              data: user.about!,
+              data: user.about ?? "*empty*",
               padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
               shrinkWrap: true,
               selectable: true,

@@ -689,6 +689,13 @@ const fragmentDefinitionThisUser = FragmentDefinitionNode(
               selectionSet: null,
             ),
             FieldNode(
+              name: NameNode(value: 'profileColor'),
+              alias: null,
+              arguments: [],
+              directives: [],
+              selectionSet: null,
+            ),
+            FieldNode(
               name: NameNode(value: '__typename'),
               alias: null,
               arguments: [],
@@ -1540,6 +1547,7 @@ class Fragment$ThisUser$options {
     this.staffNameLanguage,
     this.activityMergeTime,
     this.restrictMessagesToFollowing,
+    this.profileColor,
     this.$__typename = 'UserOptions',
   });
 
@@ -1554,6 +1562,7 @@ class Fragment$ThisUser$options {
     final l$staffNameLanguage = json['staffNameLanguage'];
     final l$activityMergeTime = json['activityMergeTime'];
     final l$restrictMessagesToFollowing = json['restrictMessagesToFollowing'];
+    final l$profileColor = json['profileColor'];
     final l$$__typename = json['__typename'];
     return Fragment$ThisUser$options(
       displayAdultContent: (l$displayAdultContent as bool?),
@@ -1572,6 +1581,7 @@ class Fragment$ThisUser$options {
             ),
       activityMergeTime: (l$activityMergeTime as int?),
       restrictMessagesToFollowing: (l$restrictMessagesToFollowing as bool?),
+      profileColor: (l$profileColor as String?),
       $__typename: (l$$__typename as String),
     );
   }
@@ -1593,6 +1603,8 @@ class Fragment$ThisUser$options {
   final int? activityMergeTime;
 
   final bool? restrictMessagesToFollowing;
+
+  final String? profileColor;
 
   final String $__typename;
 
@@ -1621,6 +1633,8 @@ class Fragment$ThisUser$options {
     _resultData['activityMergeTime'] = l$activityMergeTime;
     final l$restrictMessagesToFollowing = restrictMessagesToFollowing;
     _resultData['restrictMessagesToFollowing'] = l$restrictMessagesToFollowing;
+    final l$profileColor = profileColor;
+    _resultData['profileColor'] = l$profileColor;
     final l$$__typename = $__typename;
     _resultData['__typename'] = l$$__typename;
     return _resultData;
@@ -1637,6 +1651,7 @@ class Fragment$ThisUser$options {
     final l$staffNameLanguage = staffNameLanguage;
     final l$activityMergeTime = activityMergeTime;
     final l$restrictMessagesToFollowing = restrictMessagesToFollowing;
+    final l$profileColor = profileColor;
     final l$$__typename = $__typename;
     return Object.hashAll([
       l$displayAdultContent,
@@ -1648,6 +1663,7 @@ class Fragment$ThisUser$options {
       l$staffNameLanguage,
       l$activityMergeTime,
       l$restrictMessagesToFollowing,
+      l$profileColor,
       l$$__typename,
     ]);
   }
@@ -1710,6 +1726,11 @@ class Fragment$ThisUser$options {
     if (l$restrictMessagesToFollowing != lOther$restrictMessagesToFollowing) {
       return false;
     }
+    final l$profileColor = profileColor;
+    final lOther$profileColor = other.profileColor;
+    if (l$profileColor != lOther$profileColor) {
+      return false;
+    }
     final l$$__typename = $__typename;
     final lOther$$__typename = other.$__typename;
     if (l$$__typename != lOther$$__typename) {
@@ -1744,6 +1765,7 @@ abstract class CopyWith$Fragment$ThisUser$options<TRes> {
     Enum$UserStaffNameLanguage? staffNameLanguage,
     int? activityMergeTime,
     bool? restrictMessagesToFollowing,
+    String? profileColor,
     String? $__typename,
   });
 }
@@ -1768,6 +1790,7 @@ class _CopyWithImpl$Fragment$ThisUser$options<TRes>
     Object? staffNameLanguage = _undefined,
     Object? activityMergeTime = _undefined,
     Object? restrictMessagesToFollowing = _undefined,
+    Object? profileColor = _undefined,
     Object? $__typename = _undefined,
   }) => _then(
     Fragment$ThisUser$options(
@@ -1799,6 +1822,9 @@ class _CopyWithImpl$Fragment$ThisUser$options<TRes>
       restrictMessagesToFollowing: restrictMessagesToFollowing == _undefined
           ? _instance.restrictMessagesToFollowing
           : (restrictMessagesToFollowing as bool?),
+      profileColor: profileColor == _undefined
+          ? _instance.profileColor
+          : (profileColor as String?),
       $__typename: $__typename == _undefined || $__typename == null
           ? _instance.$__typename
           : ($__typename as String),
@@ -1822,6 +1848,7 @@ class _CopyWithStubImpl$Fragment$ThisUser$options<TRes>
     Enum$UserStaffNameLanguage? staffNameLanguage,
     int? activityMergeTime,
     bool? restrictMessagesToFollowing,
+    String? profileColor,
     String? $__typename,
   }) => _res;
 }

@@ -133,7 +133,7 @@ class _MediaSearchScreenState extends ConsumerState<MediaSearchScreen> {
         child: () => HookBuilder(
           builder: (context) {
             var (:snapshot, :fetchMore, :refetch) = gqlClient.useQuery(
-              query!.toReq(ref.read(userProvider).value?.parsedData?.Viewer),
+              query!.toReq(ref.read(userProvider).value),
             );
 
             return RefreshIndicator.adaptive(
@@ -173,12 +173,7 @@ class _MediaSearchScreenState extends ConsumerState<MediaSearchScreen> {
                           context: context,
                           media: media,
                           refetch: refetch,
-                          userId: ref
-                              .read(userProvider)
-                              .value
-                              ?.parsedData
-                              ?.Viewer
-                              ?.id,
+                          userId: ref.read(userProvider).value?.id,
                         ),
                         // onLongPress: () => MediaSheet.show(context, media),
                         onTap: () => context.push(

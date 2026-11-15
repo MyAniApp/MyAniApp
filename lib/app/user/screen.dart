@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:myaniapp/app/settings/screen.dart';
 import 'package:myaniapp/app/user/activities.tab.dart';
 import 'package:myaniapp/app/user/info.tab.dart';
 import 'package:myaniapp/app/user/reviews.tab.dart';
@@ -20,6 +21,7 @@ import 'package:myaniapp/graphql/queries.dart';
 import 'package:myaniapp/common/gql_widget.dart';
 import 'package:myaniapp/main.dart';
 import 'package:mygraphql/graphql.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class UserScreen extends StatefulHookWidget {
   const UserScreen({super.key, required this.name, this.placeholder});
@@ -76,29 +78,37 @@ class _UserScreenState extends State<UserScreen>
 
         var data = snapshot.parsedData?.User;
 
-        return Scaffold(
-          body: NestedScrollView(
-            headerSliverBuilder: (context, innerBoxIsScrolled) => [
-              UserAppBar(data: data, placeholderData: widget.placeholder),
-              if (tabs.isNotEmpty)
-                SliverPersistentHeader(
-                  delegate: SliverTabBarViewDelegate(
-                    child: TabBar(
-                      controller: _tabController,
-                      isScrollable: true,
-                      tabs: [for (var tab in tabs) Tab(text: tab.$2)],
+        return Theme(
+          data: AppTheme.create(
+            defaultProfileColors[data?.options?.profileColor]?.hexToColor() ??
+                data?.options?.profileColor?.hexToColor() ??
+                context.theme.primaryColor,
+            context.theme.brightness,
+          ),
+          child: Scaffold(
+            body: NestedScrollView(
+              headerSliverBuilder: (context, innerBoxIsScrolled) => [
+                UserAppBar(data: data, placeholderData: widget.placeholder),
+                if (tabs.isNotEmpty)
+                  SliverPersistentHeader(
+                    delegate: SliverTabBarViewDelegate(
+                      child: TabBar(
+                        controller: _tabController,
+                        isScrollable: true,
+                        tabs: [for (var tab in tabs) Tab(text: tab.$2)],
+                      ),
                     ),
                   ),
+              ],
+              body: Show(
+                when: data != null,
+                fallback: const Center(
+                  child: CircularProgressIndicator.adaptive(),
                 ),
-            ],
-            body: Show(
-              when: data != null,
-              fallback: const Center(
-                child: CircularProgressIndicator.adaptive(),
-              ),
-              child: () => TabBarView(
-                controller: _tabController,
-                children: [for (var tab in tabs) tab.$1],
+                child: () => TabBarView(
+                  controller: _tabController,
+                  children: [for (var tab in tabs) tab.$1],
+                ),
               ),
             ),
           ),
@@ -143,6 +153,15 @@ class UserAppBar extends StatelessWidget {
       title: InvisibleExpandedTitle(
         child: Text((data ?? placeholderData)!.name, maxLines: 2),
       ),
+      actions: [
+        if (data != null)
+          IconButton(
+            onPressed: () {
+              launchUrl(Uri.parse("https://anilist.co/user/${data!.id}"));
+            },
+            icon: Icon(Icons.open_in_browser),
+          ),
+      ],
       leading: Padding(
         padding: const EdgeInsets.all(8.0),
         child: SafeArea(

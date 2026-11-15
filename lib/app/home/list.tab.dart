@@ -43,7 +43,7 @@ class _HomeListTabState extends ConsumerState<HomeListTab> {
       GQLRequest(
         mediaListQuery,
         variables: Variables$Query$MediaList(
-          userName: user.value!.parsedData!.Viewer!.name,
+          userName: user.value!.name,
           type: mediaType,
         ).toJson(),
         parseData: Query$MediaList.fromJson,

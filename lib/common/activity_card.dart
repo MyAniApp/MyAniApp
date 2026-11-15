@@ -8,7 +8,6 @@ import 'package:myaniapp/common/comment.dart';
 import 'package:myaniapp/common/dialogs/confirmation.dart';
 import 'package:myaniapp/common/html_render.dart';
 import 'package:myaniapp/common/ink_well_image.dart';
-import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/common/media_cards/grid_card.dart';
 import 'package:myaniapp/common/media_cards/sheet.dart';
 import 'package:myaniapp/constants.dart';
@@ -221,9 +220,7 @@ class _ActivityCardFooter extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    var thisUserId = ref.read(
-      userProvider.select((value) => value.value?.parsedData?.Viewer?.id),
-    );
+    var thisUserId = ref.read(userProvider.select((value) => value.value?.id));
 
     return Row(
       spacing: 5,

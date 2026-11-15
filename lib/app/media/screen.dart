@@ -149,7 +149,7 @@ class FloatingButtons extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     var user = ref.watch(userProvider);
 
-    if (user.value?.data == null) return const SizedBox();
+    if (user.value == null) return const SizedBox();
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8.0),
@@ -161,7 +161,7 @@ class FloatingButtons extends ConsumerWidget {
               onPressed: () => MediaEditorDialog.show(
                 context,
                 media,
-                user.value!.parsedData!.Viewer!.id,
+                user.value!.id,
                 onSave: onUpdate,
                 onDelete: onUpdate,
               ),

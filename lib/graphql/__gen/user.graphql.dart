@@ -458,6 +458,30 @@ const documentNodeQueryUser = DocumentNode(
                   ),
                 ),
                 FieldNode(
+                  name: NameNode(value: 'options'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: SelectionSetNode(
+                    selections: [
+                      FieldNode(
+                        name: NameNode(value: 'profileColor'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                      FieldNode(
+                        name: NameNode(value: '__typename'),
+                        alias: null,
+                        arguments: [],
+                        directives: [],
+                        selectionSet: null,
+                      ),
+                    ],
+                  ),
+                ),
+                FieldNode(
                   name: NameNode(value: 'statistics'),
                   alias: null,
                   arguments: [],
@@ -915,6 +939,7 @@ class Query$User$User implements Fragment$UserFragment {
     this.bannerImage,
     this.about,
     this.mediaListOptions,
+    this.options,
     this.statistics,
     this.favourites,
   });
@@ -930,6 +955,7 @@ class Query$User$User implements Fragment$UserFragment {
     final l$bannerImage = json['bannerImage'];
     final l$about = json['about'];
     final l$mediaListOptions = json['mediaListOptions'];
+    final l$options = json['options'];
     final l$statistics = json['statistics'];
     final l$favourites = json['favourites'];
     return Query$User$User(
@@ -950,6 +976,11 @@ class Query$User$User implements Fragment$UserFragment {
           ? null
           : Query$User$User$mediaListOptions.fromJson(
               (l$mediaListOptions as Map<String, dynamic>),
+            ),
+      options: l$options == null
+          ? null
+          : Query$User$User$options.fromJson(
+              (l$options as Map<String, dynamic>),
             ),
       statistics: l$statistics == null
           ? null
@@ -984,6 +1015,8 @@ class Query$User$User implements Fragment$UserFragment {
 
   final Query$User$User$mediaListOptions? mediaListOptions;
 
+  final Query$User$User$options? options;
+
   final Query$User$User$statistics? statistics;
 
   final Query$User$User$favourites? favourites;
@@ -1012,6 +1045,8 @@ class Query$User$User implements Fragment$UserFragment {
     _resultData['about'] = l$about;
     final l$mediaListOptions = mediaListOptions;
     _resultData['mediaListOptions'] = l$mediaListOptions?.toJson();
+    final l$options = options;
+    _resultData['options'] = l$options?.toJson();
     final l$statistics = statistics;
     _resultData['statistics'] = l$statistics?.toJson();
     final l$favourites = favourites;
@@ -1031,6 +1066,7 @@ class Query$User$User implements Fragment$UserFragment {
     final l$bannerImage = bannerImage;
     final l$about = about;
     final l$mediaListOptions = mediaListOptions;
+    final l$options = options;
     final l$statistics = statistics;
     final l$favourites = favourites;
     return Object.hashAll([
@@ -1046,6 +1082,7 @@ class Query$User$User implements Fragment$UserFragment {
       l$bannerImage,
       l$about,
       l$mediaListOptions,
+      l$options,
       l$statistics,
       l$favourites,
     ]);
@@ -1120,6 +1157,11 @@ class Query$User$User implements Fragment$UserFragment {
     if (l$mediaListOptions != lOther$mediaListOptions) {
       return false;
     }
+    final l$options = options;
+    final lOther$options = other.options;
+    if (l$options != lOther$options) {
+      return false;
+    }
     final l$statistics = statistics;
     final lOther$statistics = other.statistics;
     if (l$statistics != lOther$statistics) {
@@ -1159,11 +1201,13 @@ abstract class CopyWith$Query$User$User<TRes> {
     String? bannerImage,
     String? about,
     Query$User$User$mediaListOptions? mediaListOptions,
+    Query$User$User$options? options,
     Query$User$User$statistics? statistics,
     Query$User$User$favourites? favourites,
   });
   CopyWith$Query$User$User$avatar<TRes> get avatar;
   CopyWith$Query$User$User$mediaListOptions<TRes> get mediaListOptions;
+  CopyWith$Query$User$User$options<TRes> get options;
   CopyWith$Query$User$User$statistics<TRes> get statistics;
   CopyWith$Query$User$User$favourites<TRes> get favourites;
 }
@@ -1189,6 +1233,7 @@ class _CopyWithImpl$Query$User$User<TRes>
     Object? bannerImage = _undefined,
     Object? about = _undefined,
     Object? mediaListOptions = _undefined,
+    Object? options = _undefined,
     Object? statistics = _undefined,
     Object? favourites = _undefined,
   }) => _then(
@@ -1219,6 +1264,9 @@ class _CopyWithImpl$Query$User$User<TRes>
       mediaListOptions: mediaListOptions == _undefined
           ? _instance.mediaListOptions
           : (mediaListOptions as Query$User$User$mediaListOptions?),
+      options: options == _undefined
+          ? _instance.options
+          : (options as Query$User$User$options?),
       statistics: statistics == _undefined
           ? _instance.statistics
           : (statistics as Query$User$User$statistics?),
@@ -1242,6 +1290,16 @@ class _CopyWithImpl$Query$User$User<TRes>
         : CopyWith$Query$User$User$mediaListOptions(
             local$mediaListOptions,
             (e) => call(mediaListOptions: e),
+          );
+  }
+
+  CopyWith$Query$User$User$options<TRes> get options {
+    final local$options = _instance.options;
+    return local$options == null
+        ? CopyWith$Query$User$User$options.stub(_then(_instance))
+        : CopyWith$Query$User$User$options(
+            local$options,
+            (e) => call(options: e),
           );
   }
 
@@ -1283,6 +1341,7 @@ class _CopyWithStubImpl$Query$User$User<TRes>
     String? bannerImage,
     String? about,
     Query$User$User$mediaListOptions? mediaListOptions,
+    Query$User$User$options? options,
     Query$User$User$statistics? statistics,
     Query$User$User$favourites? favourites,
   }) => _res;
@@ -1292,6 +1351,9 @@ class _CopyWithStubImpl$Query$User$User<TRes>
 
   CopyWith$Query$User$User$mediaListOptions<TRes> get mediaListOptions =>
       CopyWith$Query$User$User$mediaListOptions.stub(_res);
+
+  CopyWith$Query$User$User$options<TRes> get options =>
+      CopyWith$Query$User$User$options.stub(_res);
 
   CopyWith$Query$User$User$statistics<TRes> get statistics =>
       CopyWith$Query$User$User$statistics.stub(_res);
@@ -1513,6 +1575,114 @@ class _CopyWithStubImpl$Query$User$User$mediaListOptions<TRes>
   TRes _res;
 
   call({Enum$ScoreFormat? scoreFormat, String? $__typename}) => _res;
+}
+
+class Query$User$User$options {
+  Query$User$User$options({
+    this.profileColor,
+    this.$__typename = 'UserOptions',
+  });
+
+  factory Query$User$User$options.fromJson(Map<String, dynamic> json) {
+    final l$profileColor = json['profileColor'];
+    final l$$__typename = json['__typename'];
+    return Query$User$User$options(
+      profileColor: (l$profileColor as String?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String? profileColor;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$profileColor = profileColor;
+    _resultData['profileColor'] = l$profileColor;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$profileColor = profileColor;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$profileColor, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$User$User$options || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$profileColor = profileColor;
+    final lOther$profileColor = other.profileColor;
+    if (l$profileColor != lOther$profileColor) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$User$User$options on Query$User$User$options {
+  CopyWith$Query$User$User$options<Query$User$User$options> get copyWith =>
+      CopyWith$Query$User$User$options(this, (i) => i);
+}
+
+abstract class CopyWith$Query$User$User$options<TRes> {
+  factory CopyWith$Query$User$User$options(
+    Query$User$User$options instance,
+    TRes Function(Query$User$User$options) then,
+  ) = _CopyWithImpl$Query$User$User$options;
+
+  factory CopyWith$Query$User$User$options.stub(TRes res) =
+      _CopyWithStubImpl$Query$User$User$options;
+
+  TRes call({String? profileColor, String? $__typename});
+}
+
+class _CopyWithImpl$Query$User$User$options<TRes>
+    implements CopyWith$Query$User$User$options<TRes> {
+  _CopyWithImpl$Query$User$User$options(this._instance, this._then);
+
+  final Query$User$User$options _instance;
+
+  final TRes Function(Query$User$User$options) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? profileColor = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Query$User$User$options(
+      profileColor: profileColor == _undefined
+          ? _instance.profileColor
+          : (profileColor as String?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Query$User$User$options<TRes>
+    implements CopyWith$Query$User$User$options<TRes> {
+  _CopyWithStubImpl$Query$User$User$options(this._res);
+
+  TRes _res;
+
+  call({String? profileColor, String? $__typename}) => _res;
 }
 
 class Query$User$User$statistics {

@@ -10,7 +10,6 @@ import 'package:myaniapp/common/markdown_editor.dart';
 import 'package:myaniapp/common/pagination.dart';
 import 'package:myaniapp/constants.dart';
 import 'package:myaniapp/graphql/__gen/home_activities.graphql.dart';
-import 'package:myaniapp/graphql/__gen/schema.graphql.dart';
 import 'package:myaniapp/graphql/mutations.dart';
 import 'package:myaniapp/graphql/queries.dart';
 import 'package:myaniapp/common/gql_widget.dart';
@@ -55,8 +54,7 @@ class HomeActivitiesTab extends HookConsumerWidget {
         parseData: (json) {
           var list = Query$HomeActivities.fromJson(json);
           if (hideAdultContent ||
-              user.value?.parsedData?.Viewer?.options?.displayAdultActivities ==
-                  false) {
+              user.value?.options?.displayAdultActivities == false) {
             return list.copyWith(
               Page: list.Page?.copyWith(
                 activities: [
@@ -133,7 +131,7 @@ class HomeActivitiesTab extends HookConsumerWidget {
               ),
               icon: Icon(Icons.filter_alt_outlined),
             ),
-            if (user.value?.data != null)
+            if (user.value != null)
               Switch.adaptive(
                 value: isFollowing.value,
                 thumbIcon: WidgetStateProperty.resolveWith(getThumbIcon),
