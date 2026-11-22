@@ -64,7 +64,7 @@ class MediaEditorDialog extends HookConsumerWidget {
           userId: userId,
         ).toJson(),
         parseData: Query$MediaEntry.fromJson,
-        fetchPolicy: FetchPolicy.networkOnly,
+        fetchPolicy: FetchPolicy.noCache,
       ),
     );
 
@@ -163,6 +163,12 @@ class __MediaEditorViewState extends ConsumerState<_MediaEditorView> {
       repeat: widget.entry.repeat,
       score: widget.entry.score,
       status: widget.entry.status,
+      advancedScores: [
+        ...?(widget.entry.advancedScores as Map?)?.values.map(
+          (m) => double.tryParse("$m"),
+        ),
+      ],
+      // scoreRaw: widget.entry.s
     );
 
     og = options.copyWith();
@@ -172,7 +178,7 @@ class __MediaEditorViewState extends ConsumerState<_MediaEditorView> {
   Widget build(BuildContext context) {
     var userId = ref.watch(userProvider.select((value) => value.value?.id));
     var enabled = userId == widget.entry.user?.id;
-    // print(widget.entry.customLists);
+    debugPrint(options.toJson().toString());
     // var builtCustomList = options.customLists.build();
 
     return Scaffold(
@@ -249,22 +255,6 @@ class __MediaEditorViewState extends ConsumerState<_MediaEditorView> {
                 onSelected: (value) =>
                     setState(() => options = options.copyWith(status: value)),
               ),
-              // SettingsTile(
-              //   title: Text(widget.entry.media?.type == Enum$MediaType.ANIME
-              //       ? "Episodes Watched"
-              //       : "Chapters Read"),
-              //   child: NumberPicker(
-              //     minValue: 0,
-              //     maxValue: widget.entry.media?.episodes ??
-              //         widget.entry.media?.chapters ??
-              //         (options.progress ?? 0) + 100,
-              //     onChanged: (value) => setState(
-              //         () => options = options.copyWith(progress: value)),
-              //     value: options.progress ?? 0,
-              //     axis: Axis.horizontal,
-              //     itemWidth: 50,
-              //   ),
-              // ),
               SettingIntNumber(
                 title: widget.entry.media?.type == Enum$MediaType.ANIME
                     ? "Episodes Watched"
@@ -364,7 +354,8 @@ class __MediaEditorViewState extends ConsumerState<_MediaEditorView> {
                     (Enum$ScoreFormat.POINT_3) => options.score ?? 0,
                     (Enum$ScoreFormat.POINT_5) => (options.score ?? 0).toInt(),
                     (Enum$ScoreFormat.POINT_10) => (options.score ?? 0).toInt(),
-                    (Enum$ScoreFormat.POINT_10_DECIMAL) => (options.score ?? 0),
+                    (Enum$ScoreFormat.POINT_10_DECIMAL) =>
+                      ((options.score ?? 0) * 10).round() / 10,
                     (Enum$ScoreFormat.POINT_100) =>
                       (options.score ?? 0).toInt(),
                     _ => options.score ?? 0,
@@ -379,7 +370,7 @@ class __MediaEditorViewState extends ConsumerState<_MediaEditorView> {
                     (Enum$ScoreFormat.POINT_10) => 10,
                     (Enum$ScoreFormat.POINT_10_DECIMAL) => 10.0,
                     (Enum$ScoreFormat.POINT_100) => 100,
-                    Enum$ScoreFormat() => throw UnimplementedError(),
+                    Enum$ScoreFormat() => null,
                   },
                   onChanged: (value) {
                     setState(
@@ -510,8 +501,48 @@ class __MediaEditorViewState extends ConsumerState<_MediaEditorView> {
               onChanged: (note) => options = options.copyWith(notes: note),
               enabled: userId == widget.entry.user?.id,
             ),
+          if (widget.entry.user!.mediaListOptions!.scoreFormat !=
+                  Enum$ScoreFormat.POINT_3 &&
+              widget
+                      .entry
+                      .user!
+                      .mediaListOptions!
+                      .animeList!
+                      .advancedScoringEnabled ==
+                  true &&
+              widget.entry.advancedScores != null)
+            SettingsSection(
+              title: "Advanced Scores",
+              tiles: [
+                for (final (idx, score)
+                    in (widget.entry.advancedScores as Map).entries.indexed)
+                  SettingTileNumber(
+                    title: score.key,
+                    value: double.parse("${score.value}"),
+                    onChanged: (value) {
+                      // print(value);
+                      setState(() {
+                        options.advancedScores![idx] = value;
+                        calculateScore();
+                      });
+                    },
+                  ),
+              ],
+            ),
         ],
       ),
+    );
+  }
+
+  void calculateScore() {
+    options = options.copyWith(
+      score: options.advancedScores?.isNotEmpty == true
+          ? ((options.advancedScores!.reduce(
+                      (value, element) => value! + element!,
+                    ) ??
+                    0) /
+                options.advancedScores!.length)
+          : options.score,
     );
   }
 }
@@ -581,7 +612,7 @@ class SettingTileNumber<T extends num> extends HookWidget {
     useEffect(() {
       Future(() {
         if (textEditingController.text.isEmpty) {
-          onChanged(0 as T);
+          onChanged(value is double ? 0.0 as T : 0 as T);
         } else {
           var num = value is int
               ? int.tryParse(textEditingController.text)
@@ -601,15 +632,19 @@ class SettingTileNumber<T extends num> extends HookWidget {
       return null;
     }, [textEditingUpdate]);
 
+    useEffect(() {
+      textEditingController.text = value.toString();
+    }, [value]);
+
     return SettingsTile(
       title: Text(title),
       child: Row(
         children: [
           if (enabled == false)
-            Text(value.toString())
+            Text(value.toStringAsFixed(2))
           else
             SizedBox(
-              width: 50,
+              width: 100,
               height: 30,
               child: TextField(
                 controller: textEditingController,

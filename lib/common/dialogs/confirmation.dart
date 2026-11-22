@@ -3,15 +3,23 @@ import 'package:go_router/go_router.dart';
 import 'package:myaniapp/extensions.dart';
 
 class ConfirmationDialog extends StatelessWidget {
-  const ConfirmationDialog(
-      {super.key, required this.thing, required this.onConfirm, this.delete});
+  const ConfirmationDialog({
+    super.key,
+    required this.thing,
+    required this.onConfirm,
+    this.delete,
+  });
 
   final String thing;
   final bool? delete;
   final VoidCallback onConfirm;
 
-  static void show(BuildContext context, String thing, VoidCallback onConfirm,
-      {bool? delete}) {
+  static void show(
+    BuildContext context,
+    String thing,
+    VoidCallback onConfirm, {
+    bool? delete,
+  }) {
     showDialog(
       context: context,
       builder: (context) => ConfirmationDialog(
@@ -39,9 +47,7 @@ class ConfirmationDialog extends StatelessWidget {
                 "Deleting can not be undone",
                 style: context.theme.textTheme.labelMedium,
               ),
-            const SizedBox(
-              height: 20,
-            ),
+            const SizedBox(height: 20),
             Align(
               alignment: Alignment.bottomRight,
               child: Row(
@@ -50,17 +56,15 @@ class ConfirmationDialog extends StatelessWidget {
                   ElevatedButton(
                     onPressed: () {
                       onConfirm();
-                      context.canPop();
+                      context.pop();
                     },
                     child: delete == true
                         ? const Text("Delete")
                         : const Text("Yes"),
                   ),
-                  const SizedBox(
-                    width: 5,
-                  ),
+                  const SizedBox(width: 5),
                   TextButton(
-                    onPressed: () => context.canPop(),
+                    onPressed: () => context.pop(),
                     child: const Text("    Back    "),
                   ),
                 ],

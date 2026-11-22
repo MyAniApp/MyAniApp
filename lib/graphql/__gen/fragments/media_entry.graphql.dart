@@ -19,6 +19,7 @@ class Fragment$MediaListEntry {
     this.repeat,
     this.score,
     this.customLists,
+    this.advancedScores,
     this.startedAt,
     this.completedAt,
     this.media,
@@ -39,6 +40,7 @@ class Fragment$MediaListEntry {
     final l$repeat = json['repeat'];
     final l$score = json['score'];
     final l$customLists = json['customLists'];
+    final l$advancedScores = json['advancedScores'];
     final l$startedAt = json['startedAt'];
     final l$completedAt = json['completedAt'];
     final l$media = json['media'];
@@ -59,6 +61,7 @@ class Fragment$MediaListEntry {
       repeat: (l$repeat as int?),
       score: (l$score as num?)?.toDouble(),
       customLists: (l$customLists as dynamic?),
+      advancedScores: (l$advancedScores as dynamic?),
       startedAt: l$startedAt == null
           ? null
           : Fragment$FuzzyDate.fromJson((l$startedAt as Map<String, dynamic>)),
@@ -102,6 +105,8 @@ class Fragment$MediaListEntry {
 
   final dynamic? customLists;
 
+  final dynamic? advancedScores;
+
   final Fragment$FuzzyDate? startedAt;
 
   final Fragment$FuzzyDate? completedAt;
@@ -140,6 +145,8 @@ class Fragment$MediaListEntry {
     _resultData['score'] = l$score;
     final l$customLists = customLists;
     _resultData['customLists'] = l$customLists;
+    final l$advancedScores = advancedScores;
+    _resultData['advancedScores'] = l$advancedScores;
     final l$startedAt = startedAt;
     _resultData['startedAt'] = l$startedAt?.toJson();
     final l$completedAt = completedAt;
@@ -166,6 +173,7 @@ class Fragment$MediaListEntry {
     final l$repeat = repeat;
     final l$score = score;
     final l$customLists = customLists;
+    final l$advancedScores = advancedScores;
     final l$startedAt = startedAt;
     final l$completedAt = completedAt;
     final l$media = media;
@@ -184,6 +192,7 @@ class Fragment$MediaListEntry {
       l$repeat,
       l$score,
       l$customLists,
+      l$advancedScores,
       l$startedAt,
       l$completedAt,
       l$media,
@@ -264,6 +273,11 @@ class Fragment$MediaListEntry {
     if (l$customLists != lOther$customLists) {
       return false;
     }
+    final l$advancedScores = advancedScores;
+    final lOther$advancedScores = other.advancedScores;
+    if (l$advancedScores != lOther$advancedScores) {
+      return false;
+    }
     final l$startedAt = startedAt;
     final lOther$startedAt = other.startedAt;
     if (l$startedAt != lOther$startedAt) {
@@ -316,6 +330,7 @@ abstract class CopyWith$Fragment$MediaListEntry<TRes> {
     int? repeat,
     double? score,
     dynamic? customLists,
+    dynamic? advancedScores,
     Fragment$FuzzyDate? startedAt,
     Fragment$FuzzyDate? completedAt,
     Fragment$MediaListEntry$media? media,
@@ -350,6 +365,7 @@ class _CopyWithImpl$Fragment$MediaListEntry<TRes>
     Object? repeat = _undefined,
     Object? score = _undefined,
     Object? customLists = _undefined,
+    Object? advancedScores = _undefined,
     Object? startedAt = _undefined,
     Object? completedAt = _undefined,
     Object? media = _undefined,
@@ -385,6 +401,9 @@ class _CopyWithImpl$Fragment$MediaListEntry<TRes>
       customLists: customLists == _undefined
           ? _instance.customLists
           : (customLists as dynamic?),
+      advancedScores: advancedScores == _undefined
+          ? _instance.advancedScores
+          : (advancedScores as dynamic?),
       startedAt: startedAt == _undefined
           ? _instance.startedAt
           : (startedAt as Fragment$FuzzyDate?),
@@ -451,6 +470,7 @@ class _CopyWithStubImpl$Fragment$MediaListEntry<TRes>
     int? repeat,
     double? score,
     dynamic? customLists,
+    dynamic? advancedScores,
     Fragment$FuzzyDate? startedAt,
     Fragment$FuzzyDate? completedAt,
     Fragment$MediaListEntry$media? media,
@@ -575,6 +595,13 @@ const fragmentDefinitionMediaListEntry = FragmentDefinitionNode(
             value: BooleanValueNode(value: true),
           ),
         ],
+        directives: [],
+        selectionSet: null,
+      ),
+      FieldNode(
+        name: NameNode(value: 'advancedScores'),
+        alias: null,
+        arguments: [],
         directives: [],
         selectionSet: null,
       ),

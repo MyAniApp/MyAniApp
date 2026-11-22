@@ -1,4 +1,3 @@
-
 import 'package:collection/collection.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
@@ -515,6 +514,55 @@ class SettingsScreen extends ConsumerWidget {
                     }
                   },
                 ),
+                if (user.value!.mediaListOptions!.scoreFormat != .POINT_3)
+                  SwitchSettingsTile(
+                    title: "Advaced Scores",
+                    value:
+                        user
+                            .value!
+                            .mediaListOptions!
+                            .animeList!
+                            .advancedScoringEnabled ??
+                        false,
+                    onChanged: (value) =>
+                        mutationUpdateUser(
+                          Variables$Mutation$UpdateUser(
+                            animeListOptions: Input$MediaListOptionsInput(
+                              advancedScoringEnabled: value,
+                            ),
+                          ),
+                        ).then(
+                          (value) => ref
+                              .read(userProvider.notifier)
+                              .updateUser(value.parsedData),
+                        ),
+                  ),
+                if (user
+                        .value!
+                        .mediaListOptions!
+                        .animeList!
+                        .advancedScoringEnabled ==
+                    true)
+                  CustomListSetting(
+                    initialList: user
+                        .value!
+                        .mediaListOptions!
+                        .animeList!
+                        .advancedScoring!,
+                    onUpdate: (values) =>
+                        mutationUpdateUser(
+                          Variables$Mutation$UpdateUser(
+                            animeListOptions: Input$MediaListOptionsInput(
+                              advancedScoring: values,
+                            ),
+                          ),
+                        ).then(
+                          (v) => ref
+                              .read(userProvider.notifier)
+                              .updateUser(v.parsedData),
+                        ),
+                    title: "Advaced Scores Category",
+                  ),
                 PopupSettingsTile(
                   title: "Default Home Page List",
                   value: settings.defaultHomeList,
@@ -603,7 +651,7 @@ class SettingsScreen extends ConsumerWidget {
                   },
                 ),
                 CustomListSetting(
-                  type: .ANIME,
+                  title: "Custom Anime List",
                   initialList:
                       user.value!.mediaListOptions!.animeList!.customLists ??
                       [],
@@ -621,7 +669,7 @@ class SettingsScreen extends ConsumerWidget {
                       ),
                 ),
                 CustomListSetting(
-                  type: .MANGA,
+                  title: "Custom Manga List",
                   initialList:
                       user.value!.mediaListOptions!.mangaList!.customLists ??
                       [],
@@ -708,11 +756,11 @@ class CustomListSetting extends HookWidget {
     super.key,
     required this.initialList,
     required this.onUpdate,
-    required this.type,
+    required this.title,
   });
 
   final List<String?> initialList;
-  final Enum$MediaType type;
+  final String title;
   final Function(List<String?> values) onUpdate;
 
   @override
@@ -720,7 +768,7 @@ class CustomListSetting extends HookWidget {
     final customLists = useState([...initialList]);
 
     return SettingsTile(
-      title: Text("Custom ${type == .ANIME ? "Anime" : "Manga"} List"),
+      title: Text(title),
       subtitle: DefaultTextStyle(
         style: TextStyle(),
         child: Column(
@@ -745,6 +793,7 @@ class CustomListSetting extends HookWidget {
                   ),
                 ),
             Row(
+              spacing: 5,
               children: [
                 TextButton(
                   onPressed: () =>

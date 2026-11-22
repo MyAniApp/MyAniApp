@@ -16,6 +16,7 @@ fragment MediaListEntry on MediaList {
   repeat
   score
   customLists(asArray: true)
+  advancedScores
   startedAt {
     ...FuzzyDate
   }

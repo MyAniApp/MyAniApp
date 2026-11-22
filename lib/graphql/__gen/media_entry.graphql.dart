@@ -324,6 +324,32 @@ const documentNodeQueryMediaEntry = DocumentNode(
                               selectionSet: null,
                             ),
                             FieldNode(
+                              name: NameNode(value: 'animeList'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: SelectionSetNode(
+                                selections: [
+                                  FieldNode(
+                                    name: NameNode(
+                                      value: 'advancedScoringEnabled',
+                                    ),
+                                    alias: null,
+                                    arguments: [],
+                                    directives: [],
+                                    selectionSet: null,
+                                  ),
+                                  FieldNode(
+                                    name: NameNode(value: '__typename'),
+                                    alias: null,
+                                    arguments: [],
+                                    directives: [],
+                                    selectionSet: null,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            FieldNode(
                               name: NameNode(value: '__typename'),
                               alias: null,
                               arguments: [],
@@ -384,6 +410,7 @@ class Query$MediaEntry$MediaList implements Fragment$MediaListEntry {
     this.repeat,
     this.score,
     this.customLists,
+    this.advancedScores,
     this.startedAt,
     this.completedAt,
     this.media,
@@ -405,6 +432,7 @@ class Query$MediaEntry$MediaList implements Fragment$MediaListEntry {
     final l$repeat = json['repeat'];
     final l$score = json['score'];
     final l$customLists = json['customLists'];
+    final l$advancedScores = json['advancedScores'];
     final l$startedAt = json['startedAt'];
     final l$completedAt = json['completedAt'];
     final l$media = json['media'];
@@ -426,6 +454,7 @@ class Query$MediaEntry$MediaList implements Fragment$MediaListEntry {
       repeat: (l$repeat as int?),
       score: (l$score as num?)?.toDouble(),
       customLists: (l$customLists as dynamic?),
+      advancedScores: (l$advancedScores as dynamic?),
       startedAt: l$startedAt == null
           ? null
           : Fragment$FuzzyDate.fromJson((l$startedAt as Map<String, dynamic>)),
@@ -474,6 +503,8 @@ class Query$MediaEntry$MediaList implements Fragment$MediaListEntry {
 
   final dynamic? customLists;
 
+  final dynamic? advancedScores;
+
   final Fragment$FuzzyDate? startedAt;
 
   final Fragment$FuzzyDate? completedAt;
@@ -514,6 +545,8 @@ class Query$MediaEntry$MediaList implements Fragment$MediaListEntry {
     _resultData['score'] = l$score;
     final l$customLists = customLists;
     _resultData['customLists'] = l$customLists;
+    final l$advancedScores = advancedScores;
+    _resultData['advancedScores'] = l$advancedScores;
     final l$startedAt = startedAt;
     _resultData['startedAt'] = l$startedAt?.toJson();
     final l$completedAt = completedAt;
@@ -542,6 +575,7 @@ class Query$MediaEntry$MediaList implements Fragment$MediaListEntry {
     final l$repeat = repeat;
     final l$score = score;
     final l$customLists = customLists;
+    final l$advancedScores = advancedScores;
     final l$startedAt = startedAt;
     final l$completedAt = completedAt;
     final l$media = media;
@@ -561,6 +595,7 @@ class Query$MediaEntry$MediaList implements Fragment$MediaListEntry {
       l$repeat,
       l$score,
       l$customLists,
+      l$advancedScores,
       l$startedAt,
       l$completedAt,
       l$media,
@@ -643,6 +678,11 @@ class Query$MediaEntry$MediaList implements Fragment$MediaListEntry {
     if (l$customLists != lOther$customLists) {
       return false;
     }
+    final l$advancedScores = advancedScores;
+    final lOther$advancedScores = other.advancedScores;
+    if (l$advancedScores != lOther$advancedScores) {
+      return false;
+    }
     final l$startedAt = startedAt;
     final lOther$startedAt = other.startedAt;
     if (l$startedAt != lOther$startedAt) {
@@ -701,6 +741,7 @@ abstract class CopyWith$Query$MediaEntry$MediaList<TRes> {
     int? repeat,
     double? score,
     dynamic? customLists,
+    dynamic? advancedScores,
     Fragment$FuzzyDate? startedAt,
     Fragment$FuzzyDate? completedAt,
     Query$MediaEntry$MediaList$media? media,
@@ -737,6 +778,7 @@ class _CopyWithImpl$Query$MediaEntry$MediaList<TRes>
     Object? repeat = _undefined,
     Object? score = _undefined,
     Object? customLists = _undefined,
+    Object? advancedScores = _undefined,
     Object? startedAt = _undefined,
     Object? completedAt = _undefined,
     Object? media = _undefined,
@@ -773,6 +815,9 @@ class _CopyWithImpl$Query$MediaEntry$MediaList<TRes>
       customLists: customLists == _undefined
           ? _instance.customLists
           : (customLists as dynamic?),
+      advancedScores: advancedScores == _undefined
+          ? _instance.advancedScores
+          : (advancedScores as dynamic?),
       startedAt: startedAt == _undefined
           ? _instance.startedAt
           : (startedAt as Fragment$FuzzyDate?),
@@ -852,6 +897,7 @@ class _CopyWithStubImpl$Query$MediaEntry$MediaList<TRes>
     int? repeat,
     double? score,
     dynamic? customLists,
+    dynamic? advancedScores,
     Fragment$FuzzyDate? startedAt,
     Fragment$FuzzyDate? completedAt,
     Query$MediaEntry$MediaList$media? media,
@@ -1722,6 +1768,7 @@ class _CopyWithStubImpl$Query$MediaEntry$MediaList$user<TRes>
 class Query$MediaEntry$MediaList$user$mediaListOptions {
   Query$MediaEntry$MediaList$user$mediaListOptions({
     this.scoreFormat,
+    this.animeList,
     this.$__typename = 'MediaListOptions',
   });
 
@@ -1729,16 +1776,24 @@ class Query$MediaEntry$MediaList$user$mediaListOptions {
     Map<String, dynamic> json,
   ) {
     final l$scoreFormat = json['scoreFormat'];
+    final l$animeList = json['animeList'];
     final l$$__typename = json['__typename'];
     return Query$MediaEntry$MediaList$user$mediaListOptions(
       scoreFormat: l$scoreFormat == null
           ? null
           : fromJson$Enum$ScoreFormat((l$scoreFormat as String)),
+      animeList: l$animeList == null
+          ? null
+          : Query$MediaEntry$MediaList$user$mediaListOptions$animeList.fromJson(
+              (l$animeList as Map<String, dynamic>),
+            ),
       $__typename: (l$$__typename as String),
     );
   }
 
   final Enum$ScoreFormat? scoreFormat;
+
+  final Query$MediaEntry$MediaList$user$mediaListOptions$animeList? animeList;
 
   final String $__typename;
 
@@ -1748,6 +1803,8 @@ class Query$MediaEntry$MediaList$user$mediaListOptions {
     _resultData['scoreFormat'] = l$scoreFormat == null
         ? null
         : toJson$Enum$ScoreFormat(l$scoreFormat);
+    final l$animeList = animeList;
+    _resultData['animeList'] = l$animeList?.toJson();
     final l$$__typename = $__typename;
     _resultData['__typename'] = l$$__typename;
     return _resultData;
@@ -1756,8 +1813,9 @@ class Query$MediaEntry$MediaList$user$mediaListOptions {
   @override
   int get hashCode {
     final l$scoreFormat = scoreFormat;
+    final l$animeList = animeList;
     final l$$__typename = $__typename;
-    return Object.hashAll([l$scoreFormat, l$$__typename]);
+    return Object.hashAll([l$scoreFormat, l$animeList, l$$__typename]);
   }
 
   @override
@@ -1772,6 +1830,11 @@ class Query$MediaEntry$MediaList$user$mediaListOptions {
     final l$scoreFormat = scoreFormat;
     final lOther$scoreFormat = other.scoreFormat;
     if (l$scoreFormat != lOther$scoreFormat) {
+      return false;
+    }
+    final l$animeList = animeList;
+    final lOther$animeList = other.animeList;
+    if (l$animeList != lOther$animeList) {
       return false;
     }
     final l$$__typename = $__typename;
@@ -1802,7 +1865,13 @@ abstract class CopyWith$Query$MediaEntry$MediaList$user$mediaListOptions<TRes> {
     TRes res,
   ) = _CopyWithStubImpl$Query$MediaEntry$MediaList$user$mediaListOptions;
 
-  TRes call({Enum$ScoreFormat? scoreFormat, String? $__typename});
+  TRes call({
+    Enum$ScoreFormat? scoreFormat,
+    Query$MediaEntry$MediaList$user$mediaListOptions$animeList? animeList,
+    String? $__typename,
+  });
+  CopyWith$Query$MediaEntry$MediaList$user$mediaListOptions$animeList<TRes>
+  get animeList;
 }
 
 class _CopyWithImpl$Query$MediaEntry$MediaList$user$mediaListOptions<TRes>
@@ -1820,17 +1889,35 @@ class _CopyWithImpl$Query$MediaEntry$MediaList$user$mediaListOptions<TRes>
 
   TRes call({
     Object? scoreFormat = _undefined,
+    Object? animeList = _undefined,
     Object? $__typename = _undefined,
   }) => _then(
     Query$MediaEntry$MediaList$user$mediaListOptions(
       scoreFormat: scoreFormat == _undefined
           ? _instance.scoreFormat
           : (scoreFormat as Enum$ScoreFormat?),
+      animeList: animeList == _undefined
+          ? _instance.animeList
+          : (animeList
+                as Query$MediaEntry$MediaList$user$mediaListOptions$animeList?),
       $__typename: $__typename == _undefined || $__typename == null
           ? _instance.$__typename
           : ($__typename as String),
     ),
   );
+
+  CopyWith$Query$MediaEntry$MediaList$user$mediaListOptions$animeList<TRes>
+  get animeList {
+    final local$animeList = _instance.animeList;
+    return local$animeList == null
+        ? CopyWith$Query$MediaEntry$MediaList$user$mediaListOptions$animeList.stub(
+            _then(_instance),
+          )
+        : CopyWith$Query$MediaEntry$MediaList$user$mediaListOptions$animeList(
+            local$animeList,
+            (e) => call(animeList: e),
+          );
+  }
 }
 
 class _CopyWithStubImpl$Query$MediaEntry$MediaList$user$mediaListOptions<TRes>
@@ -1839,7 +1926,157 @@ class _CopyWithStubImpl$Query$MediaEntry$MediaList$user$mediaListOptions<TRes>
 
   TRes _res;
 
-  call({Enum$ScoreFormat? scoreFormat, String? $__typename}) => _res;
+  call({
+    Enum$ScoreFormat? scoreFormat,
+    Query$MediaEntry$MediaList$user$mediaListOptions$animeList? animeList,
+    String? $__typename,
+  }) => _res;
+
+  CopyWith$Query$MediaEntry$MediaList$user$mediaListOptions$animeList<TRes>
+  get animeList =>
+      CopyWith$Query$MediaEntry$MediaList$user$mediaListOptions$animeList.stub(
+        _res,
+      );
+}
+
+class Query$MediaEntry$MediaList$user$mediaListOptions$animeList {
+  Query$MediaEntry$MediaList$user$mediaListOptions$animeList({
+    this.advancedScoringEnabled,
+    this.$__typename = 'MediaListTypeOptions',
+  });
+
+  factory Query$MediaEntry$MediaList$user$mediaListOptions$animeList.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$advancedScoringEnabled = json['advancedScoringEnabled'];
+    final l$$__typename = json['__typename'];
+    return Query$MediaEntry$MediaList$user$mediaListOptions$animeList(
+      advancedScoringEnabled: (l$advancedScoringEnabled as bool?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final bool? advancedScoringEnabled;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$advancedScoringEnabled = advancedScoringEnabled;
+    _resultData['advancedScoringEnabled'] = l$advancedScoringEnabled;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$advancedScoringEnabled = advancedScoringEnabled;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$advancedScoringEnabled, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Query$MediaEntry$MediaList$user$mediaListOptions$animeList ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$advancedScoringEnabled = advancedScoringEnabled;
+    final lOther$advancedScoringEnabled = other.advancedScoringEnabled;
+    if (l$advancedScoringEnabled != lOther$advancedScoringEnabled) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$MediaEntry$MediaList$user$mediaListOptions$animeList
+    on Query$MediaEntry$MediaList$user$mediaListOptions$animeList {
+  CopyWith$Query$MediaEntry$MediaList$user$mediaListOptions$animeList<
+    Query$MediaEntry$MediaList$user$mediaListOptions$animeList
+  >
+  get copyWith =>
+      CopyWith$Query$MediaEntry$MediaList$user$mediaListOptions$animeList(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Query$MediaEntry$MediaList$user$mediaListOptions$animeList<
+  TRes
+> {
+  factory CopyWith$Query$MediaEntry$MediaList$user$mediaListOptions$animeList(
+    Query$MediaEntry$MediaList$user$mediaListOptions$animeList instance,
+    TRes Function(Query$MediaEntry$MediaList$user$mediaListOptions$animeList)
+    then,
+  ) = _CopyWithImpl$Query$MediaEntry$MediaList$user$mediaListOptions$animeList;
+
+  factory CopyWith$Query$MediaEntry$MediaList$user$mediaListOptions$animeList.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Query$MediaEntry$MediaList$user$mediaListOptions$animeList;
+
+  TRes call({bool? advancedScoringEnabled, String? $__typename});
+}
+
+class _CopyWithImpl$Query$MediaEntry$MediaList$user$mediaListOptions$animeList<
+  TRes
+>
+    implements
+        CopyWith$Query$MediaEntry$MediaList$user$mediaListOptions$animeList<
+          TRes
+        > {
+  _CopyWithImpl$Query$MediaEntry$MediaList$user$mediaListOptions$animeList(
+    this._instance,
+    this._then,
+  );
+
+  final Query$MediaEntry$MediaList$user$mediaListOptions$animeList _instance;
+
+  final TRes Function(
+    Query$MediaEntry$MediaList$user$mediaListOptions$animeList,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? advancedScoringEnabled = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Query$MediaEntry$MediaList$user$mediaListOptions$animeList(
+      advancedScoringEnabled: advancedScoringEnabled == _undefined
+          ? _instance.advancedScoringEnabled
+          : (advancedScoringEnabled as bool?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Query$MediaEntry$MediaList$user$mediaListOptions$animeList<
+  TRes
+>
+    implements
+        CopyWith$Query$MediaEntry$MediaList$user$mediaListOptions$animeList<
+          TRes
+        > {
+  _CopyWithStubImpl$Query$MediaEntry$MediaList$user$mediaListOptions$animeList(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({bool? advancedScoringEnabled, String? $__typename}) => _res;
 }
 
 class Variables$Mutation$SaveMediaListEntry {

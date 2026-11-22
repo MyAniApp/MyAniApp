@@ -5,6 +5,9 @@ query MediaEntry($mediaId: Int, $userId: Int) {
             id
             mediaListOptions {
                 scoreFormat
+                animeList {
+                    advancedScoringEnabled
+                }
             }
         }
     }
