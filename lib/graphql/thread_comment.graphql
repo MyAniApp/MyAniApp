@@ -2,7 +2,7 @@ query Comment($id: Int) {
     ThreadComment(id: $id) {
         id
         threadId
-        comment
+        comment(asHtml: true, htmlVersion: 2)
         isLiked
         likeCount
         createdAt

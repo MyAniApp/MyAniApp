@@ -429,6 +429,10 @@ const documentNodeQueryUser = DocumentNode(
                       name: NameNode(value: 'asHtml'),
                       value: BooleanValueNode(value: true),
                     ),
+                    ArgumentNode(
+                      name: NameNode(value: 'htmlVersion'),
+                      value: IntValueNode(value: '2'),
+                    ),
                   ],
                   directives: [],
                   selectionSet: null,

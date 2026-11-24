@@ -5,7 +5,7 @@ fragment TextActivity on TextActivity {
   userId
   type
   replyCount
-  text(asHtml: true)
+  text(asHtml: true, htmlVersion: 2)
   isLocked
   isSubscribed
   isLiked

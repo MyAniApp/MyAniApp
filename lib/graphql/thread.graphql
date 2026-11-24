@@ -3,7 +3,7 @@ query Thread($id: Int, $page: Int) {
         ...ThreadFragment
         id
         title
-        body(asHtml: true)
+        body(asHtml: true, htmlVersion: 2)
         userId
         replyCount
         viewCount
@@ -25,7 +25,7 @@ query Thread($id: Int, $page: Int) {
         threadComments(threadId: $id) {
             id
             threadId
-            comment(asHtml: true)
+            comment(asHtml: true, htmlVersion: 2)
             isLiked
             likeCount
             createdAt

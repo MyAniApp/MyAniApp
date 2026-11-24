@@ -1,7 +1,7 @@
 query Staff($id: Int, $onList: Boolean, $characterPage: Int, $staffPage: Int, $sort: [MediaSort]) {
     Staff(id: $id) {
         ...StaffFragment
-        description(asHtml: true)
+        description(asHtml: true, htmlVersion: 2)
         gender
         language: languageV2
         dateOfBirth {

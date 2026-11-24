@@ -7,12 +7,15 @@ import 'package:go_router/go_router.dart';
 // import 'package:markdown/markdown.dart' show markdownToHtml;
 // import 'package:markdown_widget/markdown_widget.dart' hide ImageViewer;
 import 'package:myaniapp/common/cached_image.dart';
+import 'package:myaniapp/common/dialogs/confirmation.dart';
 import 'package:myaniapp/common/image_viewer.dart';
 import 'package:myaniapp/common/ink_well_image.dart';
 import 'package:html/dom.dart' as dom;
 import 'package:html/parser.dart' as html_parser;
 import 'package:markdown/markdown.dart' as md;
 import 'package:myaniapp/common/markdown/generator/spoiler.dart';
+import 'package:myaniapp/common/markdown/syntax/user_mention.dart';
+import 'package:myaniapp/extensions.dart';
 import 'package:myaniapp/routes.dart';
 import 'package:markdown/src/util.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -50,19 +53,35 @@ class HTMLWidget extends StatelessWidget {
       padding: padding,
       child: HtmlWidget(
         convertMarkdownToHtml(data),
+        customStylesBuilder: (element) {
+          if (element.localName == "blockquote") {
+            return {
+              "border-left":
+                  ".25em solid ${context.theme.colorScheme.onSurfaceVariant.toHex()}",
+              "color": context.theme.hintColor.toHex(),
+              "padding": "0 1em",
+              "margin": "0",
+            };
+          }
+          return null;
+        },
         renderMode: shrinkWrap == true
-            ? ListViewMode(shrinkWrap: true)
+            ? ListViewMode(shrinkWrap: true, primary: false)
             : !body
-            ? .listView
-            : .column,
+            ? ListViewMode(primary: false)
+            : ColumnMode(),
         buildAsync: false,
         factoryBuilder: () => MyWidgetFactory(),
         customWidgetBuilder: (element) {
           if (element.localName == 'spoiler' ||
               element.attributes['rel'] == 'spoiler' ||
-              element.classes.contains("markdown_spoiler")) {
+              element.classes.contains("markdown_spoiler") ||
+              element.className.contains("markdown-spoiler")) {
             return InlineCustomWidget(
-              child: SpoilerText(text: element.innerHtml),
+              child: SpoilerText(
+                text: element.innerHtml,
+                label: element.attributes['data-label'] ?? "Spoiler",
+              ),
             );
           }
 
@@ -90,9 +109,9 @@ class HTMLWidget extends StatelessWidget {
           'staff',
           'user',
         ].contains(uri.pathSegments.first)) {
-          if (uri.pathSegments[1] == "staff") {
+          if (uri.pathSegments[0] == "staff") {
             context.push(Routes.staff(int.parse(uri.pathSegments[1])));
-          } else if (uri.pathSegments[1] == 'character') {
+          } else if (uri.pathSegments[0] == 'character') {
             context.push(Routes.character(int.parse(uri.pathSegments[1])));
           } else {
             context.push(Routes.user(uri.pathSegments[1]));
@@ -119,7 +138,11 @@ class HTMLWidget extends StatelessWidget {
       } catch (err) {}
     }
     if (uri != null) {
-      launchUrl(uri, mode: LaunchMode.externalApplication);
+      ConfirmationDialog.show(
+        context,
+        "open \"${uri.toString()}\"",
+        () => launchUrl(uri, mode: LaunchMode.externalApplication),
+      );
       return true;
     }
 
@@ -128,26 +151,28 @@ class HTMLWidget extends StatelessWidget {
 }
 
 class SpoilerText extends StatelessWidget {
-  const SpoilerText({super.key, required this.text});
+  const SpoilerText({super.key, required this.text, required this.label});
 
   final String text;
+  final String label;
 
   @override
   Widget build(BuildContext context) {
     return RichText(
       text: TextSpan(
-        text: "[Spoiler]",
+        text: "[$label]",
         style: TextStyle().copyWith(color: Colors.blue),
         recognizer: TapGestureRecognizer()
           ..onTap = () => showDialog(
             context: context,
             builder: (context) => Dialog(
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  vertical: 20,
-                  horizontal: 50,
+                padding: const EdgeInsets.symmetric(vertical: 20),
+                child: HTMLWidget(
+                  data: text,
+                  selectable: true,
+                  shrinkWrap: true,
                 ),
-                child: HTMLWidget.body(data: text, selectable: true),
               ),
             ),
           ),
@@ -156,15 +181,13 @@ class SpoilerText extends StatelessWidget {
   }
 }
 
-final _codeBlock = RegExp(r'(`+(?!`))((?:.|\n)*?[^`])\1(?!`)');
-
 String convertMarkdownToHtml(String rawInput) {
   // final spoiler = RegExp(r'~!(?:{(.*?)})?([\s\S]*?)!~');
 
   final initialHtml = md.markdownToHtml(
-    rawInput.replaceAllMapped(_codeBlock, (match) => escapeHtml(match[2]!)),
+    rawInput,
     extensionSet: md.ExtensionSet.gitHubFlavored,
-    inlineSyntaxes: [md.CodeSyntax(), SpoilerSyntax()],
+    inlineSyntaxes: [md.CodeSyntax(), SpoilerSyntax(), UserMentionSyntax()],
     // extensionSet: markdownConfig.extensionSet,
     // blockSyntaxes: markdownConfig.blockSyntax,
     // blockSyntaxes: [md.FencedCodeBlockSyntax(), BlockSpoilerSyntax()],
@@ -188,7 +211,11 @@ String convertMarkdownToHtml(String rawInput) {
           // blockSyntaxes: markdownConfig.blockSyntax,
           // blockSyntaxes: [md.FencedCodeBlockSyntax(), BlockSpoilerSyntax()],
           // inlineSyntaxes: markdownConfig.inlineSynyax,
-          inlineSyntaxes: [md.CodeSyntax(), SpoilerSyntax()],
+          inlineSyntaxes: [
+            md.CodeSyntax(),
+            SpoilerSyntax(),
+            UserMentionSyntax(),
+          ],
           // withDefaultBlockSyntaxes: false,
           // withDefaultInlineSyntaxes: false,
           inlineOnly: true,

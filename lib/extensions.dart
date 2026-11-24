@@ -37,10 +37,10 @@ extension HexColor on Color {
   /// Prefixes a hash sign if [leadingHashSign] is set to `true` (default is `true`).
   String toHex({bool leadingHashSign = true}) =>
       '${leadingHashSign ? '#' : ''}'
-      '${(a * 255.0).round().clamp(0, 255).toRadixString(16).padLeft(2, '0')}'
-      '${(r * 255.0).round().clamp(0, 255).toRadixString(16).padLeft(2, '0')}'
-      '${(g * 255.0).round().clamp(0, 255).toRadixString(16).padLeft(2, '0')}'
-      '${(b * 255.0).round().clamp(0, 255).toRadixString(16).padLeft(2, '0')}';
+      '${(r * 255.0).round().toRadixString(16).padLeft(2, '0').toUpperCase()}'
+      '${(g * 255.0).round().toRadixString(16).padLeft(2, '0').toUpperCase()}'
+      '${(b * 255.0).round().toRadixString(16).padLeft(2, '0').toUpperCase()}'
+      '${(a * 255.0).round().toRadixString(16).padLeft(2, '0').toUpperCase()}';
 }
 
 extension FuzzyToDate on Input$FuzzyDateInput {

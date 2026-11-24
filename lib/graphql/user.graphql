@@ -2,7 +2,7 @@ query User($name: String) {
     User(name: $name) {
         ...UserFragment
         bannerImage
-        about(asHtml: true)
+        about(asHtml: true, htmlVersion: 2)
         mediaListOptions {
             scoreFormat
         }

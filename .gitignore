@@ -51,3 +51,4 @@ app.*.map.json
 build
 # Widget Preview related
 .widget_preview/
+packages/graphql_codegen

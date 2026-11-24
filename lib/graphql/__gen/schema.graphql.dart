@@ -706,6 +706,300 @@ class _CopyWithStubImpl$Input$FuzzyDateInput<TRes>
   call({int? year, int? month, int? day}) => _res;
 }
 
+class Input$HeightInput {
+  factory Input$HeightInput({
+    Input$HeightValueInput? initial,
+    Input$HeightValueInput? min,
+    Input$HeightValueInput? max,
+  }) => Input$HeightInput._({
+    if (initial != null) r'initial': initial,
+    if (min != null) r'min': min,
+    if (max != null) r'max': max,
+  });
+
+  Input$HeightInput._(this._$data);
+
+  factory Input$HeightInput.fromJson(Map<String, dynamic> data) {
+    final result$data = <String, dynamic>{};
+    if (data.containsKey('initial')) {
+      final l$initial = data['initial'];
+      result$data['initial'] = l$initial == null
+          ? null
+          : Input$HeightValueInput.fromJson(
+              (l$initial as Map<String, dynamic>),
+            );
+    }
+    if (data.containsKey('min')) {
+      final l$min = data['min'];
+      result$data['min'] = l$min == null
+          ? null
+          : Input$HeightValueInput.fromJson((l$min as Map<String, dynamic>));
+    }
+    if (data.containsKey('max')) {
+      final l$max = data['max'];
+      result$data['max'] = l$max == null
+          ? null
+          : Input$HeightValueInput.fromJson((l$max as Map<String, dynamic>));
+    }
+    return Input$HeightInput._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  Input$HeightValueInput? get initial =>
+      (_$data['initial'] as Input$HeightValueInput?);
+
+  Input$HeightValueInput? get min => (_$data['min'] as Input$HeightValueInput?);
+
+  Input$HeightValueInput? get max => (_$data['max'] as Input$HeightValueInput?);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    if (_$data.containsKey('initial')) {
+      final l$initial = initial;
+      result$data['initial'] = l$initial?.toJson();
+    }
+    if (_$data.containsKey('min')) {
+      final l$min = min;
+      result$data['min'] = l$min?.toJson();
+    }
+    if (_$data.containsKey('max')) {
+      final l$max = max;
+      result$data['max'] = l$max?.toJson();
+    }
+    return result$data;
+  }
+
+  CopyWith$Input$HeightInput<Input$HeightInput> get copyWith =>
+      CopyWith$Input$HeightInput(this, (i) => i);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Input$HeightInput || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$initial = initial;
+    final lOther$initial = other.initial;
+    if (_$data.containsKey('initial') != other._$data.containsKey('initial')) {
+      return false;
+    }
+    if (l$initial != lOther$initial) {
+      return false;
+    }
+    final l$min = min;
+    final lOther$min = other.min;
+    if (_$data.containsKey('min') != other._$data.containsKey('min')) {
+      return false;
+    }
+    if (l$min != lOther$min) {
+      return false;
+    }
+    final l$max = max;
+    final lOther$max = other.max;
+    if (_$data.containsKey('max') != other._$data.containsKey('max')) {
+      return false;
+    }
+    if (l$max != lOther$max) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$initial = initial;
+    final l$min = min;
+    final l$max = max;
+    return Object.hashAll([
+      _$data.containsKey('initial') ? l$initial : const {},
+      _$data.containsKey('min') ? l$min : const {},
+      _$data.containsKey('max') ? l$max : const {},
+    ]);
+  }
+}
+
+abstract class CopyWith$Input$HeightInput<TRes> {
+  factory CopyWith$Input$HeightInput(
+    Input$HeightInput instance,
+    TRes Function(Input$HeightInput) then,
+  ) = _CopyWithImpl$Input$HeightInput;
+
+  factory CopyWith$Input$HeightInput.stub(TRes res) =
+      _CopyWithStubImpl$Input$HeightInput;
+
+  TRes call({
+    Input$HeightValueInput? initial,
+    Input$HeightValueInput? min,
+    Input$HeightValueInput? max,
+  });
+  CopyWith$Input$HeightValueInput<TRes> get initial;
+  CopyWith$Input$HeightValueInput<TRes> get min;
+  CopyWith$Input$HeightValueInput<TRes> get max;
+}
+
+class _CopyWithImpl$Input$HeightInput<TRes>
+    implements CopyWith$Input$HeightInput<TRes> {
+  _CopyWithImpl$Input$HeightInput(this._instance, this._then);
+
+  final Input$HeightInput _instance;
+
+  final TRes Function(Input$HeightInput) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? initial = _undefined,
+    Object? min = _undefined,
+    Object? max = _undefined,
+  }) => _then(
+    Input$HeightInput._({
+      ..._instance._$data,
+      if (initial != _undefined)
+        'initial': (initial as Input$HeightValueInput?),
+      if (min != _undefined) 'min': (min as Input$HeightValueInput?),
+      if (max != _undefined) 'max': (max as Input$HeightValueInput?),
+    }),
+  );
+
+  CopyWith$Input$HeightValueInput<TRes> get initial {
+    final local$initial = _instance.initial;
+    return local$initial == null
+        ? CopyWith$Input$HeightValueInput.stub(_then(_instance))
+        : CopyWith$Input$HeightValueInput(
+            local$initial,
+            (e) => call(initial: e),
+          );
+  }
+
+  CopyWith$Input$HeightValueInput<TRes> get min {
+    final local$min = _instance.min;
+    return local$min == null
+        ? CopyWith$Input$HeightValueInput.stub(_then(_instance))
+        : CopyWith$Input$HeightValueInput(local$min, (e) => call(min: e));
+  }
+
+  CopyWith$Input$HeightValueInput<TRes> get max {
+    final local$max = _instance.max;
+    return local$max == null
+        ? CopyWith$Input$HeightValueInput.stub(_then(_instance))
+        : CopyWith$Input$HeightValueInput(local$max, (e) => call(max: e));
+  }
+}
+
+class _CopyWithStubImpl$Input$HeightInput<TRes>
+    implements CopyWith$Input$HeightInput<TRes> {
+  _CopyWithStubImpl$Input$HeightInput(this._res);
+
+  TRes _res;
+
+  call({
+    Input$HeightValueInput? initial,
+    Input$HeightValueInput? min,
+    Input$HeightValueInput? max,
+  }) => _res;
+
+  CopyWith$Input$HeightValueInput<TRes> get initial =>
+      CopyWith$Input$HeightValueInput.stub(_res);
+
+  CopyWith$Input$HeightValueInput<TRes> get min =>
+      CopyWith$Input$HeightValueInput.stub(_res);
+
+  CopyWith$Input$HeightValueInput<TRes> get max =>
+      CopyWith$Input$HeightValueInput.stub(_res);
+}
+
+class Input$HeightValueInput {
+  factory Input$HeightValueInput({required double metric}) =>
+      Input$HeightValueInput._({r'metric': metric});
+
+  Input$HeightValueInput._(this._$data);
+
+  factory Input$HeightValueInput.fromJson(Map<String, dynamic> data) {
+    final result$data = <String, dynamic>{};
+    final l$metric = data['metric'];
+    result$data['metric'] = (l$metric as num).toDouble();
+    return Input$HeightValueInput._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  double get metric => (_$data['metric'] as double);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    final l$metric = metric;
+    result$data['metric'] = l$metric;
+    return result$data;
+  }
+
+  CopyWith$Input$HeightValueInput<Input$HeightValueInput> get copyWith =>
+      CopyWith$Input$HeightValueInput(this, (i) => i);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Input$HeightValueInput || runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$metric = metric;
+    final lOther$metric = other.metric;
+    if (l$metric != lOther$metric) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$metric = metric;
+    return Object.hashAll([l$metric]);
+  }
+}
+
+abstract class CopyWith$Input$HeightValueInput<TRes> {
+  factory CopyWith$Input$HeightValueInput(
+    Input$HeightValueInput instance,
+    TRes Function(Input$HeightValueInput) then,
+  ) = _CopyWithImpl$Input$HeightValueInput;
+
+  factory CopyWith$Input$HeightValueInput.stub(TRes res) =
+      _CopyWithStubImpl$Input$HeightValueInput;
+
+  TRes call({double? metric});
+}
+
+class _CopyWithImpl$Input$HeightValueInput<TRes>
+    implements CopyWith$Input$HeightValueInput<TRes> {
+  _CopyWithImpl$Input$HeightValueInput(this._instance, this._then);
+
+  final Input$HeightValueInput _instance;
+
+  final TRes Function(Input$HeightValueInput) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({Object? metric = _undefined}) => _then(
+    Input$HeightValueInput._({
+      ..._instance._$data,
+      if (metric != _undefined && metric != null) 'metric': (metric as double),
+    }),
+  );
+}
+
+class _CopyWithStubImpl$Input$HeightValueInput<TRes>
+    implements CopyWith$Input$HeightValueInput<TRes> {
+  _CopyWithStubImpl$Input$HeightValueInput(this._res);
+
+  TRes _res;
+
+  call({double? metric}) => _res;
+}
+
 class Input$ListActivityOptionInput {
   factory Input$ListActivityOptionInput({
     bool? disabled,
@@ -2037,6 +2331,52 @@ Enum$CharacterSort fromJson$Enum$CharacterSort(String value) {
   }
 }
 
+enum Enum$CharacterStaffSubmissionCategory {
+  TRUSTED_SUBMITTER,
+  SINGLE_CHANGE,
+  IMAGES_ONLY,
+  NOTE_ONLY,
+  $unknown;
+
+  factory Enum$CharacterStaffSubmissionCategory.fromJson(String value) =>
+      fromJson$Enum$CharacterStaffSubmissionCategory(value);
+
+  String toJson() => toJson$Enum$CharacterStaffSubmissionCategory(this);
+}
+
+String toJson$Enum$CharacterStaffSubmissionCategory(
+  Enum$CharacterStaffSubmissionCategory e,
+) {
+  switch (e) {
+    case Enum$CharacterStaffSubmissionCategory.TRUSTED_SUBMITTER:
+      return r'TRUSTED_SUBMITTER';
+    case Enum$CharacterStaffSubmissionCategory.SINGLE_CHANGE:
+      return r'SINGLE_CHANGE';
+    case Enum$CharacterStaffSubmissionCategory.IMAGES_ONLY:
+      return r'IMAGES_ONLY';
+    case Enum$CharacterStaffSubmissionCategory.NOTE_ONLY:
+      return r'NOTE_ONLY';
+    case Enum$CharacterStaffSubmissionCategory.$unknown:
+      return r'$unknown';
+  }
+}
+
+Enum$CharacterStaffSubmissionCategory
+fromJson$Enum$CharacterStaffSubmissionCategory(String value) {
+  switch (value) {
+    case r'TRUSTED_SUBMITTER':
+      return Enum$CharacterStaffSubmissionCategory.TRUSTED_SUBMITTER;
+    case r'SINGLE_CHANGE':
+      return Enum$CharacterStaffSubmissionCategory.SINGLE_CHANGE;
+    case r'IMAGES_ONLY':
+      return Enum$CharacterStaffSubmissionCategory.IMAGES_ONLY;
+    case r'NOTE_ONLY':
+      return Enum$CharacterStaffSubmissionCategory.NOTE_ONLY;
+    default:
+      return Enum$CharacterStaffSubmissionCategory.$unknown;
+  }
+}
+
 enum Enum$ExternalLinkMediaType {
   ANIME,
   MANGA,
@@ -2978,6 +3318,81 @@ Enum$MediaStatus fromJson$Enum$MediaStatus(String value) {
   }
 }
 
+enum Enum$MediaSubmissionCategory {
+  RELEASING,
+  NEXT_SEASON,
+  NEW,
+  DUB,
+  TRUSTED_SUBMITTER,
+  SINGLE_CHANGE,
+  CHARACTERS_ONLY,
+  STAFF_ONLY,
+  IMAGES_ONLY,
+  NOTE_ONLY,
+  $unknown;
+
+  factory Enum$MediaSubmissionCategory.fromJson(String value) =>
+      fromJson$Enum$MediaSubmissionCategory(value);
+
+  String toJson() => toJson$Enum$MediaSubmissionCategory(this);
+}
+
+String toJson$Enum$MediaSubmissionCategory(Enum$MediaSubmissionCategory e) {
+  switch (e) {
+    case Enum$MediaSubmissionCategory.RELEASING:
+      return r'RELEASING';
+    case Enum$MediaSubmissionCategory.NEXT_SEASON:
+      return r'NEXT_SEASON';
+    case Enum$MediaSubmissionCategory.NEW:
+      return r'NEW';
+    case Enum$MediaSubmissionCategory.DUB:
+      return r'DUB';
+    case Enum$MediaSubmissionCategory.TRUSTED_SUBMITTER:
+      return r'TRUSTED_SUBMITTER';
+    case Enum$MediaSubmissionCategory.SINGLE_CHANGE:
+      return r'SINGLE_CHANGE';
+    case Enum$MediaSubmissionCategory.CHARACTERS_ONLY:
+      return r'CHARACTERS_ONLY';
+    case Enum$MediaSubmissionCategory.STAFF_ONLY:
+      return r'STAFF_ONLY';
+    case Enum$MediaSubmissionCategory.IMAGES_ONLY:
+      return r'IMAGES_ONLY';
+    case Enum$MediaSubmissionCategory.NOTE_ONLY:
+      return r'NOTE_ONLY';
+    case Enum$MediaSubmissionCategory.$unknown:
+      return r'$unknown';
+  }
+}
+
+Enum$MediaSubmissionCategory fromJson$Enum$MediaSubmissionCategory(
+  String value,
+) {
+  switch (value) {
+    case r'RELEASING':
+      return Enum$MediaSubmissionCategory.RELEASING;
+    case r'NEXT_SEASON':
+      return Enum$MediaSubmissionCategory.NEXT_SEASON;
+    case r'NEW':
+      return Enum$MediaSubmissionCategory.NEW;
+    case r'DUB':
+      return Enum$MediaSubmissionCategory.DUB;
+    case r'TRUSTED_SUBMITTER':
+      return Enum$MediaSubmissionCategory.TRUSTED_SUBMITTER;
+    case r'SINGLE_CHANGE':
+      return Enum$MediaSubmissionCategory.SINGLE_CHANGE;
+    case r'CHARACTERS_ONLY':
+      return Enum$MediaSubmissionCategory.CHARACTERS_ONLY;
+    case r'STAFF_ONLY':
+      return Enum$MediaSubmissionCategory.STAFF_ONLY;
+    case r'IMAGES_ONLY':
+      return Enum$MediaSubmissionCategory.IMAGES_ONLY;
+    case r'NOTE_ONLY':
+      return Enum$MediaSubmissionCategory.NOTE_ONLY;
+    default:
+      return Enum$MediaSubmissionCategory.$unknown;
+  }
+}
+
 enum Enum$MediaTrendSort {
   ID,
   ID_DESC,
@@ -3113,6 +3528,7 @@ enum Enum$ModActionType {
   REPORT,
   RESET,
   ANON,
+  PIN,
   $unknown;
 
   factory Enum$ModActionType.fromJson(String value) =>
@@ -3139,6 +3555,8 @@ String toJson$Enum$ModActionType(Enum$ModActionType e) {
       return r'RESET';
     case Enum$ModActionType.ANON:
       return r'ANON';
+    case Enum$ModActionType.PIN:
+      return r'PIN';
     case Enum$ModActionType.$unknown:
       return r'$unknown';
   }
@@ -3162,6 +3580,8 @@ Enum$ModActionType fromJson$Enum$ModActionType(String value) {
       return Enum$ModActionType.RESET;
     case r'ANON':
       return Enum$ModActionType.ANON;
+    case r'PIN':
+      return Enum$ModActionType.PIN;
     default:
       return Enum$ModActionType.$unknown;
   }
