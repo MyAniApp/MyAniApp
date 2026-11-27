@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:myaniapp/constants.dart';
+import 'package:myaniapp/extensions.dart';
 import 'package:myaniapp/graphql/__gen/search_media.graphql.dart';
 import 'package:myaniapp/graphql/queries.dart';
 import 'package:myaniapp/common/gql_widget.dart';
@@ -105,8 +106,13 @@ class _TagsEditorSheetState extends State<TagsEditorSheet> {
               return DefaultTabController(
                 length: sortedTags.length,
                 child: Scaffold(
+                  backgroundColor:
+                      context.theme.colorScheme.surfaceContainerLow,
                   appBar: AppBar(
                     automaticallyImplyLeading: false,
+                    primary: false,
+                    backgroundColor:
+                        context.theme.colorScheme.surfaceContainerLow,
                     title: TextField(
                       decoration: const InputDecoration(
                         border: OutlineInputBorder(borderRadius: imageRadius),

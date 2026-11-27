@@ -133,7 +133,7 @@ class _MediaSearchEditorState extends ConsumerState<MediaSearchEditor> {
                   title: "Type",
                   value: query.type,
                   items: [
-                    for (var type in Enum$MediaType.values)
+                    for (var type in Enum$MediaType.values.noUnknown)
                       PopupSettingItem(
                         value: type,
                         label: type.name.capitalize(),
@@ -146,7 +146,7 @@ class _MediaSearchEditorState extends ConsumerState<MediaSearchEditor> {
                   title: "Sort",
                   initialValues: query.sort,
                   items: [
-                    for (var sort in Enum$MediaSort.values)
+                    for (var sort in Enum$MediaSort.values.noUnknown)
                       PopupSettingCheckbox(
                         value: sort,
                         label: sort.name.capitalize(),
@@ -168,7 +168,7 @@ class _MediaSearchEditorState extends ConsumerState<MediaSearchEditor> {
                     () => query.format = values.isEmpty ? null : values,
                   ),
                   items: [
-                    for (var format in Enum$MediaFormat.values)
+                    for (var format in Enum$MediaFormat.values.noUnknown)
                       PopupSettingCheckbox(
                         value: format,
                         label: format.name.capitalize(),
@@ -180,7 +180,7 @@ class _MediaSearchEditorState extends ConsumerState<MediaSearchEditor> {
                   title: "Season",
                   value: query.season,
                   items: [
-                    for (var season in Enum$MediaSeason.values)
+                    for (var season in Enum$MediaSeason.values.noUnknown)
                       PopupSettingItem(
                         value: season,
                         label: season.name.capitalize(),

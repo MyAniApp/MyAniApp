@@ -26,9 +26,8 @@ import 'package:myaniapp/app/staff/screen.dart';
 import 'package:myaniapp/app/studio/screen.dart';
 import 'package:myaniapp/app/thread/comment/screen.dart';
 import 'package:myaniapp/app/thread/screen.dart';
-import 'package:myaniapp/app/user/anime.screen.dart';
+import 'package:myaniapp/app/user/list.screen.dart';
 import 'package:myaniapp/app/user/favorites.screen.dart';
-import 'package:myaniapp/app/user/manga.screen.dart';
 import 'package:myaniapp/app/user/screen.dart';
 import 'package:myaniapp/graphql/__gen/fragments/character.graphql.dart';
 import 'package:myaniapp/graphql/__gen/fragments/media.graphql.dart';
@@ -279,12 +278,12 @@ final goRouter = GoRouter(
     GoRoute(
       path: Routes._userAnime,
       builder: (context, state) =>
-          UserAnimeScreen(name: state.pathParameters['name']!),
+          UserListScreen(name: state.pathParameters['name']!, type: .ANIME),
     ),
     GoRoute(
       path: Routes._userManga,
       builder: (context, state) =>
-          UserMangaScreen(name: state.pathParameters['name']!),
+          UserListScreen(name: state.pathParameters['name']!, type: .MANGA),
     ),
     GoRoute(
       path: Routes._userFavorites,

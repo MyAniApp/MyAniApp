@@ -387,7 +387,7 @@ class SettingsScreen extends ConsumerWidget {
                   title: "Scoring System",
                   value: user.value!.mediaListOptions!.scoreFormat!,
                   items: [
-                    for (var score in Enum$ScoreFormat.values)
+                    for (var score in Enum$ScoreFormat.values.noUnknown)
                       PopupSettingItem(
                         value: score,
                         label: switch (score) {

@@ -201,7 +201,8 @@ class ActivityScreen extends HookConsumerWidget {
                             ],
                           ),
                         ),
-                      if (comment.user!.donatorTier != 0)
+                      if (comment.user!.donatorTier != 0 &&
+                          comment.user!.donatorBadge != null)
                         CommentBadge(text: [comment.user!.donatorBadge!]),
                     ],
                   );

@@ -249,7 +249,7 @@ class __MediaEditorViewState extends ConsumerState<_MediaEditorView> {
                 enabled: enabled,
                 value: options.status,
                 items: [
-                  for (var s in Enum$MediaListStatus.values)
+                  for (var s in Enum$MediaListStatus.values.noUnknown)
                     PopupSettingItem(value: s, label: s.name.capitalize()),
                 ],
                 onSelected: (value) =>

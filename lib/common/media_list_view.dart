@@ -4,6 +4,7 @@ import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:myaniapp/app/settings/widgets.dart';
 import 'package:myaniapp/common/list_setting_button.dart';
 import 'package:myaniapp/common/media_cards/grid_card.dart';
 import 'package:myaniapp/common/media_cards/media_card.dart';
@@ -29,6 +30,12 @@ const listSortingOptions = {
   Enum$MediaListSort.UPDATED_TIME_DESC: "Last Updated",
 };
 
+class _Filters {
+  late Enum$MediaListSort sort;
+  Enum$MediaFormat? format;
+  Enum$MediaStatus? status;
+}
+
 class MediaListView extends ConsumerStatefulWidget {
   const MediaListView({
     super.key,
@@ -53,7 +60,8 @@ class _MediaListViewState extends ConsumerState<MediaListView>
     with TickerProviderStateMixin {
   late TabController _tabController = TabController(length: 0, vsync: this);
   List<Fragment$ListGroup> groups = [];
-  late Enum$MediaListSort sort;
+  List<Fragment$ListGroup> ogGroups = [];
+  late _Filters filters;
 
   @override
   void didUpdateWidget(covariant MediaListView oldWidget) {
@@ -79,6 +87,20 @@ class _MediaListViewState extends ConsumerState<MediaListView>
   @override
   void initState() {
     super.initState();
+    filters = _Filters();
+    filters.sort = switch (widget
+        .response
+        .parsedData
+        ?.MediaListCollection
+        ?.user
+        ?.mediaListOptions
+        ?.rowOrder) {
+      'score' => Enum$MediaListSort.SCORE_DESC,
+      'title' => Enum$MediaListSort.MEDIA_TITLE_NATIVE_DESC,
+      'updatedAt' => Enum$MediaListSort.UPDATED_TIME_DESC,
+      'id' => Enum$MediaListSort.ADDED_TIME_DESC,
+      _ => Enum$MediaListSort.UPDATED_TIME_DESC,
+    };
     if (widget.response.parsedData?.MediaListCollection?.lists != null) {
       setGroups(
         widget.response.parsedData!.MediaListCollection!.lists!
@@ -139,19 +161,7 @@ class _MediaListViewState extends ConsumerState<MediaListView>
     if (_tabController.length != groups.length) {
       _tabController = TabController(length: groups.length, vsync: this);
     }
-    sort = switch (widget
-        .response
-        .parsedData!
-        .MediaListCollection!
-        .user!
-        .mediaListOptions!
-        .rowOrder!) {
-      'score' => Enum$MediaListSort.SCORE_DESC,
-      'title' => Enum$MediaListSort.MEDIA_TITLE_NATIVE_DESC,
-      'updatedAt' => Enum$MediaListSort.UPDATED_TIME_DESC,
-      'id' => Enum$MediaListSort.ADDED_TIME_DESC,
-      _ => Enum$MediaListSort.UPDATED_TIME_DESC,
-    };
+    ogGroups = [...groups];
     sortEntries();
   }
 
@@ -163,7 +173,7 @@ class _MediaListViewState extends ConsumerState<MediaListView>
 
   void sortEntries() {
     for (var group in groups) {
-      switch (sort) {
+      switch (filters.sort) {
         case Enum$MediaListSort.SCORE_DESC:
           group.entries!.sort((a, b) {
             if (a!.score == b!.score) {
@@ -197,8 +207,26 @@ class _MediaListViewState extends ConsumerState<MediaListView>
           });
           break;
       }
+    }
 
-      // groups.setAll(index, [group]);
+    setState(() {});
+  }
+
+  void filterEntries() {
+    if (filters.format == null && filters.status == null) return;
+    for (final (idx, _) in groups.indexed) {
+      groups[idx] = ogGroups[idx].copyWith(
+        entries: ogGroups[idx].entries?.where((e) {
+          var h = false;
+          if (filters.format != null) {
+            h = filters.format == e?.media?.format;
+          }
+          if (filters.status != null) {
+            h = filters.status == e?.media?.status;
+          }
+          return h;
+        }).toList(),
+      );
     }
 
     setState(() {});
@@ -243,25 +271,61 @@ class _MediaListViewState extends ConsumerState<MediaListView>
                 isScrollControlled: true,
                 builder: (context) => DraggableScrollableSheet(
                   expand: false,
-                  builder: (context, scrollController) =>
-                      RadioGroup<Enum$MediaListSort>(
-                        groupValue: sort,
-                        onChanged: (value) {
-                          sort = value ?? Enum$MediaListSort.UPDATED_TIME_DESC;
+                  builder: (context, scrollController) => SettingsSection(
+                    title: "Filters",
+                    tiles: [
+                      PopupSettingsTile(
+                        title: "Sort By",
+                        value: filters.sort,
+                        items: [
+                          for (var season in listSortingOptions.entries)
+                            PopupSettingItem(
+                              value: season.key,
+                              label: season.value,
+                            ),
+                        ],
+                        onSelected: (value) {
+                          filters.sort = value;
                           sortEntries();
                           context.pop();
                         },
-                        child: ListView(
-                          controller: scrollController,
-                          children: [
-                            for (var e in (listSortingOptions.entries))
-                              RadioListTile<Enum$MediaListSort>.adaptive(
-                                value: e.key,
-                                title: Text(e.value),
-                              ),
-                          ],
-                        ),
                       ),
+                      PopupSettingsTile(
+                        title: "Format",
+                        value: filters.format,
+                        onSelected: (value) {
+                          filters.format = value;
+                          filterEntries();
+                          context.pop();
+                        },
+                        items: [
+                          for (final format
+                              in Enum$MediaFormat.values.noUnknown)
+                            PopupSettingItem(
+                              label: format.name.capitalize(),
+                              value: format,
+                            ),
+                        ],
+                      ),
+                      PopupSettingsTile(
+                        title: "Status",
+                        value: filters.status,
+                        onSelected: (value) {
+                          filters.status = value;
+                          filterEntries();
+                          context.pop();
+                        },
+                        items: [
+                          for (final format
+                              in Enum$MediaStatus.values.noUnknown)
+                            PopupSettingItem(
+                              label: format.name.capitalize(),
+                              value: format,
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
               icon: const Icon(Icons.sort),

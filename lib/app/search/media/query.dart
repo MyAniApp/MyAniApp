@@ -146,7 +146,7 @@ class MediaSearchQuery {
           ? int.tryParse(query["startDate"]?.first)
           : null,
       year: query["year"]?.first != null
-          ? int.tryParse(query["year"]?.first)
+          ? int.tryParse("${query["year"]?.first}")
           : null,
     );
   }

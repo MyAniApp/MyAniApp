@@ -25,7 +25,7 @@ class UserInfoTab extends ConsumerWidget {
       children: [
         if (user.about != null || ref.read(userProvider).value?.id == user.id)
           Container(
-            constraints: const BoxConstraints(maxHeight: 150),
+            constraints: const BoxConstraints(maxHeight: 250),
             margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
             decoration: BoxDecoration(
               border: Border.all(

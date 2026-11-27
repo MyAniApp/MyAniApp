@@ -212,7 +212,7 @@ class RecentMediaSearch extends ConsumerWidget {
         return h;
       }),
       builder: (context, snapshot) {
-        if (snapshot.hasData) {
+        if (snapshot.data != null) {
           return ListView(
             children: [
               for (MediaSearchQuery query in snapshot.requireData)

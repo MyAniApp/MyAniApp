@@ -163,3 +163,9 @@ extension Unique<E, Id> on List<E> {
     retainWhere((x) => ids.add(id(x)));
   }
 }
+
+extension RemoveUnknowns<T extends Enum> on List<T> {
+  Iterable<T> get noUnknown {
+    return where((l) => l.name != r"$unknown");
+  }
+}

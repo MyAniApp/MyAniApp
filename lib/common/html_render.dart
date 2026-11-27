@@ -250,6 +250,8 @@ mixin CachedNetworkImageFactory on WidgetFactory {
       return super.buildImageWidget(meta, src);
     }
 
+    final key = UniqueKey();
+
     return Builder(
       builder: (context) {
         return InkWellImage(
@@ -259,9 +261,9 @@ mixin CachedNetworkImageFactory on WidgetFactory {
                   meta.element.parent?.attributes['href'],
                 )
               : null,
-          onLongPress: () => ImageViewer.showImage(context, url, tag: url),
+          onLongPress: () => ImageViewer.showImage(context, url, tag: key),
           child: Hero(
-            tag: url,
+            tag: key,
             child: ConstrainedBox(
               constraints: BoxConstraints(maxHeight: 400),
               child: CachedImage(url),
