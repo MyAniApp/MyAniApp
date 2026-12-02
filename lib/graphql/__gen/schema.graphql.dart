@@ -3705,6 +3705,8 @@ enum Enum$NotificationType {
   MEDIA_SUBMISSION_UPDATE,
   STAFF_SUBMISSION_UPDATE,
   CHARACTER_SUBMISSION_UPDATE,
+  FOLLOW_REQUEST,
+  FOLLOW_REQUEST_ACCEPTED,
   $unknown;
 
   factory Enum$NotificationType.fromJson(String value) =>
@@ -3755,6 +3757,10 @@ String toJson$Enum$NotificationType(Enum$NotificationType e) {
       return r'STAFF_SUBMISSION_UPDATE';
     case Enum$NotificationType.CHARACTER_SUBMISSION_UPDATE:
       return r'CHARACTER_SUBMISSION_UPDATE';
+    case Enum$NotificationType.FOLLOW_REQUEST:
+      return r'FOLLOW_REQUEST';
+    case Enum$NotificationType.FOLLOW_REQUEST_ACCEPTED:
+      return r'FOLLOW_REQUEST_ACCEPTED';
     case Enum$NotificationType.$unknown:
       return r'$unknown';
   }
@@ -3802,6 +3808,10 @@ Enum$NotificationType fromJson$Enum$NotificationType(String value) {
       return Enum$NotificationType.STAFF_SUBMISSION_UPDATE;
     case r'CHARACTER_SUBMISSION_UPDATE':
       return Enum$NotificationType.CHARACTER_SUBMISSION_UPDATE;
+    case r'FOLLOW_REQUEST':
+      return Enum$NotificationType.FOLLOW_REQUEST;
+    case r'FOLLOW_REQUEST_ACCEPTED':
+      return Enum$NotificationType.FOLLOW_REQUEST_ACCEPTED;
     default:
       return Enum$NotificationType.$unknown;
   }
@@ -4557,6 +4567,7 @@ enum Enum$UserPrivacy {
   PUBLIC,
   SEMI_PUBLIC,
   PRIVATE,
+  FOLLOWER_REQUESTS,
   $unknown;
 
   factory Enum$UserPrivacy.fromJson(String value) =>
@@ -4573,6 +4584,8 @@ String toJson$Enum$UserPrivacy(Enum$UserPrivacy e) {
       return r'SEMI_PUBLIC';
     case Enum$UserPrivacy.PRIVATE:
       return r'PRIVATE';
+    case Enum$UserPrivacy.FOLLOWER_REQUESTS:
+      return r'FOLLOWER_REQUESTS';
     case Enum$UserPrivacy.$unknown:
       return r'$unknown';
   }
@@ -4586,6 +4599,8 @@ Enum$UserPrivacy fromJson$Enum$UserPrivacy(String value) {
       return Enum$UserPrivacy.SEMI_PUBLIC;
     case r'PRIVATE':
       return Enum$UserPrivacy.PRIVATE;
+    case r'FOLLOWER_REQUESTS':
+      return Enum$UserPrivacy.FOLLOWER_REQUESTS;
     default:
       return Enum$UserPrivacy.$unknown;
   }
@@ -5024,5 +5039,7 @@ const possibleTypesMap = <String, Set<String>>{
     'MediaSubmissionUpdateNotification',
     'StaffSubmissionUpdateNotification',
     'CharacterSubmissionUpdateNotification',
+    'FollowRequestNotification',
+    'FollowRequestAcceptedNotification',
   },
 };

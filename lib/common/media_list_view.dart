@@ -4,6 +4,7 @@ import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:myaniapp/app/search/media/editor.dart';
 import 'package:myaniapp/app/settings/widgets.dart';
 import 'package:myaniapp/common/list_setting_button.dart';
 import 'package:myaniapp/common/media_cards/grid_card.dart';
@@ -34,6 +35,9 @@ class _Filters {
   late Enum$MediaListSort sort;
   Enum$MediaFormat? format;
   Enum$MediaStatus? status;
+  int? year;
+  List<String> genres = [];
+  String? country;
 }
 
 class MediaListView extends ConsumerStatefulWidget {
@@ -213,24 +217,36 @@ class _MediaListViewState extends ConsumerState<MediaListView>
   }
 
   void filterEntries() {
-    if (filters.format == null && filters.status == null) return;
     for (final (idx, _) in groups.indexed) {
       groups[idx] = ogGroups[idx].copyWith(
-        entries: ogGroups[idx].entries?.where((e) {
-          var h = false;
-          if (filters.format != null) {
-            h = filters.format == e?.media?.format;
-          }
-          if (filters.status != null) {
-            h = filters.status == e?.media?.status;
-          }
-          return h;
-        }).toList(),
+        entries: ogGroups[idx].entries
+            ?.where(
+              (entry) =>
+                  (filters.format == null ||
+                      filters.format == entry?.media?.format) &&
+                  (filters.status == null ||
+                      filters.status == entry?.media?.status) &&
+                  (filters.year == null ||
+                      filters.year == entry?.media?.startDate?.year) &&
+                  (filters.genres.isEmpty ||
+                      filters.genres.every(
+                        (genre) =>
+                            entry?.media?.genres?.contains(genre) == true,
+                      )) &&
+                  (filters.country == null ||
+                      filters.country == entry?.media?.countryOfOrigin),
+            )
+            .toList(),
       );
     }
 
     setState(() {});
   }
+
+  List<int> get availableYears => List<int>.generate(
+    DateTime.now().year + 2 - 1940,
+    (index) => 1940 + index,
+  ).reversed.toList();
 
   @override
   Widget build(BuildContext context) {
@@ -265,69 +281,19 @@ class _MediaListViewState extends ConsumerState<MediaListView>
             ),
             const SizedBox(width: 5),
             IconButton(
-              onPressed: () => showModalBottomSheet(
-                context: context,
-                showDragHandle: true,
-                isScrollControlled: true,
-                builder: (context) => DraggableScrollableSheet(
-                  expand: false,
-                  builder: (context, scrollController) => SettingsSection(
-                    title: "Filters",
-                    tiles: [
-                      PopupSettingsTile(
-                        title: "Sort By",
-                        value: filters.sort,
-                        items: [
-                          for (var season in listSortingOptions.entries)
-                            PopupSettingItem(
-                              value: season.key,
-                              label: season.value,
-                            ),
-                        ],
-                        onSelected: (value) {
-                          filters.sort = value;
-                          sortEntries();
-                          context.pop();
-                        },
-                      ),
-                      PopupSettingsTile(
-                        title: "Format",
-                        value: filters.format,
-                        onSelected: (value) {
-                          filters.format = value;
-                          filterEntries();
-                          context.pop();
-                        },
-                        items: [
-                          for (final format
-                              in Enum$MediaFormat.values.noUnknown)
-                            PopupSettingItem(
-                              label: format.name.capitalize(),
-                              value: format,
-                            ),
-                        ],
-                      ),
-                      PopupSettingsTile(
-                        title: "Status",
-                        value: filters.status,
-                        onSelected: (value) {
-                          filters.status = value;
-                          filterEntries();
-                          context.pop();
-                        },
-                        items: [
-                          for (final format
-                              in Enum$MediaStatus.values.noUnknown)
-                            PopupSettingItem(
-                              label: format.name.capitalize(),
-                              value: format,
-                            ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+              onPressed: () async {
+                _Filters? updated = await showModalBottomSheet<_Filters>(
+                  context: context,
+                  showDragHandle: true,
+                  isScrollControlled: true,
+                  builder: (context) => _FilterSheet(filters: filters),
+                );
+                if (updated != null) {
+                  filters = updated;
+                  filterEntries();
+                  sortEntries();
+                }
+              },
               icon: const Icon(Icons.sort),
             ),
             const SizedBox(width: 5),
@@ -637,6 +603,139 @@ class RandomMediaEntry extends ConsumerWidget {
                   ),
                 ),
                 if (entry.notes != null) Text("Notes: ${entry.notes}"),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _FilterSheet extends StatefulWidget {
+  const _FilterSheet({required this.filters});
+
+  final _Filters filters;
+
+  @override
+  State<_FilterSheet> createState() => _FilterSheetState();
+}
+
+class _FilterSheetState extends State<_FilterSheet> {
+  _Filters filters = _Filters();
+
+  @override
+  void initState() {
+    super.initState();
+    filters.sort = widget.filters.sort;
+    filters.format = widget.filters.format;
+    filters.status = widget.filters.status;
+    filters.year = widget.filters.year;
+    filters.genres = widget.filters.genres;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return DraggableScrollableSheet(
+      expand: false,
+      builder: (context, _) => Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: ListView(
+          children: [
+            ElevatedButton(
+              child: Text("Apply"),
+              onPressed: () => context.pop(filters),
+            ),
+            SettingsSection(
+              title: "Filters",
+              tiles: [
+                PopupSettingsTile(
+                  title: "Sort By",
+                  value: filters.sort,
+                  items: [
+                    for (final option in listSortingOptions.entries)
+                      PopupSettingItem(value: option.key, label: option.value),
+                  ],
+                  onSelected: (value) => setState(() {
+                    filters.sort = value;
+                  }),
+                ),
+                PopupSettingsTile(
+                  title: "Format",
+                  value: filters.format,
+                  onClear: () => setState(() {
+                    filters.format = null;
+                  }),
+                  onSelected: (value) => setState(() {
+                    filters.format = value;
+                  }),
+                  items: [
+                    for (final format in Enum$MediaFormat.values.noUnknown)
+                      PopupSettingItem(
+                        label: format.name.capitalize(),
+                        value: format,
+                      ),
+                  ],
+                ),
+                PopupSettingsTile(
+                  title: "Status",
+                  value: filters.status,
+                  onClear: () => setState(() {
+                    filters.status = null;
+                  }),
+                  onSelected: (value) => setState(() {
+                    filters.status = value;
+                  }),
+                  items: [
+                    for (final status in Enum$MediaStatus.values.noUnknown)
+                      PopupSettingItem(
+                        label: status.name.capitalize(),
+                        value: status,
+                      ),
+                  ],
+                ),
+                PopupSettingsTile<int?>(
+                  title: "Year",
+                  value: filters.year,
+                  onClear: () => setState(() {
+                    filters.year = null;
+                  }),
+                  onSelected: (value) => setState(() {
+                    filters.year = value;
+                  }),
+                  items: [
+                    for (final year in List<int>.generate(
+                      DateTime.now().year + 2 - 1940,
+                      (index) => 1940 + index,
+                    ).reversed)
+                      PopupSettingItem(label: "$year", value: year),
+                  ],
+                ),
+                PopupSettingsTile<String?>(
+                  title: "Country",
+                  value: filters.country,
+                  onClear: () => setState(() {
+                    filters.country = null;
+                  }),
+                  onSelected: (value) => setState(() {
+                    filters.country = value;
+                  }),
+                  items: [
+                    for (final country in countries.entries)
+                      PopupSettingItem(
+                        label: country.key,
+                        value: country.value,
+                      ),
+                  ],
+                ),
+                GenresButton(
+                  genres: filters.genres.isEmpty ? null : filters.genres,
+                  onChanged: (genres) {
+                    setState(() {
+                      filters.genres = genres ?? [];
+                    });
+                  },
+                ),
               ],
             ),
           ],

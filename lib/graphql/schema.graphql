@@ -571,6 +571,11 @@ type CharacterSubmission {
   """Filter categories the submission falls into"""
   categories: [CharacterStaffSubmissionCategory]
 
+  """
+  Fields the submission removes, as paths such as name.first. A removed field reads as empty on submission.
+  """
+  clearedFields: [String]
+
   """Whether the submission is locked"""
   locked: Boolean
   createdAt: Int
@@ -713,6 +718,53 @@ type FollowingNotification {
   createdAt: Int
 
   """The liked activity"""
+  user: User
+}
+
+"""
+Notification for when a user accepts the authenticated user's request to follow them
+"""
+type FollowRequestAcceptedNotification {
+  """The id of the Notification"""
+  id: Int!
+
+  """The id of the user who accepted the request"""
+  userId: Int!
+
+  """The type of notification"""
+  type: NotificationType
+
+  """The notification context text"""
+  context: String
+
+  """The time the notification was created at"""
+  createdAt: Int
+
+  """The user who accepted the request"""
+  user: User
+}
+
+"""Notification for when a user asks to follow the authenticated user"""
+type FollowRequestNotification {
+  """The id of the Notification"""
+  id: Int!
+
+  """The id of the user who sent the request"""
+  userId: Int!
+
+  """The type of notification"""
+  type: NotificationType
+
+  """The notification context text"""
+  context: String
+
+  """If the request is still waiting for an answer"""
+  pending: Boolean
+
+  """The time the notification was created at"""
+  createdAt: Int
+
+  """The user who sent the request"""
   user: User
 }
 
@@ -1461,6 +1513,8 @@ type InternalPage {
     """The order the results will be returned in"""
     sort: [UserSort]
   ): [User]
+  followRequests: [User]
+  sentFollowRequests: [User]
   mutualFollowers(
     """User id to fetch mutual followers for"""
     userId: Int!
@@ -3387,6 +3441,26 @@ type Mutation {
     userId: Int
   ): User
 
+  """Withdraw the authenticated user's pending request to follow a user"""
+  CancelFollowRequest(
+    """The id of the user the request was sent to"""
+    userId: Int
+  ): User
+
+  """Let a user who asked to follow the authenticated user follow them"""
+  ApproveFollowRequest(
+    """The id of the user who sent the request"""
+    userId: Int
+  ): User
+
+  """
+  Turn down a user's request to follow the authenticated user. They are not told.
+  """
+  DeclineFollowRequest(
+    """The id of the user who sent the request"""
+    userId: Int
+  ): User
+
   """
   Favourite or unfavourite an anime, manga, character, staff member, or studio
   """
@@ -3643,10 +3717,16 @@ enum NotificationType {
   A user's character submission has been accepted, partially accepted, or rejected
   """
   CHARACTER_SUBMISSION_UPDATE
+
+  """A user has asked to follow you"""
+  FOLLOW_REQUEST
+
+  """A user has accepted your request to follow them"""
+  FOLLOW_REQUEST_ACCEPTED
 }
 
 """Notification union type"""
-union NotificationUnion = AiringNotification | FollowingNotification | ActivityMessageNotification | ActivityMentionNotification | ActivityReplyNotification | ActivityReplySubscribedNotification | ActivityLikeNotification | ActivityReplyLikeNotification | ThreadCommentMentionNotification | ThreadCommentReplyNotification | ThreadCommentSubscribedNotification | ThreadCommentLikeNotification | ThreadLikeNotification | RelatedMediaAdditionNotification | MediaDataChangeNotification | MediaMergeNotification | MediaDeletionNotification | MediaSubmissionUpdateNotification | StaffSubmissionUpdateNotification | CharacterSubmissionUpdateNotification
+union NotificationUnion = AiringNotification | FollowingNotification | ActivityMessageNotification | ActivityMentionNotification | ActivityReplyNotification | ActivityReplySubscribedNotification | ActivityLikeNotification | ActivityReplyLikeNotification | ThreadCommentMentionNotification | ThreadCommentReplyNotification | ThreadCommentSubscribedNotification | ThreadCommentLikeNotification | ThreadLikeNotification | RelatedMediaAdditionNotification | MediaDataChangeNotification | MediaMergeNotification | MediaDeletionNotification | MediaSubmissionUpdateNotification | StaffSubmissionUpdateNotification | CharacterSubmissionUpdateNotification | FollowRequestNotification | FollowRequestAcceptedNotification
 
 """
 Page of data. Limited to a max depth of 5000 entries. This is calculated as the
@@ -4218,6 +4298,8 @@ type Page {
     """The order the results will be returned in"""
     sort: [UserSort]
   ): [User]
+  followRequests: [User]
+  sentFollowRequests: [User]
   mutualFollowers(
     """User id to fetch mutual followers for"""
     userId: Int!
@@ -5234,6 +5316,12 @@ type Query {
     sort: [UserSort]
   ): User
 
+  """Follow request query"""
+  FollowRequest: User
+
+  """Follow requests sent by the authenticated user"""
+  SentFollowRequest: User
+
   """Thread query"""
   Thread(
     """Filter by the thread id"""
@@ -5993,6 +6081,11 @@ type StaffSubmission {
   """Filter categories the submission falls into"""
   categories: [CharacterStaffSubmissionCategory]
 
+  """
+  Fields the submission removes, as paths such as name.first. A removed field reads as empty on submission.
+  """
+  clearedFields: [String]
+
   """Whether the submission is locked"""
   locked: Boolean
   createdAt: Int
@@ -6546,6 +6639,14 @@ type User {
   """If the authenticated user if following this user"""
   isFollowing: Boolean
 
+  """If the authenticated user has a pending request to follow this user"""
+  isFollowRequested: Boolean
+
+  """
+  If the user's privacy setting hides their profile from the authenticated user
+  """
+  isLocked: Boolean
+
   """If this user if following the authenticated user"""
   isFollower: Boolean
 
@@ -6751,6 +6852,9 @@ enum UserPrivacy {
 
   """Private user"""
   PRIVATE
+
+  """Only visible to followers the user has approved"""
+  FOLLOWER_REQUESTS
 }
 
 type UserReleaseYearStatistic {

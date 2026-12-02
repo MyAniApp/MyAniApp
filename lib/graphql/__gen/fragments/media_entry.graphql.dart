@@ -699,6 +699,37 @@ const fragmentDefinitionMediaListEntry = FragmentDefinitionNode(
               selectionSet: null,
             ),
             FieldNode(
+              name: NameNode(value: 'countryOfOrigin'),
+              alias: null,
+              arguments: [],
+              directives: [],
+              selectionSet: null,
+            ),
+            FieldNode(
+              name: NameNode(value: 'tags'),
+              alias: null,
+              arguments: [],
+              directives: [],
+              selectionSet: SelectionSetNode(
+                selections: [
+                  FieldNode(
+                    name: NameNode(value: 'name'),
+                    alias: null,
+                    arguments: [],
+                    directives: [],
+                    selectionSet: null,
+                  ),
+                  FieldNode(
+                    name: NameNode(value: '__typename'),
+                    alias: null,
+                    arguments: [],
+                    directives: [],
+                    selectionSet: null,
+                  ),
+                ],
+              ),
+            ),
+            FieldNode(
               name: NameNode(value: 'startDate'),
               alias: null,
               arguments: [],
@@ -763,6 +794,8 @@ class Fragment$MediaListEntry$media implements Fragment$MediaFragment {
     this.status,
     this.averageScore,
     this.popularity,
+    this.countryOfOrigin,
+    this.tags,
     this.startDate,
   });
 
@@ -781,6 +814,8 @@ class Fragment$MediaListEntry$media implements Fragment$MediaFragment {
     final l$status = json['status'];
     final l$averageScore = json['averageScore'];
     final l$popularity = json['popularity'];
+    final l$countryOfOrigin = json['countryOfOrigin'];
+    final l$tags = json['tags'];
     final l$startDate = json['startDate'];
     return Fragment$MediaListEntry$media(
       id: (l$id as int),
@@ -809,6 +844,16 @@ class Fragment$MediaListEntry$media implements Fragment$MediaFragment {
           : fromJson$Enum$MediaStatus((l$status as String)),
       averageScore: (l$averageScore as int?),
       popularity: (l$popularity as int?),
+      countryOfOrigin: (l$countryOfOrigin as String?),
+      tags: (l$tags as List<dynamic>?)
+          ?.map(
+            (e) => e == null
+                ? null
+                : Fragment$MediaListEntry$media$tags.fromJson(
+                    (e as Map<String, dynamic>),
+                  ),
+          )
+          .toList(),
       startDate: l$startDate == null
           ? null
           : Fragment$FuzzyDate.fromJson((l$startDate as Map<String, dynamic>)),
@@ -843,6 +888,10 @@ class Fragment$MediaListEntry$media implements Fragment$MediaFragment {
   final int? averageScore;
 
   final int? popularity;
+
+  final String? countryOfOrigin;
+
+  final List<Fragment$MediaListEntry$media$tags?>? tags;
 
   final Fragment$FuzzyDate? startDate;
 
@@ -880,6 +929,10 @@ class Fragment$MediaListEntry$media implements Fragment$MediaFragment {
     _resultData['averageScore'] = l$averageScore;
     final l$popularity = popularity;
     _resultData['popularity'] = l$popularity;
+    final l$countryOfOrigin = countryOfOrigin;
+    _resultData['countryOfOrigin'] = l$countryOfOrigin;
+    final l$tags = tags;
+    _resultData['tags'] = l$tags?.map((e) => e?.toJson()).toList();
     final l$startDate = startDate;
     _resultData['startDate'] = l$startDate?.toJson();
     return _resultData;
@@ -901,6 +954,8 @@ class Fragment$MediaListEntry$media implements Fragment$MediaFragment {
     final l$status = status;
     final l$averageScore = averageScore;
     final l$popularity = popularity;
+    final l$countryOfOrigin = countryOfOrigin;
+    final l$tags = tags;
     final l$startDate = startDate;
     return Object.hashAll([
       l$id,
@@ -917,6 +972,8 @@ class Fragment$MediaListEntry$media implements Fragment$MediaFragment {
       l$status,
       l$averageScore,
       l$popularity,
+      l$countryOfOrigin,
+      l$tags == null ? null : Object.hashAll(l$tags.map((v) => v)),
       l$startDate,
     ]);
   }
@@ -1011,6 +1068,27 @@ class Fragment$MediaListEntry$media implements Fragment$MediaFragment {
     if (l$popularity != lOther$popularity) {
       return false;
     }
+    final l$countryOfOrigin = countryOfOrigin;
+    final lOther$countryOfOrigin = other.countryOfOrigin;
+    if (l$countryOfOrigin != lOther$countryOfOrigin) {
+      return false;
+    }
+    final l$tags = tags;
+    final lOther$tags = other.tags;
+    if (l$tags != null && lOther$tags != null) {
+      if (l$tags.length != lOther$tags.length) {
+        return false;
+      }
+      for (int i = 0; i < l$tags.length; i++) {
+        final l$tags$entry = l$tags[i];
+        final lOther$tags$entry = lOther$tags[i];
+        if (l$tags$entry != lOther$tags$entry) {
+          return false;
+        }
+      }
+    } else if (l$tags != lOther$tags) {
+      return false;
+    }
     final l$startDate = startDate;
     final lOther$startDate = other.startDate;
     if (l$startDate != lOther$startDate) {
@@ -1050,10 +1128,22 @@ abstract class CopyWith$Fragment$MediaListEntry$media<TRes> {
     Enum$MediaStatus? status,
     int? averageScore,
     int? popularity,
+    String? countryOfOrigin,
+    List<Fragment$MediaListEntry$media$tags?>? tags,
     Fragment$FuzzyDate? startDate,
   });
   CopyWith$Fragment$MediaListEntry$media$title<TRes> get title;
   CopyWith$Fragment$MediaListEntry$media$coverImage<TRes> get coverImage;
+  TRes tags(
+    Iterable<Fragment$MediaListEntry$media$tags?>? Function(
+      Iterable<
+        CopyWith$Fragment$MediaListEntry$media$tags<
+          Fragment$MediaListEntry$media$tags
+        >?
+      >?,
+    )
+    _fn,
+  );
   CopyWith$Fragment$FuzzyDate<TRes> get startDate;
 }
 
@@ -1082,6 +1172,8 @@ class _CopyWithImpl$Fragment$MediaListEntry$media<TRes>
     Object? status = _undefined,
     Object? averageScore = _undefined,
     Object? popularity = _undefined,
+    Object? countryOfOrigin = _undefined,
+    Object? tags = _undefined,
     Object? startDate = _undefined,
   }) => _then(
     Fragment$MediaListEntry$media(
@@ -1121,6 +1213,12 @@ class _CopyWithImpl$Fragment$MediaListEntry$media<TRes>
       popularity: popularity == _undefined
           ? _instance.popularity
           : (popularity as int?),
+      countryOfOrigin: countryOfOrigin == _undefined
+          ? _instance.countryOfOrigin
+          : (countryOfOrigin as String?),
+      tags: tags == _undefined
+          ? _instance.tags
+          : (tags as List<Fragment$MediaListEntry$media$tags?>?),
       startDate: startDate == _undefined
           ? _instance.startDate
           : (startDate as Fragment$FuzzyDate?),
@@ -1148,6 +1246,25 @@ class _CopyWithImpl$Fragment$MediaListEntry$media<TRes>
             (e) => call(coverImage: e),
           );
   }
+
+  TRes tags(
+    Iterable<Fragment$MediaListEntry$media$tags?>? Function(
+      Iterable<
+        CopyWith$Fragment$MediaListEntry$media$tags<
+          Fragment$MediaListEntry$media$tags
+        >?
+      >?,
+    )
+    _fn,
+  ) => call(
+    tags: _fn(
+      _instance.tags?.map(
+        (e) => e == null
+            ? null
+            : CopyWith$Fragment$MediaListEntry$media$tags(e, (i) => i),
+      ),
+    )?.toList(),
+  );
 
   CopyWith$Fragment$FuzzyDate<TRes> get startDate {
     final local$startDate = _instance.startDate;
@@ -1181,6 +1298,8 @@ class _CopyWithStubImpl$Fragment$MediaListEntry$media<TRes>
     Enum$MediaStatus? status,
     int? averageScore,
     int? popularity,
+    String? countryOfOrigin,
+    List<Fragment$MediaListEntry$media$tags?>? tags,
     Fragment$FuzzyDate? startDate,
   }) => _res;
 
@@ -1189,6 +1308,8 @@ class _CopyWithStubImpl$Fragment$MediaListEntry$media<TRes>
 
   CopyWith$Fragment$MediaListEntry$media$coverImage<TRes> get coverImage =>
       CopyWith$Fragment$MediaListEntry$media$coverImage.stub(_res);
+
+  tags(_fn) => _res;
 
   CopyWith$Fragment$FuzzyDate<TRes> get startDate =>
       CopyWith$Fragment$FuzzyDate.stub(_res);
@@ -1426,4 +1547,116 @@ class _CopyWithStubImpl$Fragment$MediaListEntry$media$coverImage<TRes>
   TRes _res;
 
   call({String? extraLarge, String? $__typename}) => _res;
+}
+
+class Fragment$MediaListEntry$media$tags {
+  Fragment$MediaListEntry$media$tags({
+    required this.name,
+    this.$__typename = 'MediaTag',
+  });
+
+  factory Fragment$MediaListEntry$media$tags.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$name = json['name'];
+    final l$$__typename = json['__typename'];
+    return Fragment$MediaListEntry$media$tags(
+      name: (l$name as String),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final String name;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$name = name;
+    _resultData['name'] = l$name;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$name = name;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$name, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Fragment$MediaListEntry$media$tags ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$name = name;
+    final lOther$name = other.name;
+    if (l$name != lOther$name) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Fragment$MediaListEntry$media$tags
+    on Fragment$MediaListEntry$media$tags {
+  CopyWith$Fragment$MediaListEntry$media$tags<
+    Fragment$MediaListEntry$media$tags
+  >
+  get copyWith => CopyWith$Fragment$MediaListEntry$media$tags(this, (i) => i);
+}
+
+abstract class CopyWith$Fragment$MediaListEntry$media$tags<TRes> {
+  factory CopyWith$Fragment$MediaListEntry$media$tags(
+    Fragment$MediaListEntry$media$tags instance,
+    TRes Function(Fragment$MediaListEntry$media$tags) then,
+  ) = _CopyWithImpl$Fragment$MediaListEntry$media$tags;
+
+  factory CopyWith$Fragment$MediaListEntry$media$tags.stub(TRes res) =
+      _CopyWithStubImpl$Fragment$MediaListEntry$media$tags;
+
+  TRes call({String? name, String? $__typename});
+}
+
+class _CopyWithImpl$Fragment$MediaListEntry$media$tags<TRes>
+    implements CopyWith$Fragment$MediaListEntry$media$tags<TRes> {
+  _CopyWithImpl$Fragment$MediaListEntry$media$tags(this._instance, this._then);
+
+  final Fragment$MediaListEntry$media$tags _instance;
+
+  final TRes Function(Fragment$MediaListEntry$media$tags) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({Object? name = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Fragment$MediaListEntry$media$tags(
+          name: name == _undefined || name == null
+              ? _instance.name
+              : (name as String),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
+}
+
+class _CopyWithStubImpl$Fragment$MediaListEntry$media$tags<TRes>
+    implements CopyWith$Fragment$MediaListEntry$media$tags<TRes> {
+  _CopyWithStubImpl$Fragment$MediaListEntry$media$tags(this._res);
+
+  TRes _res;
+
+  call({String? name, String? $__typename}) => _res;
 }

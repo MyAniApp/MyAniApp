@@ -30,6 +30,10 @@ fragment MediaListEntry on MediaList {
     status(version: 2)
     averageScore
     popularity
+    countryOfOrigin
+    tags {
+      name
+    }
     startDate {
       ...FuzzyDate
     }
