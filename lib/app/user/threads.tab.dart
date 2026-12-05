@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:myaniapp/common/comment.dart';
-import 'package:myaniapp/common/html_render.dart';
 import 'package:myaniapp/common/pagination.dart';
+import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/common/thread_card.dart';
 import 'package:myaniapp/extensions.dart';
 import 'package:myaniapp/graphql/__gen/user_threads.graphql.dart';
@@ -144,7 +144,7 @@ class _ThreadsViewState extends State<ThreadsView> {
                       avatar: thread.user!.avatar!.large!,
                       username: thread.user!.name,
                       createdAt: thread.createdAt,
-                      body: HTMLWidget.body(data: thread.comment!),
+                      body: MarkdownWidget.body(data: thread.comment!),
                       collapsible: true,
                     ),
                   ],

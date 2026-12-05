@@ -5,7 +5,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:myaniapp/app/home/forum/screen.dart';
 import 'package:myaniapp/common/comment.dart';
 import 'package:myaniapp/common/hiding_floating_button.dart';
-import 'package:myaniapp/common/html_render.dart';
+import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/common/markdown_editor.dart';
 import 'package:myaniapp/common/pagination.dart';
 import 'package:myaniapp/common/show.dart';
@@ -97,7 +97,7 @@ class ThreadScreen extends HookConsumerWidget {
                   body: Show(
                     when: threadData != null,
                     fallback: const SizedBox(height: 150),
-                    child: () => HTMLWidget.body(
+                    child: () => MarkdownWidget.body(
                       data: threadData!.body!,
                       selectable: true,
                     ),
@@ -225,7 +225,7 @@ class ThreadScreen extends HookConsumerWidget {
                             (threadData ?? placeholder)!.user!.avatar!.large!,
                         username: (threadData ?? placeholder)!.user!.name,
                         createdAt: (threadData ?? placeholder)!.createdAt,
-                        body: HTMLWidget.body(
+                        body: MarkdownWidget.body(
                           data: threadData!.body!,
                           padding: const EdgeInsets.only(
                             left: 8,
@@ -485,7 +485,7 @@ class ThreadComment extends HookConsumerWidget {
       createdAt: createdAt,
       isReply: isReply ?? false,
       onAvatarTap: () => context.push(Routes.user(username)),
-      body: HTMLWidget.body(
+      body: MarkdownWidget.body(
         data: comment,
         selectable: true,
         padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -568,7 +568,7 @@ class ThreadComment extends HookConsumerWidget {
                     avatar: avatar,
                     username: username,
                     createdAt: createdAt,
-                    body: HTMLWidget.body(
+                    body: MarkdownWidget.body(
                       data: comment,
                       selectable: true,
                       padding: const EdgeInsets.only(

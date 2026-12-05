@@ -2,9 +2,9 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:myaniapp/app/user/favorites.screen.dart';
-import 'package:myaniapp/common/html_render.dart';
 import 'package:myaniapp/common/media_cards/grid_card.dart';
 import 'package:myaniapp/common/media_cards/sheet.dart';
+import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/common/text_viewall_button.dart';
 import 'package:myaniapp/constants.dart';
 import 'package:myaniapp/extensions.dart';
@@ -33,7 +33,7 @@ class UserInfoTab extends ConsumerWidget {
               ),
               borderRadius: imageRadius,
             ),
-            child: HTMLWidget(
+            child: MarkdownWidget(
               data: user.about ?? "*empty*",
               padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
               shrinkWrap: true,

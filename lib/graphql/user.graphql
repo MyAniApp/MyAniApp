@@ -2,7 +2,10 @@ query User($name: String) {
     User(name: $name) {
         ...UserFragment
         bannerImage
-        about(asHtml: true, htmlVersion: 2)
+        about
+        privacy
+        isFollowing
+        isFollowRequested
         mediaListOptions {
             scoreFormat
         }
@@ -58,6 +61,24 @@ query User($name: String) {
                 }
             }
         }
+    }
+}
+
+mutation UserToggleFollow($id: Int) {
+    ToggleFollow(userId: $id) {
+        id
+        name
+        isFollowing
+        isFollowRequested
+    }
+}
+
+mutation CancelFollowRequest($id: Int) {
+    CancelFollowRequest(userId: $id) {
+        id
+        name
+        isFollowing
+        isFollowRequested
     }
 }
 

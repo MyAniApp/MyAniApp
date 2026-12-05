@@ -1,3 +1,4 @@
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:myaniapp/app/settings/screen.dart';
@@ -8,6 +9,7 @@ import 'package:myaniapp/app/user/social.tab.dart';
 import 'package:myaniapp/app/user/threads.tab.dart';
 import 'package:myaniapp/common/cached_image.dart';
 import 'package:myaniapp/common/comment.dart';
+import 'package:myaniapp/common/hiding_floating_button.dart';
 import 'package:myaniapp/common/image_viewer.dart';
 import 'package:myaniapp/common/ink_well_image.dart';
 import 'package:myaniapp/common/invisible_expanded_title.dart';
@@ -17,9 +19,12 @@ import 'package:myaniapp/common/widget_gradient.dart';
 import 'package:myaniapp/extensions.dart';
 import 'package:myaniapp/graphql/__gen/fragments/user.graphql.dart';
 import 'package:myaniapp/graphql/__gen/user.graphql.dart';
+import 'package:myaniapp/graphql/__gen/viewer.graphql.dart';
+import 'package:myaniapp/graphql/mutations.dart';
 import 'package:myaniapp/graphql/queries.dart';
 import 'package:myaniapp/common/gql_widget.dart';
 import 'package:myaniapp/main.dart';
+import 'package:myaniapp/providers/user.dart';
 import 'package:mygraphql/graphql.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -85,29 +90,41 @@ class _UserScreenState extends State<UserScreen>
                 context.theme.primaryColor,
             context.theme.brightness,
           ),
-          child: Scaffold(
-            body: NestedScrollView(
-              headerSliverBuilder: (context, innerBoxIsScrolled) => [
-                UserAppBar(data: data, placeholderData: widget.placeholder),
-                if (tabs.isNotEmpty)
-                  SliverPersistentHeader(
-                    delegate: SliverTabBarViewDelegate(
-                      child: TabBar(
-                        controller: _tabController,
-                        isScrollable: true,
-                        tabs: [for (var tab in tabs) Tab(text: tab.$2)],
+          child: HidingFloatingButton(
+            button: Show(
+              when: data != null,
+              child: () => FollowButton(
+                user: data!,
+                onUserUpdate: (updatedUser) {
+                  refetch();
+                },
+              ),
+            ),
+            builder: (button) => Scaffold(
+              floatingActionButton: button,
+              body: NestedScrollView(
+                headerSliverBuilder: (context, innerBoxIsScrolled) => [
+                  UserAppBar(data: data, placeholderData: widget.placeholder),
+                  if (tabs.isNotEmpty)
+                    SliverPersistentHeader(
+                      delegate: SliverTabBarViewDelegate(
+                        child: TabBar(
+                          controller: _tabController,
+                          isScrollable: true,
+                          tabs: [for (var tab in tabs) Tab(text: tab.$2)],
+                        ),
                       ),
                     ),
+                ],
+                body: Show(
+                  when: data != null,
+                  fallback: const Center(
+                    child: CircularProgressIndicator.adaptive(),
                   ),
-              ],
-              body: Show(
-                when: data != null,
-                fallback: const Center(
-                  child: CircularProgressIndicator.adaptive(),
-                ),
-                child: () => TabBarView(
-                  controller: _tabController,
-                  children: [for (var tab in tabs) tab.$1],
+                  child: () => TabBarView(
+                    controller: _tabController,
+                    children: [for (var tab in tabs) tab.$1],
+                  ),
                 ),
               ),
             ),
@@ -136,6 +153,53 @@ class _UserScreenState extends State<UserScreen>
     //     });
     //   }
     // }
+  }
+}
+
+class FollowButton extends ConsumerWidget {
+  const FollowButton({
+    super.key,
+    required this.user,
+    required this.onUserUpdate,
+  });
+
+  final Query$User$User user;
+  final Function(Query$User$User user) onUserUpdate;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (user.privacy == .PRIVATE) {
+      return SizedBox();
+    }
+
+    return FloatingActionButton.extended(
+      heroTag: null,
+      onPressed: () {
+        mutationUserToggleFollow(user.id).then((value) {
+          onUserUpdate(
+            user.copyWith(
+              isFollowing: value.parsedData?.ToggleFollow?.isFollowing,
+              isFollowRequested:
+                  value.parsedData?.ToggleFollow?.isFollowRequested,
+            ),
+          );
+        });
+        // if (value.parsedData?.userToggleFollow?.user != null) {
+        //   context.showSnackBar(
+        //     user.isFollowing == true
+        //         ? "Unfollowed ${user.name}"
+        //         : "Followed ${user.name}",
+        //   );
+        // }
+      },
+      label: user.isFollowing == true
+          ? Text("Unfollow")
+          : user.privacy == .FOLLOWER_REQUESTS
+          ? user.isFollowRequested == true
+                ? Text("Request Sent")
+                : Text("Request To Follow")
+          : Text("Follow"),
+    );
   }
 }
 

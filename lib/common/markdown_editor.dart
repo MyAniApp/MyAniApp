@@ -3,7 +3,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:myaniapp/common/comment.dart';
-import 'package:myaniapp/common/html_render.dart';
+import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/extensions.dart';
 import 'package:myaniapp/providers/user.dart';
 
@@ -110,7 +110,7 @@ class _Preview extends HookConsumerWidget {
           avatar:
               user?.avatar?.large ??
               'https://s4.anilist.co/file/anilistcdn/user/avatar/large/default.png',
-          body: HTMLWidget.body(data: text.text, selectable: true),
+          body: MarkdownWidget.body(data: text.text, selectable: true),
           collapsible: false,
           createdAt: DateTime.now().millisecondsSinceEpoch ~/ 1000,
           username: user?.name ?? 'Test',

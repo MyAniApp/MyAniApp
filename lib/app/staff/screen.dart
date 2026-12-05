@@ -6,10 +6,10 @@ import 'package:myaniapp/app/staff/production.screen.dart';
 import 'package:myaniapp/app/staff/roles.screen.dart';
 import 'package:myaniapp/common/cached_image.dart';
 import 'package:myaniapp/common/hiding_floating_button.dart';
-import 'package:myaniapp/common/html_render.dart';
 import 'package:myaniapp/common/image_viewer.dart';
 import 'package:myaniapp/common/ink_well_image.dart';
 import 'package:myaniapp/common/list_setting_button.dart';
+import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/common/pagination.dart';
 import 'package:myaniapp/common/show.dart';
 import 'package:myaniapp/common/sliver_tabbar_view.dart';
@@ -353,11 +353,11 @@ class _StaffViewState extends ConsumerState<StaffView>
                             ],
                           ),
                           if (metadata != null)
-                            HTMLWidget.body(
+                            MarkdownWidget.body(
                               data: metadata,
                               padding: const EdgeInsets.all(0),
                             ),
-                          HTMLWidget.body(
+                          MarkdownWidget.body(
                             data: description ?? "*No Description*",
                             selectable: true,
                             padding: const EdgeInsets.all(0),

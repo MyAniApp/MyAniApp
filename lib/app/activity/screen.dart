@@ -3,8 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:myaniapp/common/activity_card.dart';
 import 'package:myaniapp/common/comment.dart';
-import 'package:myaniapp/common/html_render.dart';
 import 'package:myaniapp/common/markdown_editor.dart';
+import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/common/pagination.dart';
 import 'package:myaniapp/common/show.dart';
 import 'package:myaniapp/extensions.dart';
@@ -172,7 +172,7 @@ class ActivityScreen extends HookConsumerWidget {
                       Routes.user(comment.user!.name),
                       extra: {"placeholder": comment.user},
                     ),
-                    body: HTMLWidget.body(
+                    body: MarkdownWidget.body(
                       data: comment.text!,
                       selectable: true,
                       padding: const EdgeInsets.symmetric(horizontal: 8),

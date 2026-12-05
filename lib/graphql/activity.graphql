@@ -23,7 +23,7 @@ query Activity($id: Int, $page: Int) {
     activityReplies(activityId: $id) {
       id
       userId
-      text(asHtml: true, htmlVersion: 2)
+      text
       createdAt
       activityId
       isLiked

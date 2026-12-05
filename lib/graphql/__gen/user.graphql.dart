@@ -424,16 +424,28 @@ const documentNodeQueryUser = DocumentNode(
                 FieldNode(
                   name: NameNode(value: 'about'),
                   alias: null,
-                  arguments: [
-                    ArgumentNode(
-                      name: NameNode(value: 'asHtml'),
-                      value: BooleanValueNode(value: true),
-                    ),
-                    ArgumentNode(
-                      name: NameNode(value: 'htmlVersion'),
-                      value: IntValueNode(value: '2'),
-                    ),
-                  ],
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'privacy'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'isFollowing'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'isFollowRequested'),
+                  alias: null,
+                  arguments: [],
                   directives: [],
                   selectionSet: null,
                 ),
@@ -942,6 +954,9 @@ class Query$User$User implements Fragment$UserFragment {
     this.$__typename = 'User',
     this.bannerImage,
     this.about,
+    this.privacy,
+    this.isFollowing,
+    this.isFollowRequested,
     this.mediaListOptions,
     this.options,
     this.statistics,
@@ -958,6 +973,9 @@ class Query$User$User implements Fragment$UserFragment {
     final l$$__typename = json['__typename'];
     final l$bannerImage = json['bannerImage'];
     final l$about = json['about'];
+    final l$privacy = json['privacy'];
+    final l$isFollowing = json['isFollowing'];
+    final l$isFollowRequested = json['isFollowRequested'];
     final l$mediaListOptions = json['mediaListOptions'];
     final l$options = json['options'];
     final l$statistics = json['statistics'];
@@ -976,6 +994,11 @@ class Query$User$User implements Fragment$UserFragment {
       $__typename: (l$$__typename as String),
       bannerImage: (l$bannerImage as String?),
       about: (l$about as String?),
+      privacy: l$privacy == null
+          ? null
+          : fromJson$Enum$UserPrivacy((l$privacy as String)),
+      isFollowing: (l$isFollowing as bool?),
+      isFollowRequested: (l$isFollowRequested as bool?),
       mediaListOptions: l$mediaListOptions == null
           ? null
           : Query$User$User$mediaListOptions.fromJson(
@@ -1017,6 +1040,12 @@ class Query$User$User implements Fragment$UserFragment {
 
   final String? about;
 
+  final Enum$UserPrivacy? privacy;
+
+  final bool? isFollowing;
+
+  final bool? isFollowRequested;
+
   final Query$User$User$mediaListOptions? mediaListOptions;
 
   final Query$User$User$options? options;
@@ -1047,6 +1076,14 @@ class Query$User$User implements Fragment$UserFragment {
     _resultData['bannerImage'] = l$bannerImage;
     final l$about = about;
     _resultData['about'] = l$about;
+    final l$privacy = privacy;
+    _resultData['privacy'] = l$privacy == null
+        ? null
+        : toJson$Enum$UserPrivacy(l$privacy);
+    final l$isFollowing = isFollowing;
+    _resultData['isFollowing'] = l$isFollowing;
+    final l$isFollowRequested = isFollowRequested;
+    _resultData['isFollowRequested'] = l$isFollowRequested;
     final l$mediaListOptions = mediaListOptions;
     _resultData['mediaListOptions'] = l$mediaListOptions?.toJson();
     final l$options = options;
@@ -1069,6 +1106,9 @@ class Query$User$User implements Fragment$UserFragment {
     final l$$__typename = $__typename;
     final l$bannerImage = bannerImage;
     final l$about = about;
+    final l$privacy = privacy;
+    final l$isFollowing = isFollowing;
+    final l$isFollowRequested = isFollowRequested;
     final l$mediaListOptions = mediaListOptions;
     final l$options = options;
     final l$statistics = statistics;
@@ -1085,6 +1125,9 @@ class Query$User$User implements Fragment$UserFragment {
       l$$__typename,
       l$bannerImage,
       l$about,
+      l$privacy,
+      l$isFollowing,
+      l$isFollowRequested,
       l$mediaListOptions,
       l$options,
       l$statistics,
@@ -1156,6 +1199,21 @@ class Query$User$User implements Fragment$UserFragment {
     if (l$about != lOther$about) {
       return false;
     }
+    final l$privacy = privacy;
+    final lOther$privacy = other.privacy;
+    if (l$privacy != lOther$privacy) {
+      return false;
+    }
+    final l$isFollowing = isFollowing;
+    final lOther$isFollowing = other.isFollowing;
+    if (l$isFollowing != lOther$isFollowing) {
+      return false;
+    }
+    final l$isFollowRequested = isFollowRequested;
+    final lOther$isFollowRequested = other.isFollowRequested;
+    if (l$isFollowRequested != lOther$isFollowRequested) {
+      return false;
+    }
     final l$mediaListOptions = mediaListOptions;
     final lOther$mediaListOptions = other.mediaListOptions;
     if (l$mediaListOptions != lOther$mediaListOptions) {
@@ -1204,6 +1262,9 @@ abstract class CopyWith$Query$User$User<TRes> {
     String? $__typename,
     String? bannerImage,
     String? about,
+    Enum$UserPrivacy? privacy,
+    bool? isFollowing,
+    bool? isFollowRequested,
     Query$User$User$mediaListOptions? mediaListOptions,
     Query$User$User$options? options,
     Query$User$User$statistics? statistics,
@@ -1236,6 +1297,9 @@ class _CopyWithImpl$Query$User$User<TRes>
     Object? $__typename = _undefined,
     Object? bannerImage = _undefined,
     Object? about = _undefined,
+    Object? privacy = _undefined,
+    Object? isFollowing = _undefined,
+    Object? isFollowRequested = _undefined,
     Object? mediaListOptions = _undefined,
     Object? options = _undefined,
     Object? statistics = _undefined,
@@ -1265,6 +1329,15 @@ class _CopyWithImpl$Query$User$User<TRes>
           ? _instance.bannerImage
           : (bannerImage as String?),
       about: about == _undefined ? _instance.about : (about as String?),
+      privacy: privacy == _undefined
+          ? _instance.privacy
+          : (privacy as Enum$UserPrivacy?),
+      isFollowing: isFollowing == _undefined
+          ? _instance.isFollowing
+          : (isFollowing as bool?),
+      isFollowRequested: isFollowRequested == _undefined
+          ? _instance.isFollowRequested
+          : (isFollowRequested as bool?),
       mediaListOptions: mediaListOptions == _undefined
           ? _instance.mediaListOptions
           : (mediaListOptions as Query$User$User$mediaListOptions?),
@@ -1344,6 +1417,9 @@ class _CopyWithStubImpl$Query$User$User<TRes>
     String? $__typename,
     String? bannerImage,
     String? about,
+    Enum$UserPrivacy? privacy,
+    bool? isFollowing,
+    bool? isFollowRequested,
     Query$User$User$mediaListOptions? mediaListOptions,
     Query$User$User$options? options,
     Query$User$User$statistics? statistics,
@@ -3427,4 +3503,1010 @@ class _CopyWithStubImpl$Query$User$User$favourites$studios<TRes>
   call({List<Fragment$StudioFragment?>? nodes, String? $__typename}) => _res;
 
   nodes(_fn) => _res;
+}
+
+class Variables$Mutation$UserToggleFollow {
+  factory Variables$Mutation$UserToggleFollow({int? id}) =>
+      Variables$Mutation$UserToggleFollow._({if (id != null) r'id': id});
+
+  Variables$Mutation$UserToggleFollow._(this._$data);
+
+  factory Variables$Mutation$UserToggleFollow.fromJson(
+    Map<String, dynamic> data,
+  ) {
+    final result$data = <String, dynamic>{};
+    if (data.containsKey('id')) {
+      final l$id = data['id'];
+      result$data['id'] = (l$id as int?);
+    }
+    return Variables$Mutation$UserToggleFollow._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  int? get id => (_$data['id'] as int?);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    if (_$data.containsKey('id')) {
+      final l$id = id;
+      result$data['id'] = l$id;
+    }
+    return result$data;
+  }
+
+  CopyWith$Variables$Mutation$UserToggleFollow<
+    Variables$Mutation$UserToggleFollow
+  >
+  get copyWith => CopyWith$Variables$Mutation$UserToggleFollow(this, (i) => i);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$UserToggleFollow ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (_$data.containsKey('id') != other._$data.containsKey('id')) {
+      return false;
+    }
+    if (l$id != lOther$id) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    return Object.hashAll([_$data.containsKey('id') ? l$id : const {}]);
+  }
+}
+
+abstract class CopyWith$Variables$Mutation$UserToggleFollow<TRes> {
+  factory CopyWith$Variables$Mutation$UserToggleFollow(
+    Variables$Mutation$UserToggleFollow instance,
+    TRes Function(Variables$Mutation$UserToggleFollow) then,
+  ) = _CopyWithImpl$Variables$Mutation$UserToggleFollow;
+
+  factory CopyWith$Variables$Mutation$UserToggleFollow.stub(TRes res) =
+      _CopyWithStubImpl$Variables$Mutation$UserToggleFollow;
+
+  TRes call({int? id});
+}
+
+class _CopyWithImpl$Variables$Mutation$UserToggleFollow<TRes>
+    implements CopyWith$Variables$Mutation$UserToggleFollow<TRes> {
+  _CopyWithImpl$Variables$Mutation$UserToggleFollow(this._instance, this._then);
+
+  final Variables$Mutation$UserToggleFollow _instance;
+
+  final TRes Function(Variables$Mutation$UserToggleFollow) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({Object? id = _undefined}) => _then(
+    Variables$Mutation$UserToggleFollow._({
+      ..._instance._$data,
+      if (id != _undefined) 'id': (id as int?),
+    }),
+  );
+}
+
+class _CopyWithStubImpl$Variables$Mutation$UserToggleFollow<TRes>
+    implements CopyWith$Variables$Mutation$UserToggleFollow<TRes> {
+  _CopyWithStubImpl$Variables$Mutation$UserToggleFollow(this._res);
+
+  TRes _res;
+
+  call({int? id}) => _res;
+}
+
+class Mutation$UserToggleFollow {
+  Mutation$UserToggleFollow({this.ToggleFollow, this.$__typename = 'Mutation'});
+
+  factory Mutation$UserToggleFollow.fromJson(Map<String, dynamic> json) {
+    final l$ToggleFollow = json['ToggleFollow'];
+    final l$$__typename = json['__typename'];
+    return Mutation$UserToggleFollow(
+      ToggleFollow: l$ToggleFollow == null
+          ? null
+          : Mutation$UserToggleFollow$ToggleFollow.fromJson(
+              (l$ToggleFollow as Map<String, dynamic>),
+            ),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Mutation$UserToggleFollow$ToggleFollow? ToggleFollow;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$ToggleFollow = ToggleFollow;
+    _resultData['ToggleFollow'] = l$ToggleFollow?.toJson();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$ToggleFollow = ToggleFollow;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$ToggleFollow, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$UserToggleFollow ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$ToggleFollow = ToggleFollow;
+    final lOther$ToggleFollow = other.ToggleFollow;
+    if (l$ToggleFollow != lOther$ToggleFollow) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Mutation$UserToggleFollow
+    on Mutation$UserToggleFollow {
+  CopyWith$Mutation$UserToggleFollow<Mutation$UserToggleFollow> get copyWith =>
+      CopyWith$Mutation$UserToggleFollow(this, (i) => i);
+}
+
+abstract class CopyWith$Mutation$UserToggleFollow<TRes> {
+  factory CopyWith$Mutation$UserToggleFollow(
+    Mutation$UserToggleFollow instance,
+    TRes Function(Mutation$UserToggleFollow) then,
+  ) = _CopyWithImpl$Mutation$UserToggleFollow;
+
+  factory CopyWith$Mutation$UserToggleFollow.stub(TRes res) =
+      _CopyWithStubImpl$Mutation$UserToggleFollow;
+
+  TRes call({
+    Mutation$UserToggleFollow$ToggleFollow? ToggleFollow,
+    String? $__typename,
+  });
+  CopyWith$Mutation$UserToggleFollow$ToggleFollow<TRes> get ToggleFollow;
+}
+
+class _CopyWithImpl$Mutation$UserToggleFollow<TRes>
+    implements CopyWith$Mutation$UserToggleFollow<TRes> {
+  _CopyWithImpl$Mutation$UserToggleFollow(this._instance, this._then);
+
+  final Mutation$UserToggleFollow _instance;
+
+  final TRes Function(Mutation$UserToggleFollow) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? ToggleFollow = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Mutation$UserToggleFollow(
+      ToggleFollow: ToggleFollow == _undefined
+          ? _instance.ToggleFollow
+          : (ToggleFollow as Mutation$UserToggleFollow$ToggleFollow?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+
+  CopyWith$Mutation$UserToggleFollow$ToggleFollow<TRes> get ToggleFollow {
+    final local$ToggleFollow = _instance.ToggleFollow;
+    return local$ToggleFollow == null
+        ? CopyWith$Mutation$UserToggleFollow$ToggleFollow.stub(_then(_instance))
+        : CopyWith$Mutation$UserToggleFollow$ToggleFollow(
+            local$ToggleFollow,
+            (e) => call(ToggleFollow: e),
+          );
+  }
+}
+
+class _CopyWithStubImpl$Mutation$UserToggleFollow<TRes>
+    implements CopyWith$Mutation$UserToggleFollow<TRes> {
+  _CopyWithStubImpl$Mutation$UserToggleFollow(this._res);
+
+  TRes _res;
+
+  call({
+    Mutation$UserToggleFollow$ToggleFollow? ToggleFollow,
+    String? $__typename,
+  }) => _res;
+
+  CopyWith$Mutation$UserToggleFollow$ToggleFollow<TRes> get ToggleFollow =>
+      CopyWith$Mutation$UserToggleFollow$ToggleFollow.stub(_res);
+}
+
+const documentNodeMutationUserToggleFollow = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'UserToggleFollow'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'id')),
+          type: NamedTypeNode(name: NameNode(value: 'Int'), isNonNull: false),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'ToggleFollow'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'userId'),
+                value: VariableNode(name: NameNode(value: 'id')),
+              ),
+            ],
+            directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'id'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'name'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'isFollowing'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'isFollowRequested'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+
+class Mutation$UserToggleFollow$ToggleFollow {
+  Mutation$UserToggleFollow$ToggleFollow({
+    required this.id,
+    required this.name,
+    this.isFollowing,
+    this.isFollowRequested,
+    this.$__typename = 'User',
+  });
+
+  factory Mutation$UserToggleFollow$ToggleFollow.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$name = json['name'];
+    final l$isFollowing = json['isFollowing'];
+    final l$isFollowRequested = json['isFollowRequested'];
+    final l$$__typename = json['__typename'];
+    return Mutation$UserToggleFollow$ToggleFollow(
+      id: (l$id as int),
+      name: (l$name as String),
+      isFollowing: (l$isFollowing as bool?),
+      isFollowRequested: (l$isFollowRequested as bool?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final int id;
+
+  final String name;
+
+  final bool? isFollowing;
+
+  final bool? isFollowRequested;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$name = name;
+    _resultData['name'] = l$name;
+    final l$isFollowing = isFollowing;
+    _resultData['isFollowing'] = l$isFollowing;
+    final l$isFollowRequested = isFollowRequested;
+    _resultData['isFollowRequested'] = l$isFollowRequested;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$name = name;
+    final l$isFollowing = isFollowing;
+    final l$isFollowRequested = isFollowRequested;
+    final l$$__typename = $__typename;
+    return Object.hashAll([
+      l$id,
+      l$name,
+      l$isFollowing,
+      l$isFollowRequested,
+      l$$__typename,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$UserToggleFollow$ToggleFollow ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$name = name;
+    final lOther$name = other.name;
+    if (l$name != lOther$name) {
+      return false;
+    }
+    final l$isFollowing = isFollowing;
+    final lOther$isFollowing = other.isFollowing;
+    if (l$isFollowing != lOther$isFollowing) {
+      return false;
+    }
+    final l$isFollowRequested = isFollowRequested;
+    final lOther$isFollowRequested = other.isFollowRequested;
+    if (l$isFollowRequested != lOther$isFollowRequested) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Mutation$UserToggleFollow$ToggleFollow
+    on Mutation$UserToggleFollow$ToggleFollow {
+  CopyWith$Mutation$UserToggleFollow$ToggleFollow<
+    Mutation$UserToggleFollow$ToggleFollow
+  >
+  get copyWith =>
+      CopyWith$Mutation$UserToggleFollow$ToggleFollow(this, (i) => i);
+}
+
+abstract class CopyWith$Mutation$UserToggleFollow$ToggleFollow<TRes> {
+  factory CopyWith$Mutation$UserToggleFollow$ToggleFollow(
+    Mutation$UserToggleFollow$ToggleFollow instance,
+    TRes Function(Mutation$UserToggleFollow$ToggleFollow) then,
+  ) = _CopyWithImpl$Mutation$UserToggleFollow$ToggleFollow;
+
+  factory CopyWith$Mutation$UserToggleFollow$ToggleFollow.stub(TRes res) =
+      _CopyWithStubImpl$Mutation$UserToggleFollow$ToggleFollow;
+
+  TRes call({
+    int? id,
+    String? name,
+    bool? isFollowing,
+    bool? isFollowRequested,
+    String? $__typename,
+  });
+}
+
+class _CopyWithImpl$Mutation$UserToggleFollow$ToggleFollow<TRes>
+    implements CopyWith$Mutation$UserToggleFollow$ToggleFollow<TRes> {
+  _CopyWithImpl$Mutation$UserToggleFollow$ToggleFollow(
+    this._instance,
+    this._then,
+  );
+
+  final Mutation$UserToggleFollow$ToggleFollow _instance;
+
+  final TRes Function(Mutation$UserToggleFollow$ToggleFollow) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? name = _undefined,
+    Object? isFollowing = _undefined,
+    Object? isFollowRequested = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Mutation$UserToggleFollow$ToggleFollow(
+      id: id == _undefined || id == null ? _instance.id : (id as int),
+      name: name == _undefined || name == null
+          ? _instance.name
+          : (name as String),
+      isFollowing: isFollowing == _undefined
+          ? _instance.isFollowing
+          : (isFollowing as bool?),
+      isFollowRequested: isFollowRequested == _undefined
+          ? _instance.isFollowRequested
+          : (isFollowRequested as bool?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Mutation$UserToggleFollow$ToggleFollow<TRes>
+    implements CopyWith$Mutation$UserToggleFollow$ToggleFollow<TRes> {
+  _CopyWithStubImpl$Mutation$UserToggleFollow$ToggleFollow(this._res);
+
+  TRes _res;
+
+  call({
+    int? id,
+    String? name,
+    bool? isFollowing,
+    bool? isFollowRequested,
+    String? $__typename,
+  }) => _res;
+}
+
+class Variables$Mutation$CancelFollowRequest {
+  factory Variables$Mutation$CancelFollowRequest({int? id}) =>
+      Variables$Mutation$CancelFollowRequest._({if (id != null) r'id': id});
+
+  Variables$Mutation$CancelFollowRequest._(this._$data);
+
+  factory Variables$Mutation$CancelFollowRequest.fromJson(
+    Map<String, dynamic> data,
+  ) {
+    final result$data = <String, dynamic>{};
+    if (data.containsKey('id')) {
+      final l$id = data['id'];
+      result$data['id'] = (l$id as int?);
+    }
+    return Variables$Mutation$CancelFollowRequest._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  int? get id => (_$data['id'] as int?);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    if (_$data.containsKey('id')) {
+      final l$id = id;
+      result$data['id'] = l$id;
+    }
+    return result$data;
+  }
+
+  CopyWith$Variables$Mutation$CancelFollowRequest<
+    Variables$Mutation$CancelFollowRequest
+  >
+  get copyWith =>
+      CopyWith$Variables$Mutation$CancelFollowRequest(this, (i) => i);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$CancelFollowRequest ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (_$data.containsKey('id') != other._$data.containsKey('id')) {
+      return false;
+    }
+    if (l$id != lOther$id) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    return Object.hashAll([_$data.containsKey('id') ? l$id : const {}]);
+  }
+}
+
+abstract class CopyWith$Variables$Mutation$CancelFollowRequest<TRes> {
+  factory CopyWith$Variables$Mutation$CancelFollowRequest(
+    Variables$Mutation$CancelFollowRequest instance,
+    TRes Function(Variables$Mutation$CancelFollowRequest) then,
+  ) = _CopyWithImpl$Variables$Mutation$CancelFollowRequest;
+
+  factory CopyWith$Variables$Mutation$CancelFollowRequest.stub(TRes res) =
+      _CopyWithStubImpl$Variables$Mutation$CancelFollowRequest;
+
+  TRes call({int? id});
+}
+
+class _CopyWithImpl$Variables$Mutation$CancelFollowRequest<TRes>
+    implements CopyWith$Variables$Mutation$CancelFollowRequest<TRes> {
+  _CopyWithImpl$Variables$Mutation$CancelFollowRequest(
+    this._instance,
+    this._then,
+  );
+
+  final Variables$Mutation$CancelFollowRequest _instance;
+
+  final TRes Function(Variables$Mutation$CancelFollowRequest) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({Object? id = _undefined}) => _then(
+    Variables$Mutation$CancelFollowRequest._({
+      ..._instance._$data,
+      if (id != _undefined) 'id': (id as int?),
+    }),
+  );
+}
+
+class _CopyWithStubImpl$Variables$Mutation$CancelFollowRequest<TRes>
+    implements CopyWith$Variables$Mutation$CancelFollowRequest<TRes> {
+  _CopyWithStubImpl$Variables$Mutation$CancelFollowRequest(this._res);
+
+  TRes _res;
+
+  call({int? id}) => _res;
+}
+
+class Mutation$CancelFollowRequest {
+  Mutation$CancelFollowRequest({
+    this.CancelFollowRequest,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$CancelFollowRequest.fromJson(Map<String, dynamic> json) {
+    final l$CancelFollowRequest = json['CancelFollowRequest'];
+    final l$$__typename = json['__typename'];
+    return Mutation$CancelFollowRequest(
+      CancelFollowRequest: l$CancelFollowRequest == null
+          ? null
+          : Mutation$CancelFollowRequest$CancelFollowRequest.fromJson(
+              (l$CancelFollowRequest as Map<String, dynamic>),
+            ),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Mutation$CancelFollowRequest$CancelFollowRequest? CancelFollowRequest;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$CancelFollowRequest = CancelFollowRequest;
+    _resultData['CancelFollowRequest'] = l$CancelFollowRequest?.toJson();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$CancelFollowRequest = CancelFollowRequest;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$CancelFollowRequest, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$CancelFollowRequest ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$CancelFollowRequest = CancelFollowRequest;
+    final lOther$CancelFollowRequest = other.CancelFollowRequest;
+    if (l$CancelFollowRequest != lOther$CancelFollowRequest) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Mutation$CancelFollowRequest
+    on Mutation$CancelFollowRequest {
+  CopyWith$Mutation$CancelFollowRequest<Mutation$CancelFollowRequest>
+  get copyWith => CopyWith$Mutation$CancelFollowRequest(this, (i) => i);
+}
+
+abstract class CopyWith$Mutation$CancelFollowRequest<TRes> {
+  factory CopyWith$Mutation$CancelFollowRequest(
+    Mutation$CancelFollowRequest instance,
+    TRes Function(Mutation$CancelFollowRequest) then,
+  ) = _CopyWithImpl$Mutation$CancelFollowRequest;
+
+  factory CopyWith$Mutation$CancelFollowRequest.stub(TRes res) =
+      _CopyWithStubImpl$Mutation$CancelFollowRequest;
+
+  TRes call({
+    Mutation$CancelFollowRequest$CancelFollowRequest? CancelFollowRequest,
+    String? $__typename,
+  });
+  CopyWith$Mutation$CancelFollowRequest$CancelFollowRequest<TRes>
+  get CancelFollowRequest;
+}
+
+class _CopyWithImpl$Mutation$CancelFollowRequest<TRes>
+    implements CopyWith$Mutation$CancelFollowRequest<TRes> {
+  _CopyWithImpl$Mutation$CancelFollowRequest(this._instance, this._then);
+
+  final Mutation$CancelFollowRequest _instance;
+
+  final TRes Function(Mutation$CancelFollowRequest) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? CancelFollowRequest = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Mutation$CancelFollowRequest(
+      CancelFollowRequest: CancelFollowRequest == _undefined
+          ? _instance.CancelFollowRequest
+          : (CancelFollowRequest
+                as Mutation$CancelFollowRequest$CancelFollowRequest?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+
+  CopyWith$Mutation$CancelFollowRequest$CancelFollowRequest<TRes>
+  get CancelFollowRequest {
+    final local$CancelFollowRequest = _instance.CancelFollowRequest;
+    return local$CancelFollowRequest == null
+        ? CopyWith$Mutation$CancelFollowRequest$CancelFollowRequest.stub(
+            _then(_instance),
+          )
+        : CopyWith$Mutation$CancelFollowRequest$CancelFollowRequest(
+            local$CancelFollowRequest,
+            (e) => call(CancelFollowRequest: e),
+          );
+  }
+}
+
+class _CopyWithStubImpl$Mutation$CancelFollowRequest<TRes>
+    implements CopyWith$Mutation$CancelFollowRequest<TRes> {
+  _CopyWithStubImpl$Mutation$CancelFollowRequest(this._res);
+
+  TRes _res;
+
+  call({
+    Mutation$CancelFollowRequest$CancelFollowRequest? CancelFollowRequest,
+    String? $__typename,
+  }) => _res;
+
+  CopyWith$Mutation$CancelFollowRequest$CancelFollowRequest<TRes>
+  get CancelFollowRequest =>
+      CopyWith$Mutation$CancelFollowRequest$CancelFollowRequest.stub(_res);
+}
+
+const documentNodeMutationCancelFollowRequest = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'CancelFollowRequest'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'id')),
+          type: NamedTypeNode(name: NameNode(value: 'Int'), isNonNull: false),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'CancelFollowRequest'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'userId'),
+                value: VariableNode(name: NameNode(value: 'id')),
+              ),
+            ],
+            directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'id'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'name'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'isFollowing'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'isFollowRequested'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+
+class Mutation$CancelFollowRequest$CancelFollowRequest {
+  Mutation$CancelFollowRequest$CancelFollowRequest({
+    required this.id,
+    required this.name,
+    this.isFollowing,
+    this.isFollowRequested,
+    this.$__typename = 'User',
+  });
+
+  factory Mutation$CancelFollowRequest$CancelFollowRequest.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$name = json['name'];
+    final l$isFollowing = json['isFollowing'];
+    final l$isFollowRequested = json['isFollowRequested'];
+    final l$$__typename = json['__typename'];
+    return Mutation$CancelFollowRequest$CancelFollowRequest(
+      id: (l$id as int),
+      name: (l$name as String),
+      isFollowing: (l$isFollowing as bool?),
+      isFollowRequested: (l$isFollowRequested as bool?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final int id;
+
+  final String name;
+
+  final bool? isFollowing;
+
+  final bool? isFollowRequested;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$name = name;
+    _resultData['name'] = l$name;
+    final l$isFollowing = isFollowing;
+    _resultData['isFollowing'] = l$isFollowing;
+    final l$isFollowRequested = isFollowRequested;
+    _resultData['isFollowRequested'] = l$isFollowRequested;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$name = name;
+    final l$isFollowing = isFollowing;
+    final l$isFollowRequested = isFollowRequested;
+    final l$$__typename = $__typename;
+    return Object.hashAll([
+      l$id,
+      l$name,
+      l$isFollowing,
+      l$isFollowRequested,
+      l$$__typename,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$CancelFollowRequest$CancelFollowRequest ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$name = name;
+    final lOther$name = other.name;
+    if (l$name != lOther$name) {
+      return false;
+    }
+    final l$isFollowing = isFollowing;
+    final lOther$isFollowing = other.isFollowing;
+    if (l$isFollowing != lOther$isFollowing) {
+      return false;
+    }
+    final l$isFollowRequested = isFollowRequested;
+    final lOther$isFollowRequested = other.isFollowRequested;
+    if (l$isFollowRequested != lOther$isFollowRequested) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Mutation$CancelFollowRequest$CancelFollowRequest
+    on Mutation$CancelFollowRequest$CancelFollowRequest {
+  CopyWith$Mutation$CancelFollowRequest$CancelFollowRequest<
+    Mutation$CancelFollowRequest$CancelFollowRequest
+  >
+  get copyWith =>
+      CopyWith$Mutation$CancelFollowRequest$CancelFollowRequest(this, (i) => i);
+}
+
+abstract class CopyWith$Mutation$CancelFollowRequest$CancelFollowRequest<TRes> {
+  factory CopyWith$Mutation$CancelFollowRequest$CancelFollowRequest(
+    Mutation$CancelFollowRequest$CancelFollowRequest instance,
+    TRes Function(Mutation$CancelFollowRequest$CancelFollowRequest) then,
+  ) = _CopyWithImpl$Mutation$CancelFollowRequest$CancelFollowRequest;
+
+  factory CopyWith$Mutation$CancelFollowRequest$CancelFollowRequest.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Mutation$CancelFollowRequest$CancelFollowRequest;
+
+  TRes call({
+    int? id,
+    String? name,
+    bool? isFollowing,
+    bool? isFollowRequested,
+    String? $__typename,
+  });
+}
+
+class _CopyWithImpl$Mutation$CancelFollowRequest$CancelFollowRequest<TRes>
+    implements CopyWith$Mutation$CancelFollowRequest$CancelFollowRequest<TRes> {
+  _CopyWithImpl$Mutation$CancelFollowRequest$CancelFollowRequest(
+    this._instance,
+    this._then,
+  );
+
+  final Mutation$CancelFollowRequest$CancelFollowRequest _instance;
+
+  final TRes Function(Mutation$CancelFollowRequest$CancelFollowRequest) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? name = _undefined,
+    Object? isFollowing = _undefined,
+    Object? isFollowRequested = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Mutation$CancelFollowRequest$CancelFollowRequest(
+      id: id == _undefined || id == null ? _instance.id : (id as int),
+      name: name == _undefined || name == null
+          ? _instance.name
+          : (name as String),
+      isFollowing: isFollowing == _undefined
+          ? _instance.isFollowing
+          : (isFollowing as bool?),
+      isFollowRequested: isFollowRequested == _undefined
+          ? _instance.isFollowRequested
+          : (isFollowRequested as bool?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Mutation$CancelFollowRequest$CancelFollowRequest<TRes>
+    implements CopyWith$Mutation$CancelFollowRequest$CancelFollowRequest<TRes> {
+  _CopyWithStubImpl$Mutation$CancelFollowRequest$CancelFollowRequest(this._res);
+
+  TRes _res;
+
+  call({
+    int? id,
+    String? name,
+    bool? isFollowing,
+    bool? isFollowRequested,
+    String? $__typename,
+  }) => _res;
 }

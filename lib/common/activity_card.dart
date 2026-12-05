@@ -10,6 +10,7 @@ import 'package:myaniapp/common/html_render.dart';
 import 'package:myaniapp/common/ink_well_image.dart';
 import 'package:myaniapp/common/media_cards/grid_card.dart';
 import 'package:myaniapp/common/media_cards/sheet.dart';
+import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/constants.dart';
 import 'package:myaniapp/extensions.dart';
 import 'package:myaniapp/graphql/__gen/activity.graphql.dart';
@@ -164,7 +165,7 @@ class ActivityCard extends StatelessWidget {
           username: a.user!.name,
           createdAt: a.createdAt,
           footer: footer,
-          body: HTMLWidget.body(data: a.text!, selectable: !hasTap),
+          body: MarkdownWidget.body(data: a.text!, selectable: !hasTap),
         ),
       );
     } else if (activity is Fragment$MessageActivity) {

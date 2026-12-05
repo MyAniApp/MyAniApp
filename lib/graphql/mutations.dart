@@ -4,6 +4,7 @@ import 'package:myaniapp/graphql/__gen/media.graphql.dart';
 import 'package:myaniapp/graphql/__gen/recommendations.graphql.dart';
 import 'package:myaniapp/graphql/__gen/schema.graphql.dart';
 import 'package:myaniapp/graphql/__gen/thread.graphql.dart';
+import 'package:myaniapp/graphql/__gen/user.graphql.dart';
 import 'package:myaniapp/graphql/__gen/viewer.graphql.dart';
 import 'package:myaniapp/graphql/queries.dart';
 import 'package:myaniapp/main.dart';
@@ -160,5 +161,19 @@ Future<GQLResponse> mutationSaveThread(
 ) {
   return gqlClient
       .query(GQLRequest(saveThreadQuery, variables: variables.toJson()))
+      .last;
+}
+
+Future<GQLResponse<Mutation$UserToggleFollow>> mutationUserToggleFollow(
+  int userId,
+) {
+  return gqlClient
+      .query(
+        GQLRequest(
+          userToggleFollowQuery,
+          variables: Variables$Mutation$UserToggleFollow(id: userId).toJson(),
+          parseData: Mutation$UserToggleFollow.fromJson,
+        ),
+      )
       .last;
 }

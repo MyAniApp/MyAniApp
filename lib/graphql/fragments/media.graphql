@@ -4,7 +4,7 @@ fragment MediaFragment on Media {
   isAdult
   genres
   format
-  description(asHtml: true)
+  description
   title {
     userPreferred
   }
