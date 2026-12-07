@@ -450,6 +450,13 @@ const documentNodeQueryUser = DocumentNode(
                   selectionSet: null,
                 ),
                 FieldNode(
+                  name: NameNode(value: 'isLocked'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
                   name: NameNode(value: 'mediaListOptions'),
                   alias: null,
                   arguments: [],
@@ -957,6 +964,7 @@ class Query$User$User implements Fragment$UserFragment {
     this.privacy,
     this.isFollowing,
     this.isFollowRequested,
+    this.isLocked,
     this.mediaListOptions,
     this.options,
     this.statistics,
@@ -976,6 +984,7 @@ class Query$User$User implements Fragment$UserFragment {
     final l$privacy = json['privacy'];
     final l$isFollowing = json['isFollowing'];
     final l$isFollowRequested = json['isFollowRequested'];
+    final l$isLocked = json['isLocked'];
     final l$mediaListOptions = json['mediaListOptions'];
     final l$options = json['options'];
     final l$statistics = json['statistics'];
@@ -999,6 +1008,7 @@ class Query$User$User implements Fragment$UserFragment {
           : fromJson$Enum$UserPrivacy((l$privacy as String)),
       isFollowing: (l$isFollowing as bool?),
       isFollowRequested: (l$isFollowRequested as bool?),
+      isLocked: (l$isLocked as bool?),
       mediaListOptions: l$mediaListOptions == null
           ? null
           : Query$User$User$mediaListOptions.fromJson(
@@ -1046,6 +1056,8 @@ class Query$User$User implements Fragment$UserFragment {
 
   final bool? isFollowRequested;
 
+  final bool? isLocked;
+
   final Query$User$User$mediaListOptions? mediaListOptions;
 
   final Query$User$User$options? options;
@@ -1084,6 +1096,8 @@ class Query$User$User implements Fragment$UserFragment {
     _resultData['isFollowing'] = l$isFollowing;
     final l$isFollowRequested = isFollowRequested;
     _resultData['isFollowRequested'] = l$isFollowRequested;
+    final l$isLocked = isLocked;
+    _resultData['isLocked'] = l$isLocked;
     final l$mediaListOptions = mediaListOptions;
     _resultData['mediaListOptions'] = l$mediaListOptions?.toJson();
     final l$options = options;
@@ -1109,6 +1123,7 @@ class Query$User$User implements Fragment$UserFragment {
     final l$privacy = privacy;
     final l$isFollowing = isFollowing;
     final l$isFollowRequested = isFollowRequested;
+    final l$isLocked = isLocked;
     final l$mediaListOptions = mediaListOptions;
     final l$options = options;
     final l$statistics = statistics;
@@ -1128,6 +1143,7 @@ class Query$User$User implements Fragment$UserFragment {
       l$privacy,
       l$isFollowing,
       l$isFollowRequested,
+      l$isLocked,
       l$mediaListOptions,
       l$options,
       l$statistics,
@@ -1214,6 +1230,11 @@ class Query$User$User implements Fragment$UserFragment {
     if (l$isFollowRequested != lOther$isFollowRequested) {
       return false;
     }
+    final l$isLocked = isLocked;
+    final lOther$isLocked = other.isLocked;
+    if (l$isLocked != lOther$isLocked) {
+      return false;
+    }
     final l$mediaListOptions = mediaListOptions;
     final lOther$mediaListOptions = other.mediaListOptions;
     if (l$mediaListOptions != lOther$mediaListOptions) {
@@ -1265,6 +1286,7 @@ abstract class CopyWith$Query$User$User<TRes> {
     Enum$UserPrivacy? privacy,
     bool? isFollowing,
     bool? isFollowRequested,
+    bool? isLocked,
     Query$User$User$mediaListOptions? mediaListOptions,
     Query$User$User$options? options,
     Query$User$User$statistics? statistics,
@@ -1300,6 +1322,7 @@ class _CopyWithImpl$Query$User$User<TRes>
     Object? privacy = _undefined,
     Object? isFollowing = _undefined,
     Object? isFollowRequested = _undefined,
+    Object? isLocked = _undefined,
     Object? mediaListOptions = _undefined,
     Object? options = _undefined,
     Object? statistics = _undefined,
@@ -1338,6 +1361,9 @@ class _CopyWithImpl$Query$User$User<TRes>
       isFollowRequested: isFollowRequested == _undefined
           ? _instance.isFollowRequested
           : (isFollowRequested as bool?),
+      isLocked: isLocked == _undefined
+          ? _instance.isLocked
+          : (isLocked as bool?),
       mediaListOptions: mediaListOptions == _undefined
           ? _instance.mediaListOptions
           : (mediaListOptions as Query$User$User$mediaListOptions?),
@@ -1420,6 +1446,7 @@ class _CopyWithStubImpl$Query$User$User<TRes>
     Enum$UserPrivacy? privacy,
     bool? isFollowing,
     bool? isFollowRequested,
+    bool? isLocked,
     Query$User$User$mediaListOptions? mediaListOptions,
     Query$User$User$options? options,
     Query$User$User$statistics? statistics,
@@ -4499,6 +4526,1044 @@ class _CopyWithImpl$Mutation$CancelFollowRequest$CancelFollowRequest<TRes>
 class _CopyWithStubImpl$Mutation$CancelFollowRequest$CancelFollowRequest<TRes>
     implements CopyWith$Mutation$CancelFollowRequest$CancelFollowRequest<TRes> {
   _CopyWithStubImpl$Mutation$CancelFollowRequest$CancelFollowRequest(this._res);
+
+  TRes _res;
+
+  call({
+    int? id,
+    String? name,
+    bool? isFollowing,
+    bool? isFollowRequested,
+    String? $__typename,
+  }) => _res;
+}
+
+class Variables$Mutation$ApproveFollowRequest {
+  factory Variables$Mutation$ApproveFollowRequest({int? id}) =>
+      Variables$Mutation$ApproveFollowRequest._({if (id != null) r'id': id});
+
+  Variables$Mutation$ApproveFollowRequest._(this._$data);
+
+  factory Variables$Mutation$ApproveFollowRequest.fromJson(
+    Map<String, dynamic> data,
+  ) {
+    final result$data = <String, dynamic>{};
+    if (data.containsKey('id')) {
+      final l$id = data['id'];
+      result$data['id'] = (l$id as int?);
+    }
+    return Variables$Mutation$ApproveFollowRequest._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  int? get id => (_$data['id'] as int?);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    if (_$data.containsKey('id')) {
+      final l$id = id;
+      result$data['id'] = l$id;
+    }
+    return result$data;
+  }
+
+  CopyWith$Variables$Mutation$ApproveFollowRequest<
+    Variables$Mutation$ApproveFollowRequest
+  >
+  get copyWith =>
+      CopyWith$Variables$Mutation$ApproveFollowRequest(this, (i) => i);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$ApproveFollowRequest ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (_$data.containsKey('id') != other._$data.containsKey('id')) {
+      return false;
+    }
+    if (l$id != lOther$id) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    return Object.hashAll([_$data.containsKey('id') ? l$id : const {}]);
+  }
+}
+
+abstract class CopyWith$Variables$Mutation$ApproveFollowRequest<TRes> {
+  factory CopyWith$Variables$Mutation$ApproveFollowRequest(
+    Variables$Mutation$ApproveFollowRequest instance,
+    TRes Function(Variables$Mutation$ApproveFollowRequest) then,
+  ) = _CopyWithImpl$Variables$Mutation$ApproveFollowRequest;
+
+  factory CopyWith$Variables$Mutation$ApproveFollowRequest.stub(TRes res) =
+      _CopyWithStubImpl$Variables$Mutation$ApproveFollowRequest;
+
+  TRes call({int? id});
+}
+
+class _CopyWithImpl$Variables$Mutation$ApproveFollowRequest<TRes>
+    implements CopyWith$Variables$Mutation$ApproveFollowRequest<TRes> {
+  _CopyWithImpl$Variables$Mutation$ApproveFollowRequest(
+    this._instance,
+    this._then,
+  );
+
+  final Variables$Mutation$ApproveFollowRequest _instance;
+
+  final TRes Function(Variables$Mutation$ApproveFollowRequest) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({Object? id = _undefined}) => _then(
+    Variables$Mutation$ApproveFollowRequest._({
+      ..._instance._$data,
+      if (id != _undefined) 'id': (id as int?),
+    }),
+  );
+}
+
+class _CopyWithStubImpl$Variables$Mutation$ApproveFollowRequest<TRes>
+    implements CopyWith$Variables$Mutation$ApproveFollowRequest<TRes> {
+  _CopyWithStubImpl$Variables$Mutation$ApproveFollowRequest(this._res);
+
+  TRes _res;
+
+  call({int? id}) => _res;
+}
+
+class Mutation$ApproveFollowRequest {
+  Mutation$ApproveFollowRequest({
+    this.ApproveFollowRequest,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$ApproveFollowRequest.fromJson(Map<String, dynamic> json) {
+    final l$ApproveFollowRequest = json['ApproveFollowRequest'];
+    final l$$__typename = json['__typename'];
+    return Mutation$ApproveFollowRequest(
+      ApproveFollowRequest: l$ApproveFollowRequest == null
+          ? null
+          : Mutation$ApproveFollowRequest$ApproveFollowRequest.fromJson(
+              (l$ApproveFollowRequest as Map<String, dynamic>),
+            ),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Mutation$ApproveFollowRequest$ApproveFollowRequest?
+  ApproveFollowRequest;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$ApproveFollowRequest = ApproveFollowRequest;
+    _resultData['ApproveFollowRequest'] = l$ApproveFollowRequest?.toJson();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$ApproveFollowRequest = ApproveFollowRequest;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$ApproveFollowRequest, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$ApproveFollowRequest ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$ApproveFollowRequest = ApproveFollowRequest;
+    final lOther$ApproveFollowRequest = other.ApproveFollowRequest;
+    if (l$ApproveFollowRequest != lOther$ApproveFollowRequest) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Mutation$ApproveFollowRequest
+    on Mutation$ApproveFollowRequest {
+  CopyWith$Mutation$ApproveFollowRequest<Mutation$ApproveFollowRequest>
+  get copyWith => CopyWith$Mutation$ApproveFollowRequest(this, (i) => i);
+}
+
+abstract class CopyWith$Mutation$ApproveFollowRequest<TRes> {
+  factory CopyWith$Mutation$ApproveFollowRequest(
+    Mutation$ApproveFollowRequest instance,
+    TRes Function(Mutation$ApproveFollowRequest) then,
+  ) = _CopyWithImpl$Mutation$ApproveFollowRequest;
+
+  factory CopyWith$Mutation$ApproveFollowRequest.stub(TRes res) =
+      _CopyWithStubImpl$Mutation$ApproveFollowRequest;
+
+  TRes call({
+    Mutation$ApproveFollowRequest$ApproveFollowRequest? ApproveFollowRequest,
+    String? $__typename,
+  });
+  CopyWith$Mutation$ApproveFollowRequest$ApproveFollowRequest<TRes>
+  get ApproveFollowRequest;
+}
+
+class _CopyWithImpl$Mutation$ApproveFollowRequest<TRes>
+    implements CopyWith$Mutation$ApproveFollowRequest<TRes> {
+  _CopyWithImpl$Mutation$ApproveFollowRequest(this._instance, this._then);
+
+  final Mutation$ApproveFollowRequest _instance;
+
+  final TRes Function(Mutation$ApproveFollowRequest) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? ApproveFollowRequest = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Mutation$ApproveFollowRequest(
+      ApproveFollowRequest: ApproveFollowRequest == _undefined
+          ? _instance.ApproveFollowRequest
+          : (ApproveFollowRequest
+                as Mutation$ApproveFollowRequest$ApproveFollowRequest?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+
+  CopyWith$Mutation$ApproveFollowRequest$ApproveFollowRequest<TRes>
+  get ApproveFollowRequest {
+    final local$ApproveFollowRequest = _instance.ApproveFollowRequest;
+    return local$ApproveFollowRequest == null
+        ? CopyWith$Mutation$ApproveFollowRequest$ApproveFollowRequest.stub(
+            _then(_instance),
+          )
+        : CopyWith$Mutation$ApproveFollowRequest$ApproveFollowRequest(
+            local$ApproveFollowRequest,
+            (e) => call(ApproveFollowRequest: e),
+          );
+  }
+}
+
+class _CopyWithStubImpl$Mutation$ApproveFollowRequest<TRes>
+    implements CopyWith$Mutation$ApproveFollowRequest<TRes> {
+  _CopyWithStubImpl$Mutation$ApproveFollowRequest(this._res);
+
+  TRes _res;
+
+  call({
+    Mutation$ApproveFollowRequest$ApproveFollowRequest? ApproveFollowRequest,
+    String? $__typename,
+  }) => _res;
+
+  CopyWith$Mutation$ApproveFollowRequest$ApproveFollowRequest<TRes>
+  get ApproveFollowRequest =>
+      CopyWith$Mutation$ApproveFollowRequest$ApproveFollowRequest.stub(_res);
+}
+
+const documentNodeMutationApproveFollowRequest = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'ApproveFollowRequest'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'id')),
+          type: NamedTypeNode(name: NameNode(value: 'Int'), isNonNull: false),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'ApproveFollowRequest'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'userId'),
+                value: VariableNode(name: NameNode(value: 'id')),
+              ),
+            ],
+            directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'id'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'name'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'isFollowing'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'isFollowRequested'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+
+class Mutation$ApproveFollowRequest$ApproveFollowRequest {
+  Mutation$ApproveFollowRequest$ApproveFollowRequest({
+    required this.id,
+    required this.name,
+    this.isFollowing,
+    this.isFollowRequested,
+    this.$__typename = 'User',
+  });
+
+  factory Mutation$ApproveFollowRequest$ApproveFollowRequest.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$name = json['name'];
+    final l$isFollowing = json['isFollowing'];
+    final l$isFollowRequested = json['isFollowRequested'];
+    final l$$__typename = json['__typename'];
+    return Mutation$ApproveFollowRequest$ApproveFollowRequest(
+      id: (l$id as int),
+      name: (l$name as String),
+      isFollowing: (l$isFollowing as bool?),
+      isFollowRequested: (l$isFollowRequested as bool?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final int id;
+
+  final String name;
+
+  final bool? isFollowing;
+
+  final bool? isFollowRequested;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$name = name;
+    _resultData['name'] = l$name;
+    final l$isFollowing = isFollowing;
+    _resultData['isFollowing'] = l$isFollowing;
+    final l$isFollowRequested = isFollowRequested;
+    _resultData['isFollowRequested'] = l$isFollowRequested;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$name = name;
+    final l$isFollowing = isFollowing;
+    final l$isFollowRequested = isFollowRequested;
+    final l$$__typename = $__typename;
+    return Object.hashAll([
+      l$id,
+      l$name,
+      l$isFollowing,
+      l$isFollowRequested,
+      l$$__typename,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$ApproveFollowRequest$ApproveFollowRequest ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$name = name;
+    final lOther$name = other.name;
+    if (l$name != lOther$name) {
+      return false;
+    }
+    final l$isFollowing = isFollowing;
+    final lOther$isFollowing = other.isFollowing;
+    if (l$isFollowing != lOther$isFollowing) {
+      return false;
+    }
+    final l$isFollowRequested = isFollowRequested;
+    final lOther$isFollowRequested = other.isFollowRequested;
+    if (l$isFollowRequested != lOther$isFollowRequested) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Mutation$ApproveFollowRequest$ApproveFollowRequest
+    on Mutation$ApproveFollowRequest$ApproveFollowRequest {
+  CopyWith$Mutation$ApproveFollowRequest$ApproveFollowRequest<
+    Mutation$ApproveFollowRequest$ApproveFollowRequest
+  >
+  get copyWith => CopyWith$Mutation$ApproveFollowRequest$ApproveFollowRequest(
+    this,
+    (i) => i,
+  );
+}
+
+abstract class CopyWith$Mutation$ApproveFollowRequest$ApproveFollowRequest<
+  TRes
+> {
+  factory CopyWith$Mutation$ApproveFollowRequest$ApproveFollowRequest(
+    Mutation$ApproveFollowRequest$ApproveFollowRequest instance,
+    TRes Function(Mutation$ApproveFollowRequest$ApproveFollowRequest) then,
+  ) = _CopyWithImpl$Mutation$ApproveFollowRequest$ApproveFollowRequest;
+
+  factory CopyWith$Mutation$ApproveFollowRequest$ApproveFollowRequest.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Mutation$ApproveFollowRequest$ApproveFollowRequest;
+
+  TRes call({
+    int? id,
+    String? name,
+    bool? isFollowing,
+    bool? isFollowRequested,
+    String? $__typename,
+  });
+}
+
+class _CopyWithImpl$Mutation$ApproveFollowRequest$ApproveFollowRequest<TRes>
+    implements
+        CopyWith$Mutation$ApproveFollowRequest$ApproveFollowRequest<TRes> {
+  _CopyWithImpl$Mutation$ApproveFollowRequest$ApproveFollowRequest(
+    this._instance,
+    this._then,
+  );
+
+  final Mutation$ApproveFollowRequest$ApproveFollowRequest _instance;
+
+  final TRes Function(Mutation$ApproveFollowRequest$ApproveFollowRequest) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? name = _undefined,
+    Object? isFollowing = _undefined,
+    Object? isFollowRequested = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Mutation$ApproveFollowRequest$ApproveFollowRequest(
+      id: id == _undefined || id == null ? _instance.id : (id as int),
+      name: name == _undefined || name == null
+          ? _instance.name
+          : (name as String),
+      isFollowing: isFollowing == _undefined
+          ? _instance.isFollowing
+          : (isFollowing as bool?),
+      isFollowRequested: isFollowRequested == _undefined
+          ? _instance.isFollowRequested
+          : (isFollowRequested as bool?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Mutation$ApproveFollowRequest$ApproveFollowRequest<TRes>
+    implements
+        CopyWith$Mutation$ApproveFollowRequest$ApproveFollowRequest<TRes> {
+  _CopyWithStubImpl$Mutation$ApproveFollowRequest$ApproveFollowRequest(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({
+    int? id,
+    String? name,
+    bool? isFollowing,
+    bool? isFollowRequested,
+    String? $__typename,
+  }) => _res;
+}
+
+class Variables$Mutation$DeclineFollowRequest {
+  factory Variables$Mutation$DeclineFollowRequest({int? id}) =>
+      Variables$Mutation$DeclineFollowRequest._({if (id != null) r'id': id});
+
+  Variables$Mutation$DeclineFollowRequest._(this._$data);
+
+  factory Variables$Mutation$DeclineFollowRequest.fromJson(
+    Map<String, dynamic> data,
+  ) {
+    final result$data = <String, dynamic>{};
+    if (data.containsKey('id')) {
+      final l$id = data['id'];
+      result$data['id'] = (l$id as int?);
+    }
+    return Variables$Mutation$DeclineFollowRequest._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  int? get id => (_$data['id'] as int?);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    if (_$data.containsKey('id')) {
+      final l$id = id;
+      result$data['id'] = l$id;
+    }
+    return result$data;
+  }
+
+  CopyWith$Variables$Mutation$DeclineFollowRequest<
+    Variables$Mutation$DeclineFollowRequest
+  >
+  get copyWith =>
+      CopyWith$Variables$Mutation$DeclineFollowRequest(this, (i) => i);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$DeclineFollowRequest ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (_$data.containsKey('id') != other._$data.containsKey('id')) {
+      return false;
+    }
+    if (l$id != lOther$id) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    return Object.hashAll([_$data.containsKey('id') ? l$id : const {}]);
+  }
+}
+
+abstract class CopyWith$Variables$Mutation$DeclineFollowRequest<TRes> {
+  factory CopyWith$Variables$Mutation$DeclineFollowRequest(
+    Variables$Mutation$DeclineFollowRequest instance,
+    TRes Function(Variables$Mutation$DeclineFollowRequest) then,
+  ) = _CopyWithImpl$Variables$Mutation$DeclineFollowRequest;
+
+  factory CopyWith$Variables$Mutation$DeclineFollowRequest.stub(TRes res) =
+      _CopyWithStubImpl$Variables$Mutation$DeclineFollowRequest;
+
+  TRes call({int? id});
+}
+
+class _CopyWithImpl$Variables$Mutation$DeclineFollowRequest<TRes>
+    implements CopyWith$Variables$Mutation$DeclineFollowRequest<TRes> {
+  _CopyWithImpl$Variables$Mutation$DeclineFollowRequest(
+    this._instance,
+    this._then,
+  );
+
+  final Variables$Mutation$DeclineFollowRequest _instance;
+
+  final TRes Function(Variables$Mutation$DeclineFollowRequest) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({Object? id = _undefined}) => _then(
+    Variables$Mutation$DeclineFollowRequest._({
+      ..._instance._$data,
+      if (id != _undefined) 'id': (id as int?),
+    }),
+  );
+}
+
+class _CopyWithStubImpl$Variables$Mutation$DeclineFollowRequest<TRes>
+    implements CopyWith$Variables$Mutation$DeclineFollowRequest<TRes> {
+  _CopyWithStubImpl$Variables$Mutation$DeclineFollowRequest(this._res);
+
+  TRes _res;
+
+  call({int? id}) => _res;
+}
+
+class Mutation$DeclineFollowRequest {
+  Mutation$DeclineFollowRequest({
+    this.DeclineFollowRequest,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$DeclineFollowRequest.fromJson(Map<String, dynamic> json) {
+    final l$DeclineFollowRequest = json['DeclineFollowRequest'];
+    final l$$__typename = json['__typename'];
+    return Mutation$DeclineFollowRequest(
+      DeclineFollowRequest: l$DeclineFollowRequest == null
+          ? null
+          : Mutation$DeclineFollowRequest$DeclineFollowRequest.fromJson(
+              (l$DeclineFollowRequest as Map<String, dynamic>),
+            ),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Mutation$DeclineFollowRequest$DeclineFollowRequest?
+  DeclineFollowRequest;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$DeclineFollowRequest = DeclineFollowRequest;
+    _resultData['DeclineFollowRequest'] = l$DeclineFollowRequest?.toJson();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$DeclineFollowRequest = DeclineFollowRequest;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$DeclineFollowRequest, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$DeclineFollowRequest ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$DeclineFollowRequest = DeclineFollowRequest;
+    final lOther$DeclineFollowRequest = other.DeclineFollowRequest;
+    if (l$DeclineFollowRequest != lOther$DeclineFollowRequest) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Mutation$DeclineFollowRequest
+    on Mutation$DeclineFollowRequest {
+  CopyWith$Mutation$DeclineFollowRequest<Mutation$DeclineFollowRequest>
+  get copyWith => CopyWith$Mutation$DeclineFollowRequest(this, (i) => i);
+}
+
+abstract class CopyWith$Mutation$DeclineFollowRequest<TRes> {
+  factory CopyWith$Mutation$DeclineFollowRequest(
+    Mutation$DeclineFollowRequest instance,
+    TRes Function(Mutation$DeclineFollowRequest) then,
+  ) = _CopyWithImpl$Mutation$DeclineFollowRequest;
+
+  factory CopyWith$Mutation$DeclineFollowRequest.stub(TRes res) =
+      _CopyWithStubImpl$Mutation$DeclineFollowRequest;
+
+  TRes call({
+    Mutation$DeclineFollowRequest$DeclineFollowRequest? DeclineFollowRequest,
+    String? $__typename,
+  });
+  CopyWith$Mutation$DeclineFollowRequest$DeclineFollowRequest<TRes>
+  get DeclineFollowRequest;
+}
+
+class _CopyWithImpl$Mutation$DeclineFollowRequest<TRes>
+    implements CopyWith$Mutation$DeclineFollowRequest<TRes> {
+  _CopyWithImpl$Mutation$DeclineFollowRequest(this._instance, this._then);
+
+  final Mutation$DeclineFollowRequest _instance;
+
+  final TRes Function(Mutation$DeclineFollowRequest) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? DeclineFollowRequest = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Mutation$DeclineFollowRequest(
+      DeclineFollowRequest: DeclineFollowRequest == _undefined
+          ? _instance.DeclineFollowRequest
+          : (DeclineFollowRequest
+                as Mutation$DeclineFollowRequest$DeclineFollowRequest?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+
+  CopyWith$Mutation$DeclineFollowRequest$DeclineFollowRequest<TRes>
+  get DeclineFollowRequest {
+    final local$DeclineFollowRequest = _instance.DeclineFollowRequest;
+    return local$DeclineFollowRequest == null
+        ? CopyWith$Mutation$DeclineFollowRequest$DeclineFollowRequest.stub(
+            _then(_instance),
+          )
+        : CopyWith$Mutation$DeclineFollowRequest$DeclineFollowRequest(
+            local$DeclineFollowRequest,
+            (e) => call(DeclineFollowRequest: e),
+          );
+  }
+}
+
+class _CopyWithStubImpl$Mutation$DeclineFollowRequest<TRes>
+    implements CopyWith$Mutation$DeclineFollowRequest<TRes> {
+  _CopyWithStubImpl$Mutation$DeclineFollowRequest(this._res);
+
+  TRes _res;
+
+  call({
+    Mutation$DeclineFollowRequest$DeclineFollowRequest? DeclineFollowRequest,
+    String? $__typename,
+  }) => _res;
+
+  CopyWith$Mutation$DeclineFollowRequest$DeclineFollowRequest<TRes>
+  get DeclineFollowRequest =>
+      CopyWith$Mutation$DeclineFollowRequest$DeclineFollowRequest.stub(_res);
+}
+
+const documentNodeMutationDeclineFollowRequest = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'DeclineFollowRequest'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'id')),
+          type: NamedTypeNode(name: NameNode(value: 'Int'), isNonNull: false),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'DeclineFollowRequest'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'userId'),
+                value: VariableNode(name: NameNode(value: 'id')),
+              ),
+            ],
+            directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'id'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'name'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'isFollowing'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'isFollowRequested'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+
+class Mutation$DeclineFollowRequest$DeclineFollowRequest {
+  Mutation$DeclineFollowRequest$DeclineFollowRequest({
+    required this.id,
+    required this.name,
+    this.isFollowing,
+    this.isFollowRequested,
+    this.$__typename = 'User',
+  });
+
+  factory Mutation$DeclineFollowRequest$DeclineFollowRequest.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$name = json['name'];
+    final l$isFollowing = json['isFollowing'];
+    final l$isFollowRequested = json['isFollowRequested'];
+    final l$$__typename = json['__typename'];
+    return Mutation$DeclineFollowRequest$DeclineFollowRequest(
+      id: (l$id as int),
+      name: (l$name as String),
+      isFollowing: (l$isFollowing as bool?),
+      isFollowRequested: (l$isFollowRequested as bool?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final int id;
+
+  final String name;
+
+  final bool? isFollowing;
+
+  final bool? isFollowRequested;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$name = name;
+    _resultData['name'] = l$name;
+    final l$isFollowing = isFollowing;
+    _resultData['isFollowing'] = l$isFollowing;
+    final l$isFollowRequested = isFollowRequested;
+    _resultData['isFollowRequested'] = l$isFollowRequested;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$name = name;
+    final l$isFollowing = isFollowing;
+    final l$isFollowRequested = isFollowRequested;
+    final l$$__typename = $__typename;
+    return Object.hashAll([
+      l$id,
+      l$name,
+      l$isFollowing,
+      l$isFollowRequested,
+      l$$__typename,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$DeclineFollowRequest$DeclineFollowRequest ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$name = name;
+    final lOther$name = other.name;
+    if (l$name != lOther$name) {
+      return false;
+    }
+    final l$isFollowing = isFollowing;
+    final lOther$isFollowing = other.isFollowing;
+    if (l$isFollowing != lOther$isFollowing) {
+      return false;
+    }
+    final l$isFollowRequested = isFollowRequested;
+    final lOther$isFollowRequested = other.isFollowRequested;
+    if (l$isFollowRequested != lOther$isFollowRequested) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Mutation$DeclineFollowRequest$DeclineFollowRequest
+    on Mutation$DeclineFollowRequest$DeclineFollowRequest {
+  CopyWith$Mutation$DeclineFollowRequest$DeclineFollowRequest<
+    Mutation$DeclineFollowRequest$DeclineFollowRequest
+  >
+  get copyWith => CopyWith$Mutation$DeclineFollowRequest$DeclineFollowRequest(
+    this,
+    (i) => i,
+  );
+}
+
+abstract class CopyWith$Mutation$DeclineFollowRequest$DeclineFollowRequest<
+  TRes
+> {
+  factory CopyWith$Mutation$DeclineFollowRequest$DeclineFollowRequest(
+    Mutation$DeclineFollowRequest$DeclineFollowRequest instance,
+    TRes Function(Mutation$DeclineFollowRequest$DeclineFollowRequest) then,
+  ) = _CopyWithImpl$Mutation$DeclineFollowRequest$DeclineFollowRequest;
+
+  factory CopyWith$Mutation$DeclineFollowRequest$DeclineFollowRequest.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Mutation$DeclineFollowRequest$DeclineFollowRequest;
+
+  TRes call({
+    int? id,
+    String? name,
+    bool? isFollowing,
+    bool? isFollowRequested,
+    String? $__typename,
+  });
+}
+
+class _CopyWithImpl$Mutation$DeclineFollowRequest$DeclineFollowRequest<TRes>
+    implements
+        CopyWith$Mutation$DeclineFollowRequest$DeclineFollowRequest<TRes> {
+  _CopyWithImpl$Mutation$DeclineFollowRequest$DeclineFollowRequest(
+    this._instance,
+    this._then,
+  );
+
+  final Mutation$DeclineFollowRequest$DeclineFollowRequest _instance;
+
+  final TRes Function(Mutation$DeclineFollowRequest$DeclineFollowRequest) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? name = _undefined,
+    Object? isFollowing = _undefined,
+    Object? isFollowRequested = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Mutation$DeclineFollowRequest$DeclineFollowRequest(
+      id: id == _undefined || id == null ? _instance.id : (id as int),
+      name: name == _undefined || name == null
+          ? _instance.name
+          : (name as String),
+      isFollowing: isFollowing == _undefined
+          ? _instance.isFollowing
+          : (isFollowing as bool?),
+      isFollowRequested: isFollowRequested == _undefined
+          ? _instance.isFollowRequested
+          : (isFollowRequested as bool?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Mutation$DeclineFollowRequest$DeclineFollowRequest<TRes>
+    implements
+        CopyWith$Mutation$DeclineFollowRequest$DeclineFollowRequest<TRes> {
+  _CopyWithStubImpl$Mutation$DeclineFollowRequest$DeclineFollowRequest(
+    this._res,
+  );
 
   TRes _res;
 

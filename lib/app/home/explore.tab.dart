@@ -75,6 +75,11 @@ class ExploreTab extends HookWidget {
                               icon: Icon(Icons.people),
                               label: Text('Search Characters'),
                             ),
+                            ButtonSegment(
+                              value: 3,
+                              icon: Icon(Icons.people),
+                              label: Text('Search Users'),
+                            ),
                           ],
                           selected: const {9},
                           onSelectionChanged: (v) {
@@ -89,6 +94,8 @@ class ExploreTab extends HookWidget {
                                 context.push(Routes.searchStaff(null));
                               case 2:
                                 context.push(Routes.searchCharacter(null));
+                              case 3:
+                                context.push(Routes.searchUsers(null));
                             }
                           },
                         ),

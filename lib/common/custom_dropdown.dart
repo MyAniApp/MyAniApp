@@ -57,6 +57,69 @@ class _SheetDropdownMenuState<T> extends State<SheetDropdownMenu<T>> {
 
   @override
   Widget build(BuildContext context) {
+    return RawChip(
+      label: Text(
+        getValuesLabel().lastOrNull ?? widget.hint ?? "",
+        overflow: TextOverflow.ellipsis,
+      ),
+      onDeleted: widget.onClear != null && selectedValues.firstOrNull != null
+          ? () {
+              widget.onClear?.call();
+              setState(() => selectedValues = []);
+            }
+          : null,
+      avatar: const Icon(Icons.arrow_drop_down),
+      onPressed: widget.enabled
+          ? () => showModalBottomSheet(
+              context: context,
+              isScrollControlled: true,
+              builder: (context) => StatefulBuilder(
+                builder: (context, inSetState) => DraggableScrollableSheet(
+                  expand: false,
+                  builder: (context, scrollController) => ListView(
+                    padding: const EdgeInsets.only(top: 25),
+                    controller: scrollController,
+                    children: [
+                      for (var item in widget.items)
+                        ListTile(
+                          title: Text(item.label),
+                          selected: selectedValues.contains(item.value),
+                          onTap: () {
+                            var newValues = widget.isMulti
+                                ? selectedValues.contains(item.value)
+                                      ? selectedValues.where(
+                                          (element) => element != item.value,
+                                        )
+                                      : ([
+                                          ...selectedValues.where(
+                                            (element) => element != null,
+                                          ),
+                                          item.value,
+                                        ])
+                                : ([item.value]);
+
+                            if (selectedValues != newValues) {
+                              widget.onChanged?.call(newValues);
+                              setState(() => selectedValues = newValues);
+                              // values = newValues;
+                              if (!widget.isMulti) {
+                                context.pop();
+                              } else {
+                                inSetState(() {});
+                              }
+                            }
+                          },
+                          trailing: selectedValues.contains(item.value)
+                              ? const Icon(Icons.check)
+                              : null,
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            )
+          : null,
+    );
     return InkWell(
       onTap: widget.enabled
           ? () => showModalBottomSheet(

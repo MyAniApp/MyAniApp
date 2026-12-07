@@ -21,6 +21,7 @@ import 'package:myaniapp/app/reviews/screen.dart';
 import 'package:myaniapp/app/search/character.screen.dart';
 import 'package:myaniapp/app/search/media/screen.dart';
 import 'package:myaniapp/app/search/staff.screen.dart';
+import 'package:myaniapp/app/search/user.screen.dart';
 import 'package:myaniapp/app/settings/screen.dart';
 import 'package:myaniapp/app/staff/screen.dart';
 import 'package:myaniapp/app/studio/screen.dart';
@@ -252,6 +253,12 @@ final goRouter = GoRouter(
       },
     ),
     GoRoute(
+      path: Routes._searchUsers,
+      builder: (context, state) {
+        return UserSearchScreen(search: state.uri.queryParameters['search']);
+      },
+    ),
+    GoRoute(
       path: Routes.calendaer,
       builder: (context, state) => CalendarScreen(),
     ),
@@ -328,6 +335,8 @@ final class Routes {
   static String searchCharacter(String? search) =>
       "$_searchCharacter${search != null ? "?search=$search" : ""}";
   static String searchMedia(String? query) => "$_searchMedia${query ?? ""}";
+  static String searchUsers(String? search) =>
+      "$_searchUsers${search != null ? "?search=$search" : ""}";
   static String studio(int id) => _studio.replaceFirst(":id", "$id");
   static String user(String name) => _user.replaceFirst(":name", name);
   static String userFavorites(String name, FavoriteTabs tab) =>
@@ -366,4 +375,5 @@ final class Routes {
   static final String _userFavorites = "/user/:name/favorites/:tab";
   static final String _userAnime = "/user/:name/anime";
   static final String _userManga = "/user/:name/manga";
+  static final String _searchUsers = "/search/users";
 }

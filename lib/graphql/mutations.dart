@@ -177,3 +177,51 @@ Future<GQLResponse<Mutation$UserToggleFollow>> mutationUserToggleFollow(
       )
       .last;
 }
+
+Future<GQLResponse<Mutation$CancelFollowRequest>> mutationCancelFollowRequest(
+  int userId,
+) {
+  return gqlClient
+      .query(
+        GQLRequest(
+          cancelFollowRequestQuery,
+          variables: Variables$Mutation$CancelFollowRequest(
+            id: userId,
+          ).toJson(),
+          parseData: Mutation$CancelFollowRequest.fromJson,
+        ),
+      )
+      .last;
+}
+
+Future<GQLResponse<Mutation$ApproveFollowRequest>> mutationApproveFollowRequest(
+  int userId,
+) {
+  return gqlClient
+      .query(
+        GQLRequest(
+          approveFollowRequestQuery,
+          variables: Variables$Mutation$ApproveFollowRequest(
+            id: userId,
+          ).toJson(),
+          parseData: Mutation$ApproveFollowRequest.fromJson,
+        ),
+      )
+      .last;
+}
+
+Future<GQLResponse<Mutation$DeclineFollowRequest>> mutationDeclineFollowRequest(
+  int userId,
+) {
+  return gqlClient
+      .query(
+        GQLRequest(
+          declineFollowRequestQuery,
+          variables: Variables$Mutation$DeclineFollowRequest(
+            id: userId,
+          ).toJson(),
+          parseData: Mutation$DeclineFollowRequest.fromJson,
+        ),
+      )
+      .last;
+}

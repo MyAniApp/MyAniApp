@@ -1,0 +1,13 @@
+query UserSearch(
+    $page: Int = 1
+    $search: String
+) {
+    Page(page: $page, perPage: 30) {
+        pageInfo {
+            ...PageInfo
+        }
+        users(search: $search) {
+            ...UserFragment
+        }
+    }
+}

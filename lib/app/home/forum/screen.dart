@@ -55,7 +55,6 @@ class _ForumScreenState extends State<ForumScreen> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   void goTo(ForumTabs tab, {int? category, String? search}) {
-    // print([widget.category, ca])
     context.go(
       Routes.forums(
         category != null && tab == ForumTabs.overview ? ForumTabs.recent : tab,
@@ -63,12 +62,6 @@ class _ForumScreenState extends State<ForumScreen> {
         category: category,
       ),
     );
-    // context.go(ForumRoute(
-    //     tab: category != null && tab == ForumTabs.overview
-    //         ? ForumTabs.recent.name
-    //         : tab.name,
-    //     category: category,
-    //     search: search));
   }
 
   @override
@@ -119,52 +112,84 @@ class _ForumScreenState extends State<ForumScreen> {
               ),
           ],
         ),
-        appBar: AppBar(
-          leading: IconButton(
-            onPressed: () => _scaffoldKey.currentState?.openDrawer(),
-            icon: const Icon(Icons.menu),
-          ),
-          actions: [
-            Padding(
-              padding: const EdgeInsets.only(right: 5),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 130),
-                child: SheetDropdownMenu(
-                  key: Key(widget.tab),
-                  value: ForumTabs.values.firstWhere(
-                    (element) => element.name == widget.tab,
-                  ),
-                  onChanged: (values) => goTo(
-                    values.first,
-                    category: values.first == ForumTabs.overview
-                        ? null
-                        : widget.category,
-                    search: widget.search,
-                  ),
-                  items: ForumTabs.values.map(
-                    (e) => DropdownMenuEntry(
-                      value: e,
-                      label: e != ForumTabs.$new ? e.name.capitalize() : "New",
+        body: NestedScrollView(
+          headerSliverBuilder: (context, innerBoxIsScrolled) => [
+            SliverAppBar(
+              floating: true,
+              automaticallyImplyLeading: false,
+              title: Row(
+                crossAxisAlignment: .center,
+                spacing: 10,
+                children: [
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 130),
+                    child: SheetDropdownMenu(
+                      key: Key(widget.tab),
+                      value: tabEnum,
+                      onChanged: (values) => goTo(
+                        values.first,
+                        category: values.first == ForumTabs.overview
+                            ? null
+                            : widget.category,
+                        search: widget.search,
+                      ),
+                      items: ForumTabs.values.map(
+                        (e) => DropdownMenuEntry(
+                          value: e,
+                          label: e != ForumTabs.$new
+                              ? e.name.capitalize()
+                              : "New",
+                        ),
+                      ),
                     ),
                   ),
-                ),
+                  if (tabEnum != .search)
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 200),
+                      child: SheetDropdownMenu(
+                        key: Key(widget.tab),
+                        value: widget.category != null
+                            ? allCategories.firstWhere(
+                                (element) => element.id == widget.category,
+                              )
+                            : null,
+                        hint: "Select a Category",
+                        onChanged: (values) {
+                          goTo(
+                            tabEnum,
+                            category: values.first?.id,
+                            search: widget.search,
+                          );
+                        },
+                        onClear: () {
+                          goTo(tabEnum, search: widget.search);
+                        },
+                        items: allCategories.map(
+                          (e) => DropdownMenuEntry(
+                            value: e,
+                            label: e.name.capitalize(),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
               ),
             ),
           ],
+          body: switch (tabEnum) {
+            ForumTabs.overview => const ForumOverviewTab(),
+            ForumTabs.recent => ForumRecentTab(categoryId: widget.category),
+            ForumTabs.$new => ForumNewTab(categoryId: widget.category),
+            ForumTabs.subscribed => ForumSubscribedTab(
+              categoryId: widget.category,
+            ),
+            ForumTabs.search => ForumSearchTab(
+              search: widget.search,
+              onChange: (search) =>
+                  goTo(tabEnum, category: widget.category, search: search),
+            ),
+          },
         ),
-        body: switch (tabEnum) {
-          ForumTabs.overview => const ForumOverviewTab(),
-          ForumTabs.recent => ForumRecentTab(categoryId: widget.category),
-          ForumTabs.$new => ForumNewTab(categoryId: widget.category),
-          ForumTabs.subscribed => ForumSubscribedTab(
-            categoryId: widget.category,
-          ),
-          ForumTabs.search => ForumSearchTab(
-            search: widget.search,
-            onChange: (search) =>
-                goTo(tabEnum, category: widget.category, search: search),
-          ),
-        },
       ),
     );
   }

@@ -27,6 +27,25 @@ query Notifications(
                 }
                 createdAt
             }
+            ... on FollowRequestNotification {
+                id
+                type
+                context
+                pending
+                user {
+                    ...UserFragment
+                }
+                createdAt
+            }
+            ... on FollowRequestAcceptedNotification {
+                id
+                type
+                context
+                user {
+                    ...UserFragment
+                }
+                createdAt
+            }
             ... on ActivityMessageNotification {
                 id
                 type

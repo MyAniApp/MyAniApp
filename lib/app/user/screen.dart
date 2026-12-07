@@ -96,6 +96,7 @@ class _UserScreenState extends State<UserScreen>
               child: () => FollowButton(
                 user: data!,
                 onUserUpdate: (updatedUser) {
+                  // for later figure out how to use updateUser
                   refetch();
                 },
               ),
@@ -105,7 +106,7 @@ class _UserScreenState extends State<UserScreen>
               body: NestedScrollView(
                 headerSliverBuilder: (context, innerBoxIsScrolled) => [
                   UserAppBar(data: data, placeholderData: widget.placeholder),
-                  if (tabs.isNotEmpty)
+                  if (tabs.isNotEmpty && data?.isLocked != true)
                     SliverPersistentHeader(
                       delegate: SliverTabBarViewDelegate(
                         child: TabBar(
@@ -121,10 +122,23 @@ class _UserScreenState extends State<UserScreen>
                   fallback: const Center(
                     child: CircularProgressIndicator.adaptive(),
                   ),
-                  child: () => TabBarView(
-                    controller: _tabController,
-                    children: [for (var tab in tabs) tab.$1],
-                  ),
+                  child: () => data?.isLocked == true
+                      ? Column(
+                          crossAxisAlignment: .center,
+                          mainAxisAlignment: .center,
+                          children: [
+                            Icon(Icons.lock),
+                            Text("This user's profile is private."),
+                            if (data?.privacy == .FOLLOWER_REQUESTS)
+                              Text(
+                                "Only approved followers can view this user's profile. Send a follow request to ask for access.",
+                              ),
+                          ],
+                        )
+                      : TabBarView(
+                          controller: _tabController,
+                          children: [for (var tab in tabs) tab.$1],
+                        ),
                 ),
               ),
             ),
@@ -175,15 +189,26 @@ class FollowButton extends ConsumerWidget {
     return FloatingActionButton.extended(
       heroTag: null,
       onPressed: () {
-        mutationUserToggleFollow(user.id).then((value) {
-          onUserUpdate(
-            user.copyWith(
-              isFollowing: value.parsedData?.ToggleFollow?.isFollowing,
-              isFollowRequested:
-                  value.parsedData?.ToggleFollow?.isFollowRequested,
-            ),
-          );
-        });
+        if (user.isFollowRequested == true) {
+          mutationCancelFollowRequest(user.id).then((value) {
+            onUserUpdate(
+              user.copyWith(
+                isFollowRequested:
+                    value.parsedData?.CancelFollowRequest?.isFollowRequested,
+              ),
+            );
+          });
+        } else {
+          mutationUserToggleFollow(user.id).then((value) {
+            onUserUpdate(
+              user.copyWith(
+                isFollowing: value.parsedData?.ToggleFollow?.isFollowing,
+                isFollowRequested:
+                    value.parsedData?.ToggleFollow?.isFollowRequested,
+              ),
+            );
+          });
+        }
         // if (value.parsedData?.userToggleFollow?.user != null) {
         //   context.showSnackBar(
         //     user.isFollowing == true

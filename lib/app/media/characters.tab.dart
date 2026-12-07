@@ -110,13 +110,17 @@ class MediaCharactersTab extends HookWidget {
               ? SliverPadding(
                   padding: const EdgeInsets.all(8.0),
                   sliver: SliverToBoxAdapter(
-                    child: SheetDropdownMenu<String>(
-                      value: selectedLang.value,
-                      onChanged: (values) => selectedLang.value = values.first,
-                      items: availableLangs.map(
-                        (e) => DropdownMenuEntry(
-                          value: e,
-                          label: e.toString().capitalize(),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: SheetDropdownMenu<String>(
+                        value: selectedLang.value,
+                        onChanged: (values) =>
+                            selectedLang.value = values.first,
+                        items: availableLangs.map(
+                          (e) => DropdownMenuEntry(
+                            value: e,
+                            label: e.toString().capitalize(),
+                          ),
                         ),
                       ),
                     ),

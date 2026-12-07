@@ -48,6 +48,8 @@ class AnilistNotification {
         n.contexts![2]!,
       ],
       followingNotification: (n) => [n.user!.name, n.context!],
+      followRequestNotification: (n) => [n.user!.name, n.context!],
+      followRequestAcceptedNotification: (n) => [n.user!.name, n.context!],
       activityMessageNotification: (n) => [n.user!.name, n.context!],
       activityMentionNotification: (n) => [n.user!.name, n.context!],
       activityReplyNotification: (n) => [n.user!.name, n.context!],

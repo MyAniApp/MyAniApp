@@ -6,6 +6,7 @@ query User($name: String) {
         privacy
         isFollowing
         isFollowRequested
+        isLocked
         mediaListOptions {
             scoreFormat
         }
@@ -75,6 +76,24 @@ mutation UserToggleFollow($id: Int) {
 
 mutation CancelFollowRequest($id: Int) {
     CancelFollowRequest(userId: $id) {
+        id
+        name
+        isFollowing
+        isFollowRequested
+    }
+}
+
+mutation ApproveFollowRequest($id: Int) {
+    ApproveFollowRequest(userId: $id) {
+        id
+        name
+        isFollowing
+        isFollowRequested
+    }
+}
+
+mutation DeclineFollowRequest($id: Int) {
+    DeclineFollowRequest(userId: $id) {
         id
         name
         isFollowing

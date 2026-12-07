@@ -8,6 +8,7 @@ import 'package:myaniapp/constants.dart';
 import 'package:myaniapp/extensions.dart';
 import 'package:myaniapp/graphql/__gen/notifications.graphql.dart';
 import 'package:myaniapp/graphql/__gen/schema.graphql.dart';
+import 'package:myaniapp/graphql/mutations.dart';
 import 'package:myaniapp/graphql/queries.dart';
 import 'package:myaniapp/common/gql_widget.dart';
 import 'package:myaniapp/main.dart';
@@ -32,7 +33,11 @@ var notificationSelection = {
     Enum$NotificationType.THREAD_COMMENT_REPLY,
     Enum$NotificationType.THREAD_SUBSCRIBED,
   ],
-  "Follows": [Enum$NotificationType.FOLLOWING],
+  "Follows": [
+    Enum$NotificationType.FOLLOWING,
+    Enum$NotificationType.FOLLOW_REQUEST,
+    Enum$NotificationType.FOLLOW_REQUEST_ACCEPTED,
+  ],
   "Media": [
     Enum$NotificationType.RELATED_MEDIA_ADDITION,
     Enum$NotificationType.MEDIA_DATA_CHANGE,
@@ -113,7 +118,9 @@ class NotificationScreen extends HookWidget {
                   ? () {
                       context.push(Routes.thread(n.thread.id));
                     }
-                  : n.type == Enum$NotificationType.FOLLOWING
+                  : (n.type == Enum$NotificationType.FOLLOWING ||
+                        n.type == Enum$NotificationType.FOLLOW_REQUEST ||
+                        n.type == Enum$NotificationType.FOLLOW_REQUEST_ACCEPTED)
                   ? () {
                       context.push(
                         Routes.user(n.user.name),
@@ -123,93 +130,138 @@ class NotificationScreen extends HookWidget {
                   : null;
 
               return Card.outlined(
-                child: InkWellImage(
-                  onTap: onTap,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (notif.isMedia &&
-                          n.type != Enum$NotificationType.MEDIA_DELETION)
-                        SizedBox(
-                          height: 120,
-                          width: 85,
-                          child: ClipRRect(
-                            borderRadius: imageRadius,
-                            child: CachedImage(
-                              n.media.coverImage.extraLarge,
-                              fit: BoxFit.fill,
+                child: Stack(
+                  alignment: .bottomRight,
+                  children: [
+                    InkWellImage(
+                      onTap: onTap,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (notif.isMedia &&
+                              n.type != Enum$NotificationType.MEDIA_DELETION)
+                            SizedBox(
+                              height: 120,
+                              width: 85,
+                              child: ClipRRect(
+                                borderRadius: imageRadius,
+                                child: CachedImage(
+                                  n.media.coverImage.extraLarge,
+                                  fit: BoxFit.fill,
+                                ),
+                              ),
+                            )
+                          else if (notif.isMedia)
+                            const SizedBox(
+                              height: 120,
+                              width: 85,
+                              child: ClipRRect(
+                                borderRadius: imageRadius,
+                                child: CachedImage(
+                                  anilistDefaultImage,
+                                  fit: BoxFit.fill,
+                                ),
+                              ),
+                            )
+                          else if (notif.isActivity)
+                            SizedBox(
+                              height: 120,
+                              width: 85,
+                              child: ClipRRect(
+                                borderRadius: imageRadius,
+                                child: CachedImage(
+                                  n.user.avatar.large,
+                                  // fit: BoxFit.fill,
+                                ),
+                              ),
+                            )
+                          else if (notif.isThread)
+                            SizedBox(
+                              height: 120,
+                              width: 85,
+                              child: ClipRRect(
+                                borderRadius: imageRadius,
+                                child: CachedImage(
+                                  n.user.avatar.large,
+                                  fit: BoxFit.fill,
+                                ),
+                              ),
+                            )
+                          else if (n.type == Enum$NotificationType.FOLLOWING ||
+                              n.type == Enum$NotificationType.FOLLOW_REQUEST ||
+                              n.type ==
+                                  Enum$NotificationType.FOLLOW_REQUEST_ACCEPTED)
+                            SizedBox(
+                              height: 120,
+                              width: 85,
+                              child: ClipRRect(
+                                borderRadius: imageRadius,
+                                child: CachedImage(
+                                  n.user.avatar.large,
+                                  fit: BoxFit.fill,
+                                ),
+                              ),
+                            ),
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(notif.toString(), maxLines: 3),
+                                  Text(
+                                    (n.createdAt as int)
+                                        .dateFromTimestamp()
+                                        .relativeTime(),
+                                    style: context.theme.textTheme.labelLarge
+                                        ?.copyWith(
+                                          color: context.theme.hintColor,
+                                        ),
+                                    maxLines: 2,
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                        )
-                      else if (notif.isMedia)
-                        const SizedBox(
-                          height: 120,
-                          width: 85,
-                          child: ClipRRect(
-                            borderRadius: imageRadius,
-                            child: CachedImage(
-                              anilistDefaultImage,
-                              fit: BoxFit.fill,
-                            ),
-                          ),
-                        )
-                      else if (notif.isActivity)
-                        SizedBox(
-                          height: 120,
-                          width: 85,
-                          child: ClipRRect(
-                            borderRadius: imageRadius,
-                            child: CachedImage(
-                              n.user.avatar.large,
-                              // fit: BoxFit.fill,
-                            ),
-                          ),
-                        )
-                      else if (notif.isThread)
-                        SizedBox(
-                          height: 120,
-                          width: 85,
-                          child: ClipRRect(
-                            borderRadius: imageRadius,
-                            child: CachedImage(
-                              n.user.avatar.large,
-                              fit: BoxFit.fill,
-                            ),
-                          ),
-                        )
-                      else if (n.type == Enum$NotificationType.FOLLOWING)
-                        SizedBox(
-                          height: 120,
-                          width: 85,
-                          child: ClipRRect(
-                            borderRadius: imageRadius,
-                            child: CachedImage(
-                              n.user.avatar.large,
-                              fit: BoxFit.fill,
-                            ),
-                          ),
-                        ),
-                      Expanded(
+                        ],
+                      ),
+                    ),
+                    if (n
+                            is Query$Notifications$Page$notifications$$FollowRequestNotification &&
+                        n.pending == true)
+                      Align(
+                        alignment: Alignment.bottomRight,
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                          child: Wrap(
+                            spacing: 5,
+                            runSpacing: 5,
                             children: [
-                              Text(notif.toString(), maxLines: 3),
-                              Text(
-                                (n.createdAt as int)
-                                    .dateFromTimestamp()
-                                    .relativeTime(),
-                                style: context.theme.textTheme.labelLarge
-                                    ?.copyWith(color: context.theme.hintColor),
-                                maxLines: 2,
+                              ElevatedButton(
+                                child: Text("Accept"),
+                                onPressed: () {
+                                  mutationApproveFollowRequest(n.user!.id).then(
+                                    (value) {
+                                      refetch();
+                                    },
+                                  );
+                                },
+                              ),
+                              ElevatedButton(
+                                child: Text("Decline"),
+                                onPressed: () {
+                                  mutationDeclineFollowRequest(n.user!.id).then(
+                                    (value) {
+                                      refetch();
+                                    },
+                                  );
+                                },
                               ),
                             ],
                           ),
                         ),
                       ),
-                    ],
-                  ),
+                  ],
                 ),
               );
             },

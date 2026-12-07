@@ -537,6 +537,153 @@ const documentNodeQueryNotifications = DocumentNode(
                       InlineFragmentNode(
                         typeCondition: TypeConditionNode(
                           on: NamedTypeNode(
+                            name: NameNode(value: 'FollowRequestNotification'),
+                            isNonNull: false,
+                          ),
+                        ),
+                        directives: [],
+                        selectionSet: SelectionSetNode(
+                          selections: [
+                            FieldNode(
+                              name: NameNode(value: 'id'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: null,
+                            ),
+                            FieldNode(
+                              name: NameNode(value: 'type'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: null,
+                            ),
+                            FieldNode(
+                              name: NameNode(value: 'context'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: null,
+                            ),
+                            FieldNode(
+                              name: NameNode(value: 'pending'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: null,
+                            ),
+                            FieldNode(
+                              name: NameNode(value: 'user'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: SelectionSetNode(
+                                selections: [
+                                  FragmentSpreadNode(
+                                    name: NameNode(value: 'UserFragment'),
+                                    directives: [],
+                                  ),
+                                  FieldNode(
+                                    name: NameNode(value: '__typename'),
+                                    alias: null,
+                                    arguments: [],
+                                    directives: [],
+                                    selectionSet: null,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            FieldNode(
+                              name: NameNode(value: 'createdAt'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: null,
+                            ),
+                            FieldNode(
+                              name: NameNode(value: '__typename'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: null,
+                            ),
+                          ],
+                        ),
+                      ),
+                      InlineFragmentNode(
+                        typeCondition: TypeConditionNode(
+                          on: NamedTypeNode(
+                            name: NameNode(
+                              value: 'FollowRequestAcceptedNotification',
+                            ),
+                            isNonNull: false,
+                          ),
+                        ),
+                        directives: [],
+                        selectionSet: SelectionSetNode(
+                          selections: [
+                            FieldNode(
+                              name: NameNode(value: 'id'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: null,
+                            ),
+                            FieldNode(
+                              name: NameNode(value: 'type'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: null,
+                            ),
+                            FieldNode(
+                              name: NameNode(value: 'context'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: null,
+                            ),
+                            FieldNode(
+                              name: NameNode(value: 'user'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: SelectionSetNode(
+                                selections: [
+                                  FragmentSpreadNode(
+                                    name: NameNode(value: 'UserFragment'),
+                                    directives: [],
+                                  ),
+                                  FieldNode(
+                                    name: NameNode(value: '__typename'),
+                                    alias: null,
+                                    arguments: [],
+                                    directives: [],
+                                    selectionSet: null,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            FieldNode(
+                              name: NameNode(value: 'createdAt'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: null,
+                            ),
+                            FieldNode(
+                              name: NameNode(value: '__typename'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: null,
+                            ),
+                          ],
+                        ),
+                      ),
+                      InlineFragmentNode(
+                        typeCondition: TypeConditionNode(
+                          on: NamedTypeNode(
                             name: NameNode(
                               value: 'ActivityMessageNotification',
                             ),
@@ -2087,6 +2234,16 @@ class Query$Notifications$Page$notifications {
           json,
         );
 
+      case "FollowRequestNotification":
+        return Query$Notifications$Page$notifications$$FollowRequestNotification.fromJson(
+          json,
+        );
+
+      case "FollowRequestAcceptedNotification":
+        return Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification.fromJson(
+          json,
+        );
+
       case "ActivityMessageNotification":
         return Query$Notifications$Page$notifications$$ActivityMessageNotification.fromJson(
           json,
@@ -2177,16 +2334,6 @@ class Query$Notifications$Page$notifications {
           json,
         );
 
-      case "FollowRequestNotification":
-        return Query$Notifications$Page$notifications$$FollowRequestNotification.fromJson(
-          json,
-        );
-
-      case "FollowRequestAcceptedNotification":
-        return Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification.fromJson(
-          json,
-        );
-
       default:
         final l$$__typename = json['__typename'];
         return Query$Notifications$Page$notifications(
@@ -2245,6 +2392,14 @@ extension UtilityExtension$Query$Notifications$Page$notifications
       Query$Notifications$Page$notifications$$FollowingNotification,
     )
     followingNotification,
+    required _T Function(
+      Query$Notifications$Page$notifications$$FollowRequestNotification,
+    )
+    followRequestNotification,
+    required _T Function(
+      Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification,
+    )
+    followRequestAcceptedNotification,
     required _T Function(
       Query$Notifications$Page$notifications$$ActivityMessageNotification,
     )
@@ -2317,14 +2472,6 @@ extension UtilityExtension$Query$Notifications$Page$notifications
       Query$Notifications$Page$notifications$$CharacterSubmissionUpdateNotification,
     )
     characterSubmissionUpdateNotification,
-    required _T Function(
-      Query$Notifications$Page$notifications$$FollowRequestNotification,
-    )
-    followRequestNotification,
-    required _T Function(
-      Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification,
-    )
-    followRequestAcceptedNotification,
     required _T Function() orElse,
   }) {
     switch ($__typename) {
@@ -2336,6 +2483,18 @@ extension UtilityExtension$Query$Notifications$Page$notifications
       case "FollowingNotification":
         return followingNotification(
           this as Query$Notifications$Page$notifications$$FollowingNotification,
+        );
+
+      case "FollowRequestNotification":
+        return followRequestNotification(
+          this
+              as Query$Notifications$Page$notifications$$FollowRequestNotification,
+        );
+
+      case "FollowRequestAcceptedNotification":
+        return followRequestAcceptedNotification(
+          this
+              as Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification,
         );
 
       case "ActivityMessageNotification":
@@ -2446,18 +2605,6 @@ extension UtilityExtension$Query$Notifications$Page$notifications
               as Query$Notifications$Page$notifications$$CharacterSubmissionUpdateNotification,
         );
 
-      case "FollowRequestNotification":
-        return followRequestNotification(
-          this
-              as Query$Notifications$Page$notifications$$FollowRequestNotification,
-        );
-
-      case "FollowRequestAcceptedNotification":
-        return followRequestAcceptedNotification(
-          this
-              as Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification,
-        );
-
       default:
         return orElse();
     }
@@ -2468,6 +2615,14 @@ extension UtilityExtension$Query$Notifications$Page$notifications
     airingNotification,
     _T Function(Query$Notifications$Page$notifications$$FollowingNotification)?
     followingNotification,
+    _T Function(
+      Query$Notifications$Page$notifications$$FollowRequestNotification,
+    )?
+    followRequestNotification,
+    _T Function(
+      Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification,
+    )?
+    followRequestAcceptedNotification,
     _T Function(
       Query$Notifications$Page$notifications$$ActivityMessageNotification,
     )?
@@ -2536,14 +2691,6 @@ extension UtilityExtension$Query$Notifications$Page$notifications
       Query$Notifications$Page$notifications$$CharacterSubmissionUpdateNotification,
     )?
     characterSubmissionUpdateNotification,
-    _T Function(
-      Query$Notifications$Page$notifications$$FollowRequestNotification,
-    )?
-    followRequestNotification,
-    _T Function(
-      Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification,
-    )?
-    followRequestAcceptedNotification,
     required _T Function() orElse,
   }) {
     switch ($__typename) {
@@ -2561,6 +2708,26 @@ extension UtilityExtension$Query$Notifications$Page$notifications
           return followingNotification(
             this
                 as Query$Notifications$Page$notifications$$FollowingNotification,
+          );
+        } else {
+          return orElse();
+        }
+
+      case "FollowRequestNotification":
+        if (followRequestNotification != null) {
+          return followRequestNotification(
+            this
+                as Query$Notifications$Page$notifications$$FollowRequestNotification,
+          );
+        } else {
+          return orElse();
+        }
+
+      case "FollowRequestAcceptedNotification":
+        if (followRequestAcceptedNotification != null) {
+          return followRequestAcceptedNotification(
+            this
+                as Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification,
           );
         } else {
           return orElse();
@@ -2741,26 +2908,6 @@ extension UtilityExtension$Query$Notifications$Page$notifications
           return characterSubmissionUpdateNotification(
             this
                 as Query$Notifications$Page$notifications$$CharacterSubmissionUpdateNotification,
-          );
-        } else {
-          return orElse();
-        }
-
-      case "FollowRequestNotification":
-        if (followRequestNotification != null) {
-          return followRequestNotification(
-            this
-                as Query$Notifications$Page$notifications$$FollowRequestNotification,
-          );
-        } else {
-          return orElse();
-        }
-
-      case "FollowRequestAcceptedNotification":
-        if (followRequestAcceptedNotification != null) {
-          return followRequestAcceptedNotification(
-            this
-                as Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification,
           );
         } else {
           return orElse();
@@ -3319,6 +3466,519 @@ class _CopyWithStubImpl$Query$Notifications$Page$notifications$$FollowingNotific
           TRes
         > {
   _CopyWithStubImpl$Query$Notifications$Page$notifications$$FollowingNotification(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({
+    int? id,
+    Enum$NotificationType? type,
+    String? context,
+    Fragment$UserFragment? user,
+    int? createdAt,
+    String? $__typename,
+  }) => _res;
+
+  CopyWith$Fragment$UserFragment<TRes> get user =>
+      CopyWith$Fragment$UserFragment.stub(_res);
+}
+
+class Query$Notifications$Page$notifications$$FollowRequestNotification
+    implements Query$Notifications$Page$notifications {
+  Query$Notifications$Page$notifications$$FollowRequestNotification({
+    required this.id,
+    this.type,
+    this.context,
+    this.pending,
+    this.user,
+    this.createdAt,
+    this.$__typename = 'FollowRequestNotification',
+  });
+
+  factory Query$Notifications$Page$notifications$$FollowRequestNotification.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$type = json['type'];
+    final l$context = json['context'];
+    final l$pending = json['pending'];
+    final l$user = json['user'];
+    final l$createdAt = json['createdAt'];
+    final l$$__typename = json['__typename'];
+    return Query$Notifications$Page$notifications$$FollowRequestNotification(
+      id: (l$id as int),
+      type: l$type == null
+          ? null
+          : fromJson$Enum$NotificationType((l$type as String)),
+      context: (l$context as String?),
+      pending: (l$pending as bool?),
+      user: l$user == null
+          ? null
+          : Fragment$UserFragment.fromJson((l$user as Map<String, dynamic>)),
+      createdAt: (l$createdAt as int?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final int id;
+
+  final Enum$NotificationType? type;
+
+  final String? context;
+
+  final bool? pending;
+
+  final Fragment$UserFragment? user;
+
+  final int? createdAt;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$type = type;
+    _resultData['type'] = l$type == null
+        ? null
+        : toJson$Enum$NotificationType(l$type);
+    final l$context = context;
+    _resultData['context'] = l$context;
+    final l$pending = pending;
+    _resultData['pending'] = l$pending;
+    final l$user = user;
+    _resultData['user'] = l$user?.toJson();
+    final l$createdAt = createdAt;
+    _resultData['createdAt'] = l$createdAt;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$type = type;
+    final l$context = context;
+    final l$pending = pending;
+    final l$user = user;
+    final l$createdAt = createdAt;
+    final l$$__typename = $__typename;
+    return Object.hashAll([
+      l$id,
+      l$type,
+      l$context,
+      l$pending,
+      l$user,
+      l$createdAt,
+      l$$__typename,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Query$Notifications$Page$notifications$$FollowRequestNotification ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$type = type;
+    final lOther$type = other.type;
+    if (l$type != lOther$type) {
+      return false;
+    }
+    final l$context = context;
+    final lOther$context = other.context;
+    if (l$context != lOther$context) {
+      return false;
+    }
+    final l$pending = pending;
+    final lOther$pending = other.pending;
+    if (l$pending != lOther$pending) {
+      return false;
+    }
+    final l$user = user;
+    final lOther$user = other.user;
+    if (l$user != lOther$user) {
+      return false;
+    }
+    final l$createdAt = createdAt;
+    final lOther$createdAt = other.createdAt;
+    if (l$createdAt != lOther$createdAt) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$Notifications$Page$notifications$$FollowRequestNotification
+    on Query$Notifications$Page$notifications$$FollowRequestNotification {
+  CopyWith$Query$Notifications$Page$notifications$$FollowRequestNotification<
+    Query$Notifications$Page$notifications$$FollowRequestNotification
+  >
+  get copyWith =>
+      CopyWith$Query$Notifications$Page$notifications$$FollowRequestNotification(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Query$Notifications$Page$notifications$$FollowRequestNotification<
+  TRes
+> {
+  factory CopyWith$Query$Notifications$Page$notifications$$FollowRequestNotification(
+    Query$Notifications$Page$notifications$$FollowRequestNotification instance,
+    TRes Function(
+      Query$Notifications$Page$notifications$$FollowRequestNotification,
+    )
+    then,
+  ) = _CopyWithImpl$Query$Notifications$Page$notifications$$FollowRequestNotification;
+
+  factory CopyWith$Query$Notifications$Page$notifications$$FollowRequestNotification.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Query$Notifications$Page$notifications$$FollowRequestNotification;
+
+  TRes call({
+    int? id,
+    Enum$NotificationType? type,
+    String? context,
+    bool? pending,
+    Fragment$UserFragment? user,
+    int? createdAt,
+    String? $__typename,
+  });
+  CopyWith$Fragment$UserFragment<TRes> get user;
+}
+
+class _CopyWithImpl$Query$Notifications$Page$notifications$$FollowRequestNotification<
+  TRes
+>
+    implements
+        CopyWith$Query$Notifications$Page$notifications$$FollowRequestNotification<
+          TRes
+        > {
+  _CopyWithImpl$Query$Notifications$Page$notifications$$FollowRequestNotification(
+    this._instance,
+    this._then,
+  );
+
+  final Query$Notifications$Page$notifications$$FollowRequestNotification
+  _instance;
+
+  final TRes Function(
+    Query$Notifications$Page$notifications$$FollowRequestNotification,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? type = _undefined,
+    Object? context = _undefined,
+    Object? pending = _undefined,
+    Object? user = _undefined,
+    Object? createdAt = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Query$Notifications$Page$notifications$$FollowRequestNotification(
+      id: id == _undefined || id == null ? _instance.id : (id as int),
+      type: type == _undefined
+          ? _instance.type
+          : (type as Enum$NotificationType?),
+      context: context == _undefined ? _instance.context : (context as String?),
+      pending: pending == _undefined ? _instance.pending : (pending as bool?),
+      user: user == _undefined
+          ? _instance.user
+          : (user as Fragment$UserFragment?),
+      createdAt: createdAt == _undefined
+          ? _instance.createdAt
+          : (createdAt as int?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+
+  CopyWith$Fragment$UserFragment<TRes> get user {
+    final local$user = _instance.user;
+    return local$user == null
+        ? CopyWith$Fragment$UserFragment.stub(_then(_instance))
+        : CopyWith$Fragment$UserFragment(local$user, (e) => call(user: e));
+  }
+}
+
+class _CopyWithStubImpl$Query$Notifications$Page$notifications$$FollowRequestNotification<
+  TRes
+>
+    implements
+        CopyWith$Query$Notifications$Page$notifications$$FollowRequestNotification<
+          TRes
+        > {
+  _CopyWithStubImpl$Query$Notifications$Page$notifications$$FollowRequestNotification(
+    this._res,
+  );
+
+  TRes _res;
+
+  call({
+    int? id,
+    Enum$NotificationType? type,
+    String? context,
+    bool? pending,
+    Fragment$UserFragment? user,
+    int? createdAt,
+    String? $__typename,
+  }) => _res;
+
+  CopyWith$Fragment$UserFragment<TRes> get user =>
+      CopyWith$Fragment$UserFragment.stub(_res);
+}
+
+class Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification
+    implements Query$Notifications$Page$notifications {
+  Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification({
+    required this.id,
+    this.type,
+    this.context,
+    this.user,
+    this.createdAt,
+    this.$__typename = 'FollowRequestAcceptedNotification',
+  });
+
+  factory Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$type = json['type'];
+    final l$context = json['context'];
+    final l$user = json['user'];
+    final l$createdAt = json['createdAt'];
+    final l$$__typename = json['__typename'];
+    return Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification(
+      id: (l$id as int),
+      type: l$type == null
+          ? null
+          : fromJson$Enum$NotificationType((l$type as String)),
+      context: (l$context as String?),
+      user: l$user == null
+          ? null
+          : Fragment$UserFragment.fromJson((l$user as Map<String, dynamic>)),
+      createdAt: (l$createdAt as int?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final int id;
+
+  final Enum$NotificationType? type;
+
+  final String? context;
+
+  final Fragment$UserFragment? user;
+
+  final int? createdAt;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$type = type;
+    _resultData['type'] = l$type == null
+        ? null
+        : toJson$Enum$NotificationType(l$type);
+    final l$context = context;
+    _resultData['context'] = l$context;
+    final l$user = user;
+    _resultData['user'] = l$user?.toJson();
+    final l$createdAt = createdAt;
+    _resultData['createdAt'] = l$createdAt;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$type = type;
+    final l$context = context;
+    final l$user = user;
+    final l$createdAt = createdAt;
+    final l$$__typename = $__typename;
+    return Object.hashAll([
+      l$id,
+      l$type,
+      l$context,
+      l$user,
+      l$createdAt,
+      l$$__typename,
+    ]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other
+            is! Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$type = type;
+    final lOther$type = other.type;
+    if (l$type != lOther$type) {
+      return false;
+    }
+    final l$context = context;
+    final lOther$context = other.context;
+    if (l$context != lOther$context) {
+      return false;
+    }
+    final l$user = user;
+    final lOther$user = other.user;
+    if (l$user != lOther$user) {
+      return false;
+    }
+    final l$createdAt = createdAt;
+    final lOther$createdAt = other.createdAt;
+    if (l$createdAt != lOther$createdAt) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification
+    on Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification {
+  CopyWith$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification<
+    Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification
+  >
+  get copyWith =>
+      CopyWith$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification(
+        this,
+        (i) => i,
+      );
+}
+
+abstract class CopyWith$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification<
+  TRes
+> {
+  factory CopyWith$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification(
+    Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification
+    instance,
+    TRes Function(
+      Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification,
+    )
+    then,
+  ) = _CopyWithImpl$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification;
+
+  factory CopyWith$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification;
+
+  TRes call({
+    int? id,
+    Enum$NotificationType? type,
+    String? context,
+    Fragment$UserFragment? user,
+    int? createdAt,
+    String? $__typename,
+  });
+  CopyWith$Fragment$UserFragment<TRes> get user;
+}
+
+class _CopyWithImpl$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification<
+  TRes
+>
+    implements
+        CopyWith$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification<
+          TRes
+        > {
+  _CopyWithImpl$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification(
+    this._instance,
+    this._then,
+  );
+
+  final Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification
+  _instance;
+
+  final TRes Function(
+    Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification,
+  )
+  _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? type = _undefined,
+    Object? context = _undefined,
+    Object? user = _undefined,
+    Object? createdAt = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification(
+      id: id == _undefined || id == null ? _instance.id : (id as int),
+      type: type == _undefined
+          ? _instance.type
+          : (type as Enum$NotificationType?),
+      context: context == _undefined ? _instance.context : (context as String?),
+      user: user == _undefined
+          ? _instance.user
+          : (user as Fragment$UserFragment?),
+      createdAt: createdAt == _undefined
+          ? _instance.createdAt
+          : (createdAt as int?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+
+  CopyWith$Fragment$UserFragment<TRes> get user {
+    final local$user = _instance.user;
+    return local$user == null
+        ? CopyWith$Fragment$UserFragment.stub(_then(_instance))
+        : CopyWith$Fragment$UserFragment(local$user, (e) => call(user: e));
+  }
+}
+
+class _CopyWithStubImpl$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification<
+  TRes
+>
+    implements
+        CopyWith$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification<
+          TRes
+        > {
+  _CopyWithStubImpl$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification(
     this._res,
   );
 
@@ -8770,259 +9430,6 @@ class _CopyWithStubImpl$Query$Notifications$Page$notifications$$CharacterSubmiss
           TRes
         > {
   _CopyWithStubImpl$Query$Notifications$Page$notifications$$CharacterSubmissionUpdateNotification(
-    this._res,
-  );
-
-  TRes _res;
-
-  call({String? $__typename}) => _res;
-}
-
-class Query$Notifications$Page$notifications$$FollowRequestNotification
-    implements Query$Notifications$Page$notifications {
-  Query$Notifications$Page$notifications$$FollowRequestNotification({
-    this.$__typename = 'FollowRequestNotification',
-  });
-
-  factory Query$Notifications$Page$notifications$$FollowRequestNotification.fromJson(
-    Map<String, dynamic> json,
-  ) {
-    final l$$__typename = json['__typename'];
-    return Query$Notifications$Page$notifications$$FollowRequestNotification(
-      $__typename: (l$$__typename as String),
-    );
-  }
-
-  final String $__typename;
-
-  Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
-  }
-
-  @override
-  int get hashCode {
-    final l$$__typename = $__typename;
-    return Object.hashAll([l$$__typename]);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) {
-      return true;
-    }
-    if (other
-            is! Query$Notifications$Page$notifications$$FollowRequestNotification ||
-        runtimeType != other.runtimeType) {
-      return false;
-    }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
-    return true;
-  }
-}
-
-extension UtilityExtension$Query$Notifications$Page$notifications$$FollowRequestNotification
-    on Query$Notifications$Page$notifications$$FollowRequestNotification {
-  CopyWith$Query$Notifications$Page$notifications$$FollowRequestNotification<
-    Query$Notifications$Page$notifications$$FollowRequestNotification
-  >
-  get copyWith =>
-      CopyWith$Query$Notifications$Page$notifications$$FollowRequestNotification(
-        this,
-        (i) => i,
-      );
-}
-
-abstract class CopyWith$Query$Notifications$Page$notifications$$FollowRequestNotification<
-  TRes
-> {
-  factory CopyWith$Query$Notifications$Page$notifications$$FollowRequestNotification(
-    Query$Notifications$Page$notifications$$FollowRequestNotification instance,
-    TRes Function(
-      Query$Notifications$Page$notifications$$FollowRequestNotification,
-    )
-    then,
-  ) = _CopyWithImpl$Query$Notifications$Page$notifications$$FollowRequestNotification;
-
-  factory CopyWith$Query$Notifications$Page$notifications$$FollowRequestNotification.stub(
-    TRes res,
-  ) = _CopyWithStubImpl$Query$Notifications$Page$notifications$$FollowRequestNotification;
-
-  TRes call({String? $__typename});
-}
-
-class _CopyWithImpl$Query$Notifications$Page$notifications$$FollowRequestNotification<
-  TRes
->
-    implements
-        CopyWith$Query$Notifications$Page$notifications$$FollowRequestNotification<
-          TRes
-        > {
-  _CopyWithImpl$Query$Notifications$Page$notifications$$FollowRequestNotification(
-    this._instance,
-    this._then,
-  );
-
-  final Query$Notifications$Page$notifications$$FollowRequestNotification
-  _instance;
-
-  final TRes Function(
-    Query$Notifications$Page$notifications$$FollowRequestNotification,
-  )
-  _then;
-
-  static const _undefined = <dynamic, dynamic>{};
-
-  TRes call({Object? $__typename = _undefined}) => _then(
-    Query$Notifications$Page$notifications$$FollowRequestNotification(
-      $__typename: $__typename == _undefined || $__typename == null
-          ? _instance.$__typename
-          : ($__typename as String),
-    ),
-  );
-}
-
-class _CopyWithStubImpl$Query$Notifications$Page$notifications$$FollowRequestNotification<
-  TRes
->
-    implements
-        CopyWith$Query$Notifications$Page$notifications$$FollowRequestNotification<
-          TRes
-        > {
-  _CopyWithStubImpl$Query$Notifications$Page$notifications$$FollowRequestNotification(
-    this._res,
-  );
-
-  TRes _res;
-
-  call({String? $__typename}) => _res;
-}
-
-class Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification
-    implements Query$Notifications$Page$notifications {
-  Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification({
-    this.$__typename = 'FollowRequestAcceptedNotification',
-  });
-
-  factory Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification.fromJson(
-    Map<String, dynamic> json,
-  ) {
-    final l$$__typename = json['__typename'];
-    return Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification(
-      $__typename: (l$$__typename as String),
-    );
-  }
-
-  final String $__typename;
-
-  Map<String, dynamic> toJson() {
-    final _resultData = <String, dynamic>{};
-    final l$$__typename = $__typename;
-    _resultData['__typename'] = l$$__typename;
-    return _resultData;
-  }
-
-  @override
-  int get hashCode {
-    final l$$__typename = $__typename;
-    return Object.hashAll([l$$__typename]);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) {
-      return true;
-    }
-    if (other
-            is! Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification ||
-        runtimeType != other.runtimeType) {
-      return false;
-    }
-    final l$$__typename = $__typename;
-    final lOther$$__typename = other.$__typename;
-    if (l$$__typename != lOther$$__typename) {
-      return false;
-    }
-    return true;
-  }
-}
-
-extension UtilityExtension$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification
-    on Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification {
-  CopyWith$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification<
-    Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification
-  >
-  get copyWith =>
-      CopyWith$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification(
-        this,
-        (i) => i,
-      );
-}
-
-abstract class CopyWith$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification<
-  TRes
-> {
-  factory CopyWith$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification(
-    Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification
-    instance,
-    TRes Function(
-      Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification,
-    )
-    then,
-  ) = _CopyWithImpl$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification;
-
-  factory CopyWith$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification.stub(
-    TRes res,
-  ) = _CopyWithStubImpl$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification;
-
-  TRes call({String? $__typename});
-}
-
-class _CopyWithImpl$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification<
-  TRes
->
-    implements
-        CopyWith$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification<
-          TRes
-        > {
-  _CopyWithImpl$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification(
-    this._instance,
-    this._then,
-  );
-
-  final Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification
-  _instance;
-
-  final TRes Function(
-    Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification,
-  )
-  _then;
-
-  static const _undefined = <dynamic, dynamic>{};
-
-  TRes call({Object? $__typename = _undefined}) => _then(
-    Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification(
-      $__typename: $__typename == _undefined || $__typename == null
-          ? _instance.$__typename
-          : ($__typename as String),
-    ),
-  );
-}
-
-class _CopyWithStubImpl$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification<
-  TRes
->
-    implements
-        CopyWith$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification<
-          TRes
-        > {
-  _CopyWithStubImpl$Query$Notifications$Page$notifications$$FollowRequestAcceptedNotification(
     this._res,
   );
 
