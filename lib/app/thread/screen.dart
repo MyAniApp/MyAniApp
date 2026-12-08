@@ -64,6 +64,7 @@ class ThreadScreen extends HookConsumerWidget {
         var threadData = snapshot.parsedData?.thread;
 
         final view = CustomScrollView(
+          controller: scrollController,
           slivers: [
             SliverAppBar(
               pinned: true,

@@ -160,7 +160,7 @@ class MarkdownWidget extends StatelessWidget {
               ),
             );
           } else {
-            context.push(Routes.thread(int.parse(uri.pathSegments.last)));
+            context.push(Routes.thread(int.parse(uri.pathSegments[2])));
           }
           return;
         } else if (uri.pathSegments.first == 'activity') {

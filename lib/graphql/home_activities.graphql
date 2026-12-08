@@ -59,21 +59,3 @@ mutation ToggleLike($type: LikeableType, $id: Int) {
         }
     }
 }
-
-mutation SaveTextActivity($id: Int, $text: String) {
-    SaveTextActivity(id: $id, text: $text) {
-        id
-        userId
-        type
-        replyCount
-        text
-        isLocked
-        isSubscribed
-        isLiked
-        likeCount
-        createdAt
-        user {
-            ...UserFragment
-        }
-    }
-}

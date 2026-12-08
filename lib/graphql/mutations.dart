@@ -1,5 +1,6 @@
 import 'package:myaniapp/graphql/__gen/activity.graphql.dart';
-import 'package:myaniapp/graphql/__gen/home_activities.graphql.dart';
+import 'package:myaniapp/graphql/__gen/home_activities.graphql.dart'
+    hide Variables$Mutation$SaveTextActivity;
 import 'package:myaniapp/graphql/__gen/media.graphql.dart';
 import 'package:myaniapp/graphql/__gen/recommendations.graphql.dart';
 import 'package:myaniapp/graphql/__gen/schema.graphql.dart';
@@ -75,12 +76,29 @@ Future<GQLResponse> mutationSaveComment(
       .last;
 }
 
-Future<GQLResponse> mutationSaveTextActivity(String text) {
+Future<GQLResponse> mutationSaveTextActivity(String text, {int? id}) {
   return gqlClient
       .query(
         GQLRequest(
           saveTextActivityQuery,
-          variables: Variables$Mutation$SaveTextActivity(text: text).toJson(),
+          variables: Variables$Mutation$SaveTextActivity(
+            text: text,
+            id: id,
+          ).toJson(),
+        ),
+      )
+      .last;
+}
+
+Future<GQLResponse> mutationSaveMessageActivity(String text, {int? id}) {
+  return gqlClient
+      .query(
+        GQLRequest(
+          saveMessageActivityQuery,
+          variables: Variables$Mutation$SaveMessageActivity(
+            message: text,
+            id: id,
+          ).toJson(),
         ),
       )
       .last;

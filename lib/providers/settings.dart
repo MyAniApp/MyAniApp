@@ -11,6 +11,7 @@ class _Settings {
   final bool blurCovers;
   final bool showEmbedMediaCard;
   final Enum$MediaType defaultHomeList;
+  final bool hidePinned;
 
   _Settings({
     required this.token,
@@ -19,6 +20,7 @@ class _Settings {
     required this.blurCovers,
     required this.showEmbedMediaCard,
     required this.defaultHomeList,
+    required this.hidePinned,
   });
 }
 
@@ -45,6 +47,7 @@ class _SettingsNotifier extends Notifier<_Settings> {
             (sharedPrefs.getString("defaultHomeList") ??
                 Enum$MediaType.ANIME.name),
       ),
+      hidePinned: sharedPrefs.getBool("hidePinned") ?? false,
     );
   }
 
@@ -56,6 +59,7 @@ class _SettingsNotifier extends Notifier<_Settings> {
       blurCovers: state.blurCovers,
       showEmbedMediaCard: state.showEmbedMediaCard,
       defaultHomeList: state.defaultHomeList,
+      hidePinned: state.hidePinned,
     );
 
     ref.read(sharedPrefsProvider).setString("themeMode", themeMode.name);
@@ -71,6 +75,7 @@ class _SettingsNotifier extends Notifier<_Settings> {
       showEmbedMediaCard: state.showEmbedMediaCard,
       blurCovers: state.blurCovers,
       defaultHomeList: state.defaultHomeList,
+      hidePinned: state.hidePinned,
     );
 
     ref.read(sharedPrefsProvider).setInt("themeColor", color.toARGB32());
@@ -86,6 +91,7 @@ class _SettingsNotifier extends Notifier<_Settings> {
       showEmbedMediaCard: state.showEmbedMediaCard,
       primaryColor: state.primaryColor,
       defaultHomeList: state.defaultHomeList,
+      hidePinned: state.hidePinned,
     );
 
     ref.read(sharedPrefsProvider).setBool("blurCovers", blur);
@@ -101,6 +107,7 @@ class _SettingsNotifier extends Notifier<_Settings> {
       showEmbedMediaCard: setting,
       primaryColor: state.primaryColor,
       defaultHomeList: state.defaultHomeList,
+      hidePinned: state.hidePinned,
     );
 
     ref.read(sharedPrefsProvider).setBool("showEmbedMediaCard", setting);
@@ -117,6 +124,7 @@ class _SettingsNotifier extends Notifier<_Settings> {
         primaryColor: state.primaryColor,
         showEmbedMediaCard: state.showEmbedMediaCard,
         defaultHomeList: state.defaultHomeList,
+        hidePinned: state.hidePinned,
       );
     });
 
@@ -138,9 +146,26 @@ class _SettingsNotifier extends Notifier<_Settings> {
       showEmbedMediaCard: state.showEmbedMediaCard,
       primaryColor: state.primaryColor,
       defaultHomeList: setting,
+      hidePinned: state.hidePinned,
     );
 
     ref.read(sharedPrefsProvider).setString("defaultHomeList", setting.name);
+
+    ref.notifyListeners();
+  }
+
+  void updateHidePinned(bool setting) {
+    state = _Settings(
+      token: state.token,
+      themeMode: state.themeMode,
+      blurCovers: state.blurCovers,
+      showEmbedMediaCard: state.showEmbedMediaCard,
+      primaryColor: state.primaryColor,
+      defaultHomeList: state.defaultHomeList,
+      hidePinned: setting,
+    );
+
+    ref.read(sharedPrefsProvider).setBool("hidePinned", setting);
 
     ref.notifyListeners();
   }

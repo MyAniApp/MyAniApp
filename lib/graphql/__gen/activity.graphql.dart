@@ -3356,6 +3356,503 @@ class _CopyWithStubImpl$Mutation$SaveActivityReply$SaveActivityReply$user$avatar
   call({String? large, String? $__typename}) => _res;
 }
 
+class Variables$Mutation$SaveTextActivity {
+  factory Variables$Mutation$SaveTextActivity({int? id, String? text}) =>
+      Variables$Mutation$SaveTextActivity._({
+        if (id != null) r'id': id,
+        if (text != null) r'text': text,
+      });
+
+  Variables$Mutation$SaveTextActivity._(this._$data);
+
+  factory Variables$Mutation$SaveTextActivity.fromJson(
+    Map<String, dynamic> data,
+  ) {
+    final result$data = <String, dynamic>{};
+    if (data.containsKey('id')) {
+      final l$id = data['id'];
+      result$data['id'] = (l$id as int?);
+    }
+    if (data.containsKey('text')) {
+      final l$text = data['text'];
+      result$data['text'] = (l$text as String?);
+    }
+    return Variables$Mutation$SaveTextActivity._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  int? get id => (_$data['id'] as int?);
+
+  String? get text => (_$data['text'] as String?);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    if (_$data.containsKey('id')) {
+      final l$id = id;
+      result$data['id'] = l$id;
+    }
+    if (_$data.containsKey('text')) {
+      final l$text = text;
+      result$data['text'] = l$text;
+    }
+    return result$data;
+  }
+
+  CopyWith$Variables$Mutation$SaveTextActivity<
+    Variables$Mutation$SaveTextActivity
+  >
+  get copyWith => CopyWith$Variables$Mutation$SaveTextActivity(this, (i) => i);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$SaveTextActivity ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (_$data.containsKey('id') != other._$data.containsKey('id')) {
+      return false;
+    }
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$text = text;
+    final lOther$text = other.text;
+    if (_$data.containsKey('text') != other._$data.containsKey('text')) {
+      return false;
+    }
+    if (l$text != lOther$text) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$text = text;
+    return Object.hashAll([
+      _$data.containsKey('id') ? l$id : const {},
+      _$data.containsKey('text') ? l$text : const {},
+    ]);
+  }
+}
+
+abstract class CopyWith$Variables$Mutation$SaveTextActivity<TRes> {
+  factory CopyWith$Variables$Mutation$SaveTextActivity(
+    Variables$Mutation$SaveTextActivity instance,
+    TRes Function(Variables$Mutation$SaveTextActivity) then,
+  ) = _CopyWithImpl$Variables$Mutation$SaveTextActivity;
+
+  factory CopyWith$Variables$Mutation$SaveTextActivity.stub(TRes res) =
+      _CopyWithStubImpl$Variables$Mutation$SaveTextActivity;
+
+  TRes call({int? id, String? text});
+}
+
+class _CopyWithImpl$Variables$Mutation$SaveTextActivity<TRes>
+    implements CopyWith$Variables$Mutation$SaveTextActivity<TRes> {
+  _CopyWithImpl$Variables$Mutation$SaveTextActivity(this._instance, this._then);
+
+  final Variables$Mutation$SaveTextActivity _instance;
+
+  final TRes Function(Variables$Mutation$SaveTextActivity) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({Object? id = _undefined, Object? text = _undefined}) => _then(
+    Variables$Mutation$SaveTextActivity._({
+      ..._instance._$data,
+      if (id != _undefined) 'id': (id as int?),
+      if (text != _undefined) 'text': (text as String?),
+    }),
+  );
+}
+
+class _CopyWithStubImpl$Variables$Mutation$SaveTextActivity<TRes>
+    implements CopyWith$Variables$Mutation$SaveTextActivity<TRes> {
+  _CopyWithStubImpl$Variables$Mutation$SaveTextActivity(this._res);
+
+  TRes _res;
+
+  call({int? id, String? text}) => _res;
+}
+
+class Mutation$SaveTextActivity {
+  Mutation$SaveTextActivity({
+    this.SaveTextActivity,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$SaveTextActivity.fromJson(Map<String, dynamic> json) {
+    final l$SaveTextActivity = json['SaveTextActivity'];
+    final l$$__typename = json['__typename'];
+    return Mutation$SaveTextActivity(
+      SaveTextActivity: l$SaveTextActivity == null
+          ? null
+          : Mutation$SaveTextActivity$SaveTextActivity.fromJson(
+              (l$SaveTextActivity as Map<String, dynamic>),
+            ),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Mutation$SaveTextActivity$SaveTextActivity? SaveTextActivity;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$SaveTextActivity = SaveTextActivity;
+    _resultData['SaveTextActivity'] = l$SaveTextActivity?.toJson();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$SaveTextActivity = SaveTextActivity;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$SaveTextActivity, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$SaveTextActivity ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$SaveTextActivity = SaveTextActivity;
+    final lOther$SaveTextActivity = other.SaveTextActivity;
+    if (l$SaveTextActivity != lOther$SaveTextActivity) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Mutation$SaveTextActivity
+    on Mutation$SaveTextActivity {
+  CopyWith$Mutation$SaveTextActivity<Mutation$SaveTextActivity> get copyWith =>
+      CopyWith$Mutation$SaveTextActivity(this, (i) => i);
+}
+
+abstract class CopyWith$Mutation$SaveTextActivity<TRes> {
+  factory CopyWith$Mutation$SaveTextActivity(
+    Mutation$SaveTextActivity instance,
+    TRes Function(Mutation$SaveTextActivity) then,
+  ) = _CopyWithImpl$Mutation$SaveTextActivity;
+
+  factory CopyWith$Mutation$SaveTextActivity.stub(TRes res) =
+      _CopyWithStubImpl$Mutation$SaveTextActivity;
+
+  TRes call({
+    Mutation$SaveTextActivity$SaveTextActivity? SaveTextActivity,
+    String? $__typename,
+  });
+  CopyWith$Mutation$SaveTextActivity$SaveTextActivity<TRes>
+  get SaveTextActivity;
+}
+
+class _CopyWithImpl$Mutation$SaveTextActivity<TRes>
+    implements CopyWith$Mutation$SaveTextActivity<TRes> {
+  _CopyWithImpl$Mutation$SaveTextActivity(this._instance, this._then);
+
+  final Mutation$SaveTextActivity _instance;
+
+  final TRes Function(Mutation$SaveTextActivity) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? SaveTextActivity = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Mutation$SaveTextActivity(
+      SaveTextActivity: SaveTextActivity == _undefined
+          ? _instance.SaveTextActivity
+          : (SaveTextActivity as Mutation$SaveTextActivity$SaveTextActivity?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+
+  CopyWith$Mutation$SaveTextActivity$SaveTextActivity<TRes>
+  get SaveTextActivity {
+    final local$SaveTextActivity = _instance.SaveTextActivity;
+    return local$SaveTextActivity == null
+        ? CopyWith$Mutation$SaveTextActivity$SaveTextActivity.stub(
+            _then(_instance),
+          )
+        : CopyWith$Mutation$SaveTextActivity$SaveTextActivity(
+            local$SaveTextActivity,
+            (e) => call(SaveTextActivity: e),
+          );
+  }
+}
+
+class _CopyWithStubImpl$Mutation$SaveTextActivity<TRes>
+    implements CopyWith$Mutation$SaveTextActivity<TRes> {
+  _CopyWithStubImpl$Mutation$SaveTextActivity(this._res);
+
+  TRes _res;
+
+  call({
+    Mutation$SaveTextActivity$SaveTextActivity? SaveTextActivity,
+    String? $__typename,
+  }) => _res;
+
+  CopyWith$Mutation$SaveTextActivity$SaveTextActivity<TRes>
+  get SaveTextActivity =>
+      CopyWith$Mutation$SaveTextActivity$SaveTextActivity.stub(_res);
+}
+
+const documentNodeMutationSaveTextActivity = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'SaveTextActivity'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'id')),
+          type: NamedTypeNode(name: NameNode(value: 'Int'), isNonNull: false),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'text')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'String'),
+            isNonNull: false,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'SaveTextActivity'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'id'),
+                value: VariableNode(name: NameNode(value: 'id')),
+              ),
+              ArgumentNode(
+                name: NameNode(value: 'text'),
+                value: VariableNode(name: NameNode(value: 'text')),
+              ),
+            ],
+            directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'id'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'userId'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'text'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+
+class Mutation$SaveTextActivity$SaveTextActivity {
+  Mutation$SaveTextActivity$SaveTextActivity({
+    required this.id,
+    this.userId,
+    this.text,
+    this.$__typename = 'TextActivity',
+  });
+
+  factory Mutation$SaveTextActivity$SaveTextActivity.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$userId = json['userId'];
+    final l$text = json['text'];
+    final l$$__typename = json['__typename'];
+    return Mutation$SaveTextActivity$SaveTextActivity(
+      id: (l$id as int),
+      userId: (l$userId as int?),
+      text: (l$text as String?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final int id;
+
+  final int? userId;
+
+  final String? text;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$userId = userId;
+    _resultData['userId'] = l$userId;
+    final l$text = text;
+    _resultData['text'] = l$text;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$userId = userId;
+    final l$text = text;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$userId, l$text, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$SaveTextActivity$SaveTextActivity ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$userId = userId;
+    final lOther$userId = other.userId;
+    if (l$userId != lOther$userId) {
+      return false;
+    }
+    final l$text = text;
+    final lOther$text = other.text;
+    if (l$text != lOther$text) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Mutation$SaveTextActivity$SaveTextActivity
+    on Mutation$SaveTextActivity$SaveTextActivity {
+  CopyWith$Mutation$SaveTextActivity$SaveTextActivity<
+    Mutation$SaveTextActivity$SaveTextActivity
+  >
+  get copyWith =>
+      CopyWith$Mutation$SaveTextActivity$SaveTextActivity(this, (i) => i);
+}
+
+abstract class CopyWith$Mutation$SaveTextActivity$SaveTextActivity<TRes> {
+  factory CopyWith$Mutation$SaveTextActivity$SaveTextActivity(
+    Mutation$SaveTextActivity$SaveTextActivity instance,
+    TRes Function(Mutation$SaveTextActivity$SaveTextActivity) then,
+  ) = _CopyWithImpl$Mutation$SaveTextActivity$SaveTextActivity;
+
+  factory CopyWith$Mutation$SaveTextActivity$SaveTextActivity.stub(TRes res) =
+      _CopyWithStubImpl$Mutation$SaveTextActivity$SaveTextActivity;
+
+  TRes call({int? id, int? userId, String? text, String? $__typename});
+}
+
+class _CopyWithImpl$Mutation$SaveTextActivity$SaveTextActivity<TRes>
+    implements CopyWith$Mutation$SaveTextActivity$SaveTextActivity<TRes> {
+  _CopyWithImpl$Mutation$SaveTextActivity$SaveTextActivity(
+    this._instance,
+    this._then,
+  );
+
+  final Mutation$SaveTextActivity$SaveTextActivity _instance;
+
+  final TRes Function(Mutation$SaveTextActivity$SaveTextActivity) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? userId = _undefined,
+    Object? text = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Mutation$SaveTextActivity$SaveTextActivity(
+      id: id == _undefined || id == null ? _instance.id : (id as int),
+      userId: userId == _undefined ? _instance.userId : (userId as int?),
+      text: text == _undefined ? _instance.text : (text as String?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Mutation$SaveTextActivity$SaveTextActivity<TRes>
+    implements CopyWith$Mutation$SaveTextActivity$SaveTextActivity<TRes> {
+  _CopyWithStubImpl$Mutation$SaveTextActivity$SaveTextActivity(this._res);
+
+  TRes _res;
+
+  call({int? id, int? userId, String? text, String? $__typename}) => _res;
+}
+
 class Variables$Mutation$SaveMessageActivity {
   factory Variables$Mutation$SaveMessageActivity({
     int? id,
@@ -3553,14 +4050,14 @@ class Mutation$SaveMessageActivity {
     return Mutation$SaveMessageActivity(
       SaveMessageActivity: l$SaveMessageActivity == null
           ? null
-          : Fragment$MessageActivity.fromJson(
+          : Mutation$SaveMessageActivity$SaveMessageActivity.fromJson(
               (l$SaveMessageActivity as Map<String, dynamic>),
             ),
       $__typename: (l$$__typename as String),
     );
   }
 
-  final Fragment$MessageActivity? SaveMessageActivity;
+  final Mutation$SaveMessageActivity$SaveMessageActivity? SaveMessageActivity;
 
   final String $__typename;
 
@@ -3619,10 +4116,11 @@ abstract class CopyWith$Mutation$SaveMessageActivity<TRes> {
       _CopyWithStubImpl$Mutation$SaveMessageActivity;
 
   TRes call({
-    Fragment$MessageActivity? SaveMessageActivity,
+    Mutation$SaveMessageActivity$SaveMessageActivity? SaveMessageActivity,
     String? $__typename,
   });
-  CopyWith$Fragment$MessageActivity<TRes> get SaveMessageActivity;
+  CopyWith$Mutation$SaveMessageActivity$SaveMessageActivity<TRes>
+  get SaveMessageActivity;
 }
 
 class _CopyWithImpl$Mutation$SaveMessageActivity<TRes>
@@ -3642,18 +4140,22 @@ class _CopyWithImpl$Mutation$SaveMessageActivity<TRes>
     Mutation$SaveMessageActivity(
       SaveMessageActivity: SaveMessageActivity == _undefined
           ? _instance.SaveMessageActivity
-          : (SaveMessageActivity as Fragment$MessageActivity?),
+          : (SaveMessageActivity
+                as Mutation$SaveMessageActivity$SaveMessageActivity?),
       $__typename: $__typename == _undefined || $__typename == null
           ? _instance.$__typename
           : ($__typename as String),
     ),
   );
 
-  CopyWith$Fragment$MessageActivity<TRes> get SaveMessageActivity {
+  CopyWith$Mutation$SaveMessageActivity$SaveMessageActivity<TRes>
+  get SaveMessageActivity {
     final local$SaveMessageActivity = _instance.SaveMessageActivity;
     return local$SaveMessageActivity == null
-        ? CopyWith$Fragment$MessageActivity.stub(_then(_instance))
-        : CopyWith$Fragment$MessageActivity(
+        ? CopyWith$Mutation$SaveMessageActivity$SaveMessageActivity.stub(
+            _then(_instance),
+          )
+        : CopyWith$Mutation$SaveMessageActivity$SaveMessageActivity(
             local$SaveMessageActivity,
             (e) => call(SaveMessageActivity: e),
           );
@@ -3666,11 +4168,14 @@ class _CopyWithStubImpl$Mutation$SaveMessageActivity<TRes>
 
   TRes _res;
 
-  call({Fragment$MessageActivity? SaveMessageActivity, String? $__typename}) =>
-      _res;
+  call({
+    Mutation$SaveMessageActivity$SaveMessageActivity? SaveMessageActivity,
+    String? $__typename,
+  }) => _res;
 
-  CopyWith$Fragment$MessageActivity<TRes> get SaveMessageActivity =>
-      CopyWith$Fragment$MessageActivity.stub(_res);
+  CopyWith$Mutation$SaveMessageActivity$SaveMessageActivity<TRes>
+  get SaveMessageActivity =>
+      CopyWith$Mutation$SaveMessageActivity$SaveMessageActivity.stub(_res);
 }
 
 const documentNodeMutationSaveMessageActivity = DocumentNode(
@@ -3737,9 +4242,19 @@ const documentNodeMutationSaveMessageActivity = DocumentNode(
             directives: [],
             selectionSet: SelectionSetNode(
               selections: [
-                FragmentSpreadNode(
-                  name: NameNode(value: 'MessageActivity'),
+                FieldNode(
+                  name: NameNode(value: 'id'),
+                  alias: null,
+                  arguments: [],
                   directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: 'message'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
                 ),
                 FieldNode(
                   name: NameNode(value: '__typename'),
@@ -3761,10 +4276,140 @@ const documentNodeMutationSaveMessageActivity = DocumentNode(
         ],
       ),
     ),
-    fragmentDefinitionMessageActivity,
-    fragmentDefinitionUserFragment,
   ],
 );
+
+class Mutation$SaveMessageActivity$SaveMessageActivity {
+  Mutation$SaveMessageActivity$SaveMessageActivity({
+    required this.id,
+    this.message,
+    this.$__typename = 'MessageActivity',
+  });
+
+  factory Mutation$SaveMessageActivity$SaveMessageActivity.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$id = json['id'];
+    final l$message = json['message'];
+    final l$$__typename = json['__typename'];
+    return Mutation$SaveMessageActivity$SaveMessageActivity(
+      id: (l$id as int),
+      message: (l$message as String?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final int id;
+
+  final String? message;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$id = id;
+    _resultData['id'] = l$id;
+    final l$message = message;
+    _resultData['message'] = l$message;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$id = id;
+    final l$message = message;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$id, l$message, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$SaveMessageActivity$SaveMessageActivity ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$id = id;
+    final lOther$id = other.id;
+    if (l$id != lOther$id) {
+      return false;
+    }
+    final l$message = message;
+    final lOther$message = other.message;
+    if (l$message != lOther$message) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Mutation$SaveMessageActivity$SaveMessageActivity
+    on Mutation$SaveMessageActivity$SaveMessageActivity {
+  CopyWith$Mutation$SaveMessageActivity$SaveMessageActivity<
+    Mutation$SaveMessageActivity$SaveMessageActivity
+  >
+  get copyWith =>
+      CopyWith$Mutation$SaveMessageActivity$SaveMessageActivity(this, (i) => i);
+}
+
+abstract class CopyWith$Mutation$SaveMessageActivity$SaveMessageActivity<TRes> {
+  factory CopyWith$Mutation$SaveMessageActivity$SaveMessageActivity(
+    Mutation$SaveMessageActivity$SaveMessageActivity instance,
+    TRes Function(Mutation$SaveMessageActivity$SaveMessageActivity) then,
+  ) = _CopyWithImpl$Mutation$SaveMessageActivity$SaveMessageActivity;
+
+  factory CopyWith$Mutation$SaveMessageActivity$SaveMessageActivity.stub(
+    TRes res,
+  ) = _CopyWithStubImpl$Mutation$SaveMessageActivity$SaveMessageActivity;
+
+  TRes call({int? id, String? message, String? $__typename});
+}
+
+class _CopyWithImpl$Mutation$SaveMessageActivity$SaveMessageActivity<TRes>
+    implements CopyWith$Mutation$SaveMessageActivity$SaveMessageActivity<TRes> {
+  _CopyWithImpl$Mutation$SaveMessageActivity$SaveMessageActivity(
+    this._instance,
+    this._then,
+  );
+
+  final Mutation$SaveMessageActivity$SaveMessageActivity _instance;
+
+  final TRes Function(Mutation$SaveMessageActivity$SaveMessageActivity) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? id = _undefined,
+    Object? message = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Mutation$SaveMessageActivity$SaveMessageActivity(
+      id: id == _undefined || id == null ? _instance.id : (id as int),
+      message: message == _undefined ? _instance.message : (message as String?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+}
+
+class _CopyWithStubImpl$Mutation$SaveMessageActivity$SaveMessageActivity<TRes>
+    implements CopyWith$Mutation$SaveMessageActivity$SaveMessageActivity<TRes> {
+  _CopyWithStubImpl$Mutation$SaveMessageActivity$SaveMessageActivity(this._res);
+
+  TRes _res;
+
+  call({int? id, String? message, String? $__typename}) => _res;
+}
 
 class Variables$Mutation$ToggleActivitySubscription {
   factory Variables$Mutation$ToggleActivitySubscription({

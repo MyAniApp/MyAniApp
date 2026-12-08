@@ -3784,81 +3784,11 @@ const documentNodeMutationSaveTextActivity = DocumentNode(
                   selectionSet: null,
                 ),
                 FieldNode(
-                  name: NameNode(value: 'type'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
-                ),
-                FieldNode(
-                  name: NameNode(value: 'replyCount'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
-                ),
-                FieldNode(
                   name: NameNode(value: 'text'),
                   alias: null,
                   arguments: [],
                   directives: [],
                   selectionSet: null,
-                ),
-                FieldNode(
-                  name: NameNode(value: 'isLocked'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
-                ),
-                FieldNode(
-                  name: NameNode(value: 'isSubscribed'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
-                ),
-                FieldNode(
-                  name: NameNode(value: 'isLiked'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
-                ),
-                FieldNode(
-                  name: NameNode(value: 'likeCount'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
-                ),
-                FieldNode(
-                  name: NameNode(value: 'createdAt'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: null,
-                ),
-                FieldNode(
-                  name: NameNode(value: 'user'),
-                  alias: null,
-                  arguments: [],
-                  directives: [],
-                  selectionSet: SelectionSetNode(
-                    selections: [
-                      FragmentSpreadNode(
-                        name: NameNode(value: 'UserFragment'),
-                        directives: [],
-                      ),
-                      FieldNode(
-                        name: NameNode(value: '__typename'),
-                        alias: null,
-                        arguments: [],
-                        directives: [],
-                        selectionSet: null,
-                      ),
-                    ],
-                  ),
                 ),
                 FieldNode(
                   name: NameNode(value: '__typename'),
@@ -3880,7 +3810,6 @@ const documentNodeMutationSaveTextActivity = DocumentNode(
         ],
       ),
     ),
-    fragmentDefinitionUserFragment,
   ],
 );
 
@@ -3888,15 +3817,7 @@ class Mutation$SaveTextActivity$SaveTextActivity {
   Mutation$SaveTextActivity$SaveTextActivity({
     required this.id,
     this.userId,
-    this.type,
-    required this.replyCount,
     this.text,
-    this.isLocked,
-    this.isSubscribed,
-    this.isLiked,
-    required this.likeCount,
-    required this.createdAt,
-    this.user,
     this.$__typename = 'TextActivity',
   });
 
@@ -3905,32 +3826,12 @@ class Mutation$SaveTextActivity$SaveTextActivity {
   ) {
     final l$id = json['id'];
     final l$userId = json['userId'];
-    final l$type = json['type'];
-    final l$replyCount = json['replyCount'];
     final l$text = json['text'];
-    final l$isLocked = json['isLocked'];
-    final l$isSubscribed = json['isSubscribed'];
-    final l$isLiked = json['isLiked'];
-    final l$likeCount = json['likeCount'];
-    final l$createdAt = json['createdAt'];
-    final l$user = json['user'];
     final l$$__typename = json['__typename'];
     return Mutation$SaveTextActivity$SaveTextActivity(
       id: (l$id as int),
       userId: (l$userId as int?),
-      type: l$type == null
-          ? null
-          : fromJson$Enum$ActivityType((l$type as String)),
-      replyCount: (l$replyCount as int),
       text: (l$text as String?),
-      isLocked: (l$isLocked as bool?),
-      isSubscribed: (l$isSubscribed as bool?),
-      isLiked: (l$isLiked as bool?),
-      likeCount: (l$likeCount as int),
-      createdAt: (l$createdAt as int),
-      user: l$user == null
-          ? null
-          : Fragment$UserFragment.fromJson((l$user as Map<String, dynamic>)),
       $__typename: (l$$__typename as String),
     );
   }
@@ -3939,23 +3840,7 @@ class Mutation$SaveTextActivity$SaveTextActivity {
 
   final int? userId;
 
-  final Enum$ActivityType? type;
-
-  final int replyCount;
-
   final String? text;
-
-  final bool? isLocked;
-
-  final bool? isSubscribed;
-
-  final bool? isLiked;
-
-  final int likeCount;
-
-  final int createdAt;
-
-  final Fragment$UserFragment? user;
 
   final String $__typename;
 
@@ -3965,26 +3850,8 @@ class Mutation$SaveTextActivity$SaveTextActivity {
     _resultData['id'] = l$id;
     final l$userId = userId;
     _resultData['userId'] = l$userId;
-    final l$type = type;
-    _resultData['type'] = l$type == null
-        ? null
-        : toJson$Enum$ActivityType(l$type);
-    final l$replyCount = replyCount;
-    _resultData['replyCount'] = l$replyCount;
     final l$text = text;
     _resultData['text'] = l$text;
-    final l$isLocked = isLocked;
-    _resultData['isLocked'] = l$isLocked;
-    final l$isSubscribed = isSubscribed;
-    _resultData['isSubscribed'] = l$isSubscribed;
-    final l$isLiked = isLiked;
-    _resultData['isLiked'] = l$isLiked;
-    final l$likeCount = likeCount;
-    _resultData['likeCount'] = l$likeCount;
-    final l$createdAt = createdAt;
-    _resultData['createdAt'] = l$createdAt;
-    final l$user = user;
-    _resultData['user'] = l$user?.toJson();
     final l$$__typename = $__typename;
     _resultData['__typename'] = l$$__typename;
     return _resultData;
@@ -3994,30 +3861,9 @@ class Mutation$SaveTextActivity$SaveTextActivity {
   int get hashCode {
     final l$id = id;
     final l$userId = userId;
-    final l$type = type;
-    final l$replyCount = replyCount;
     final l$text = text;
-    final l$isLocked = isLocked;
-    final l$isSubscribed = isSubscribed;
-    final l$isLiked = isLiked;
-    final l$likeCount = likeCount;
-    final l$createdAt = createdAt;
-    final l$user = user;
     final l$$__typename = $__typename;
-    return Object.hashAll([
-      l$id,
-      l$userId,
-      l$type,
-      l$replyCount,
-      l$text,
-      l$isLocked,
-      l$isSubscribed,
-      l$isLiked,
-      l$likeCount,
-      l$createdAt,
-      l$user,
-      l$$__typename,
-    ]);
+    return Object.hashAll([l$id, l$userId, l$text, l$$__typename]);
   }
 
   @override
@@ -4039,49 +3885,9 @@ class Mutation$SaveTextActivity$SaveTextActivity {
     if (l$userId != lOther$userId) {
       return false;
     }
-    final l$type = type;
-    final lOther$type = other.type;
-    if (l$type != lOther$type) {
-      return false;
-    }
-    final l$replyCount = replyCount;
-    final lOther$replyCount = other.replyCount;
-    if (l$replyCount != lOther$replyCount) {
-      return false;
-    }
     final l$text = text;
     final lOther$text = other.text;
     if (l$text != lOther$text) {
-      return false;
-    }
-    final l$isLocked = isLocked;
-    final lOther$isLocked = other.isLocked;
-    if (l$isLocked != lOther$isLocked) {
-      return false;
-    }
-    final l$isSubscribed = isSubscribed;
-    final lOther$isSubscribed = other.isSubscribed;
-    if (l$isSubscribed != lOther$isSubscribed) {
-      return false;
-    }
-    final l$isLiked = isLiked;
-    final lOther$isLiked = other.isLiked;
-    if (l$isLiked != lOther$isLiked) {
-      return false;
-    }
-    final l$likeCount = likeCount;
-    final lOther$likeCount = other.likeCount;
-    if (l$likeCount != lOther$likeCount) {
-      return false;
-    }
-    final l$createdAt = createdAt;
-    final lOther$createdAt = other.createdAt;
-    if (l$createdAt != lOther$createdAt) {
-      return false;
-    }
-    final l$user = user;
-    final lOther$user = other.user;
-    if (l$user != lOther$user) {
       return false;
     }
     final l$$__typename = $__typename;
@@ -4111,21 +3917,7 @@ abstract class CopyWith$Mutation$SaveTextActivity$SaveTextActivity<TRes> {
   factory CopyWith$Mutation$SaveTextActivity$SaveTextActivity.stub(TRes res) =
       _CopyWithStubImpl$Mutation$SaveTextActivity$SaveTextActivity;
 
-  TRes call({
-    int? id,
-    int? userId,
-    Enum$ActivityType? type,
-    int? replyCount,
-    String? text,
-    bool? isLocked,
-    bool? isSubscribed,
-    bool? isLiked,
-    int? likeCount,
-    int? createdAt,
-    Fragment$UserFragment? user,
-    String? $__typename,
-  });
-  CopyWith$Fragment$UserFragment<TRes> get user;
+  TRes call({int? id, int? userId, String? text, String? $__typename});
 }
 
 class _CopyWithImpl$Mutation$SaveTextActivity$SaveTextActivity<TRes>
@@ -4144,53 +3936,18 @@ class _CopyWithImpl$Mutation$SaveTextActivity$SaveTextActivity<TRes>
   TRes call({
     Object? id = _undefined,
     Object? userId = _undefined,
-    Object? type = _undefined,
-    Object? replyCount = _undefined,
     Object? text = _undefined,
-    Object? isLocked = _undefined,
-    Object? isSubscribed = _undefined,
-    Object? isLiked = _undefined,
-    Object? likeCount = _undefined,
-    Object? createdAt = _undefined,
-    Object? user = _undefined,
     Object? $__typename = _undefined,
   }) => _then(
     Mutation$SaveTextActivity$SaveTextActivity(
       id: id == _undefined || id == null ? _instance.id : (id as int),
       userId: userId == _undefined ? _instance.userId : (userId as int?),
-      type: type == _undefined ? _instance.type : (type as Enum$ActivityType?),
-      replyCount: replyCount == _undefined || replyCount == null
-          ? _instance.replyCount
-          : (replyCount as int),
       text: text == _undefined ? _instance.text : (text as String?),
-      isLocked: isLocked == _undefined
-          ? _instance.isLocked
-          : (isLocked as bool?),
-      isSubscribed: isSubscribed == _undefined
-          ? _instance.isSubscribed
-          : (isSubscribed as bool?),
-      isLiked: isLiked == _undefined ? _instance.isLiked : (isLiked as bool?),
-      likeCount: likeCount == _undefined || likeCount == null
-          ? _instance.likeCount
-          : (likeCount as int),
-      createdAt: createdAt == _undefined || createdAt == null
-          ? _instance.createdAt
-          : (createdAt as int),
-      user: user == _undefined
-          ? _instance.user
-          : (user as Fragment$UserFragment?),
       $__typename: $__typename == _undefined || $__typename == null
           ? _instance.$__typename
           : ($__typename as String),
     ),
   );
-
-  CopyWith$Fragment$UserFragment<TRes> get user {
-    final local$user = _instance.user;
-    return local$user == null
-        ? CopyWith$Fragment$UserFragment.stub(_then(_instance))
-        : CopyWith$Fragment$UserFragment(local$user, (e) => call(user: e));
-  }
 }
 
 class _CopyWithStubImpl$Mutation$SaveTextActivity$SaveTextActivity<TRes>
@@ -4199,21 +3956,5 @@ class _CopyWithStubImpl$Mutation$SaveTextActivity$SaveTextActivity<TRes>
 
   TRes _res;
 
-  call({
-    int? id,
-    int? userId,
-    Enum$ActivityType? type,
-    int? replyCount,
-    String? text,
-    bool? isLocked,
-    bool? isSubscribed,
-    bool? isLiked,
-    int? likeCount,
-    int? createdAt,
-    Fragment$UserFragment? user,
-    String? $__typename,
-  }) => _res;
-
-  CopyWith$Fragment$UserFragment<TRes> get user =>
-      CopyWith$Fragment$UserFragment.stub(_res);
+  call({int? id, int? userId, String? text, String? $__typename}) => _res;
 }

@@ -8,6 +8,7 @@ import 'package:myaniapp/common/comment.dart';
 import 'package:myaniapp/common/dialogs/confirmation.dart';
 import 'package:myaniapp/common/html_render.dart';
 import 'package:myaniapp/common/ink_well_image.dart';
+import 'package:myaniapp/common/markdown_editor.dart';
 import 'package:myaniapp/common/media_cards/grid_card.dart';
 import 'package:myaniapp/common/media_cards/sheet.dart';
 import 'package:myaniapp/common/markdown/markdown.dart';
@@ -17,6 +18,7 @@ import 'package:myaniapp/graphql/__gen/activity.graphql.dart';
 import 'package:myaniapp/graphql/__gen/fragments/list_activity.graphql.dart';
 import 'package:myaniapp/graphql/__gen/fragments/message_activity.graphql.dart';
 import 'package:myaniapp/graphql/__gen/fragments/text_activity.graphql.dart';
+import 'package:myaniapp/graphql/__gen/schema.graphql.dart';
 import 'package:myaniapp/graphql/mutations.dart';
 import 'package:myaniapp/graphql/queries.dart';
 import 'package:myaniapp/main.dart';
@@ -58,6 +60,12 @@ class ActivityCard extends StatelessWidget {
             refetch: refetch,
             replyCount: activity.replyCount,
             userId: activity.userId,
+            type: activity.type,
+            text: activity is Fragment$TextActivity
+                ? activity.text
+                : activity is Fragment$MessageActivity
+                ? activity.message
+                : null,
           )
         : null;
 
@@ -208,6 +216,8 @@ class _ActivityCardFooter extends ConsumerWidget {
     required this.id,
     required this.userId,
     this.refetch,
+    required this.type,
+    this.text,
   });
 
   final int replyCount;
@@ -217,11 +227,121 @@ class _ActivityCardFooter extends ConsumerWidget {
   final bool isLocked;
   final int id;
   final int userId;
+  final Enum$ActivityType type;
   final QueryRefetch? refetch;
+  final String? text;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     var thisUserId = ref.read(userProvider.select((value) => value.value?.id));
+
+    return ResponsiveActionBar(
+      actions: [
+        ActionItem(
+          label: likeCount.abbreviate(),
+          menuLabel: "${likeCount.abbreviate()} likes",
+          icon: isLiked ? Icons.favorite : Icons.favorite_border,
+          onPressed: requiredLogin(
+            ref,
+            "like an activity",
+            () => mutationToggleLike(
+              .ACTIVITY,
+              id,
+            ).then((_) => refetch?.call(FetchPolicy.cacheOnly)),
+          ),
+          style: ButtonStyle(
+            foregroundColor: WidgetStatePropertyAll(
+              isLiked ? Colors.red : context.theme.colorScheme.onSurface,
+            ),
+          ),
+          onLongPress: () => showModalBottomSheet(
+            context: context,
+            builder: (context) => LikesSheet(id: id!, type: .ACTIVITY),
+          ),
+        ),
+        if (!isLocked)
+          ActionItem(
+            menuLabel: "${replyCount.abbreviate()} replies",
+            label: replyCount.abbreviate(),
+            style: ButtonStyle(
+              foregroundColor: WidgetStatePropertyAll(
+                context.theme.colorScheme.onSurface,
+              ),
+            ),
+            icon: Icons.mode_comment_outlined,
+            onPressed: () {},
+          ),
+        ActionItem(
+          menuLabel: isSubscribed == true ? "Unsubscribe" : "Subscribe",
+          icon: isSubscribed == true
+              ? Icons.notifications_active
+              : Icons.notifications_none,
+          onPressed: () => mutationToggleSubscription(
+            .activity,
+            id,
+            !isSubscribed,
+          ).then((_) => refetch?.call(.cacheOnly)),
+          style: ButtonStyle(
+            foregroundColor: WidgetStatePropertyAll(
+              isSubscribed == true
+                  ? Colors.yellow
+                  : context.theme.colorScheme.onSurface,
+            ),
+          ),
+        ),
+        if (thisUserId == userId) ...[
+          if (type == .TEXT || type == .MESSAGE)
+            ActionItem(
+              menuLabel: "Edit",
+              icon: Icons.edit,
+              onPressed: () => MarkdownEditor.show(
+                context,
+                text: text,
+                // onSave: (text) {},
+                onSave: (text) => type == .TEXT
+                    ? mutationSaveTextActivity(
+                        text,
+                        id: id,
+                      ).then((_) => refetch?.call(.cacheOnly))
+                    : type == .MESSAGE
+                    ? mutationSaveMessageActivity(
+                        text,
+                        id: id,
+                      ).then((_) => refetch?.call(.cacheOnly))
+                    : null,
+                hint: "Edit post",
+              ),
+            ),
+          ActionItem(
+            menuLabel: "Delete activity",
+            icon: Icons.delete,
+            style: ButtonStyle(
+              foregroundColor: WidgetStatePropertyAll(Colors.red),
+            ),
+            onPressed: requiredLogin(
+              ref,
+              "delete an activity",
+              () => ConfirmationDialog.show(
+                context,
+                "activity",
+                delete: true,
+                () => gqlClient
+                    .query(
+                      GQLRequest(
+                        deleteActivityQuery,
+                        variables: Variables$Mutation$DeleteActivity(
+                          id: id,
+                        ).toJson(),
+                      ),
+                    )
+                    .last
+                    .then((_) => refetch?.call()),
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
 
     return Row(
       spacing: 5,
@@ -289,6 +409,103 @@ class _ActivityCardFooter extends ConsumerWidget {
             icon: const Icon(Icons.delete, color: Colors.red),
           ),
       ],
+    );
+  }
+}
+
+class ActionItem {
+  final String? label;
+  final String menuLabel;
+  final IconData icon;
+  final VoidCallback onPressed;
+  final VoidCallback? onLongPress;
+  final ButtonStyle? style;
+
+  const ActionItem({
+    this.label,
+    required this.icon,
+    required this.onPressed,
+    this.onLongPress,
+    this.style,
+    required this.menuLabel,
+  });
+}
+
+class ResponsiveActionBar extends StatelessWidget {
+  final List<ActionItem> actions;
+  final double itemWidth; // Estimated width per inline button
+  final double overflowButtonWidth;
+
+  const ResponsiveActionBar({
+    super.key,
+    required this.actions,
+    this.itemWidth = 80,
+    this.overflowButtonWidth = 48.0,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final maxWidth = constraints.maxWidth;
+
+        // Check if all actions fit without an overflow button
+        int visibleCount = (maxWidth / itemWidth).floor();
+        if (visibleCount < actions.length) {
+          // Reserve space for the overflow menu icon
+          visibleCount = ((maxWidth - overflowButtonWidth) / itemWidth)
+              .floor()
+              .clamp(0, actions.length);
+        } else {
+          visibleCount = actions.length;
+        }
+
+        final visibleActions = actions.take(visibleCount).toList();
+        final overflowActions = actions.skip(visibleCount).toList();
+
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 5,
+          children: [
+            for (final action in visibleActions)
+              if (action.label != null && action.label!.isNotEmpty)
+                TextButton.icon(
+                  label: Text(action.label!),
+                  icon: Icon(action.icon),
+                  onPressed: action.onPressed,
+                  onLongPress: action.onLongPress,
+                  style: action.style,
+                )
+              else
+                IconButton(
+                  icon: Icon(action.icon),
+                  tooltip: action.label,
+                  onPressed: action.onPressed,
+                  style: action.style,
+                  onLongPress: action.onLongPress,
+                ),
+            if (overflowActions.isNotEmpty)
+              PopupMenuButton<ActionItem>(
+                tooltip: 'More actions',
+                onSelected: (action) => action.onPressed(),
+                itemBuilder: (context) => overflowActions
+                    .map(
+                      (action) => PopupMenuItem<ActionItem>(
+                        value: action,
+                        child: Row(
+                          children: [
+                            Icon(action.icon, size: 20),
+                            const SizedBox(width: 12),
+                            Flexible(child: Text(action.menuLabel)),
+                          ],
+                        ),
+                      ),
+                    )
+                    .toList(),
+              ),
+          ],
+        );
+      },
     );
   }
 }

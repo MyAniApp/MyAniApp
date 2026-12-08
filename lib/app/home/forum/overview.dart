@@ -1,5 +1,5 @@
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:myaniapp/app/home/forum/screen.dart';
 import 'package:myaniapp/common/text_viewall_button.dart';
@@ -9,16 +9,20 @@ import 'package:myaniapp/graphql/__gen/forum_overview.graphql.dart';
 import 'package:myaniapp/graphql/queries.dart';
 import 'package:myaniapp/common/gql_widget.dart';
 import 'package:myaniapp/main.dart';
+import 'package:myaniapp/providers/settings.dart';
 import 'package:myaniapp/routes.dart';
 import 'package:mygraphql/graphql.dart';
 
-class ForumOverviewTab extends HookWidget {
+class ForumOverviewTab extends HookConsumerWidget {
   const ForumOverviewTab({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     var (:snapshot, :fetchMore, :refetch) = gqlClient.useQuery(
       GQLRequest(forumOverviewQuery, parseData: Query$ForumOverview.fromJson),
+    );
+    final hidePinned = ref.watch(
+      settingsProvider.select((value) => value.hidePinned),
     );
 
     return GQLWidget(
@@ -39,22 +43,48 @@ class ForumOverviewTab extends HookWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.all(8.0),
-                child: Text(
-                  "Pinned",
-                  style: context.theme.textTheme.titleLarge?.bold,
+                child: Row(
+                  children: [
+                    Text(
+                      "Pinned",
+                      style: context.theme.textTheme.titleLarge?.bold,
+                    ),
+                    if (hidePinned)
+                      Padding(
+                        padding: const EdgeInsets.only(left: 8.0),
+                        child: Text(
+                          "(hidden)",
+                          style: context.theme.textTheme.labelMedium?.copyWith(
+                            color: context.theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
+                    Spacer(),
+                    IconButton(
+                      onPressed: () {
+                        ref
+                            .read(settingsProvider.notifier)
+                            .updateHidePinned(!hidePinned);
+                      },
+                      icon: hidePinned
+                          ? Icon(Icons.arrow_drop_up)
+                          : Icon(Icons.arrow_drop_down),
+                    ),
+                  ],
                 ),
               ),
-              GridView(
-                primary: false,
-                gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                  maxCrossAxisExtent: 400,
-                  mainAxisExtent: 100,
+              if (!hidePinned)
+                GridView(
+                  primary: false,
+                  gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                    maxCrossAxisExtent: 400,
+                    mainAxisExtent: 100,
+                  ),
+                  shrinkWrap: true,
+                  children: [
+                    for (var thread in pinned) ThreadCard(thread: thread!),
+                  ],
                 ),
-                shrinkWrap: true,
-                children: [
-                  for (var thread in pinned) ThreadCard(thread: thread!),
-                ],
-              ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
