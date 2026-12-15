@@ -30,30 +30,30 @@ class MediaInfoTab extends StatelessWidget {
             color: context.theme.colorScheme.primaryContainer,
             child: Align(
               alignment: Alignment.centerLeft,
-              child: Text(
-                "Episode ${media.nextAiringEpisode!.episode} Airing ${media.nextAiringEpisode!.airingAt.dateFromTimestamp().relativeTime()}",
-                style: const TextStyle(color: Colors.white),
+              child: Tooltip(
+                message: startEndDate.format(
+                  media.nextAiringEpisode!.airingAt.dateFromTimestamp(),
+                ),
+                child: Text(
+                  "Episode ${media.nextAiringEpisode!.episode} Airing ${media.nextAiringEpisode!.airingAt.dateFromTimestamp().relativeTime(allowFromNow: true)}",
+                  style: const TextStyle(color: Colors.white),
+                ),
               ),
             ),
           ),
         if (media.genres?.isNotEmpty == true)
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  for (var genre in media.genres!)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                      child: ActionChip(
-                        label: Text(genre!),
-                        onPressed: () =>
-                            context.push("/search/media?genre=$genre"),
-                      ),
-                    ),
-                ],
-              ),
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+            child: Wrap(
+              runSpacing: 4,
+              spacing: 4,
+              children: [
+                for (var genre in media.genres!)
+                  ActionChip(
+                    label: Text(genre!),
+                    onPressed: () => context.push("/search/media?genre=$genre"),
+                  ),
+              ],
             ),
           ),
         Container(
@@ -167,18 +167,17 @@ class _Studios extends StatelessWidget {
                 style: context.theme.textTheme.titleMedium,
               ),
             ),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: Wrap(
+                runSpacing: 4,
+                spacing: 4,
                 children: [
                   for (var studio in mains)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                      child: ActionChip(
-                        label: Text(studio!.node!.name),
-                        onPressed: () =>
-                            context.push(Routes.studio(studio.node!.id)),
-                      ),
+                    ActionChip(
+                      label: Text(studio!.node!.name),
+                      onPressed: () =>
+                          context.push(Routes.studio(studio.node!.id)),
                     ),
                 ],
               ),
@@ -192,18 +191,17 @@ class _Studios extends StatelessWidget {
                 style: context.theme.textTheme.titleMedium,
               ),
             ),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: Wrap(
+                runSpacing: 4,
+                spacing: 4,
                 children: [
                   for (var studio in producers)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                      child: ActionChip(
-                        label: Text(studio!.node!.name),
-                        onPressed: () =>
-                            context.push(Routes.studio(studio.node!.id)),
-                      ),
+                    ActionChip(
+                      label: Text(studio!.node!.name),
+                      onPressed: () =>
+                          context.push(Routes.studio(studio.node!.id)),
                     ),
                 ],
               ),

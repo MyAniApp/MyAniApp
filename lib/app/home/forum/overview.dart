@@ -66,7 +66,7 @@ class ForumOverviewTab extends HookConsumerWidget {
                             .read(settingsProvider.notifier)
                             .updateHidePinned(!hidePinned);
                       },
-                      icon: hidePinned
+                      icon: !hidePinned
                           ? Icon(Icons.arrow_drop_up)
                           : Icon(Icons.arrow_drop_down),
                     ),
@@ -81,6 +81,7 @@ class ForumOverviewTab extends HookConsumerWidget {
                     mainAxisExtent: 100,
                   ),
                   shrinkWrap: true,
+                  padding: const EdgeInsets.all(0),
                   children: [
                     for (var thread in pinned) ThreadCard(thread: thread!),
                   ],

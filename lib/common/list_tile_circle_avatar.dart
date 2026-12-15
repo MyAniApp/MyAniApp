@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cached_network_image_ce/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ListTileCircleAvatar extends StatelessWidget {
@@ -13,9 +13,7 @@ class ListTileCircleAvatar extends StatelessWidget {
       child: CachedNetworkImage(
         imageUrl: url,
         progressIndicatorBuilder: (context, url, progress) =>
-            CircularProgressIndicator.adaptive(
-          value: progress.progress,
-        ),
+            CircularProgressIndicator.adaptive(value: progress.progress),
         imageBuilder: (context, imageProvider) => CircleAvatar(
           backgroundImage: imageProvider,
           backgroundColor: Colors.transparent,

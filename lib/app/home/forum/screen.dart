@@ -115,7 +115,7 @@ class _ForumScreenState extends State<ForumScreen> {
         body: NestedScrollView(
           headerSliverBuilder: (context, innerBoxIsScrolled) => [
             SliverAppBar(
-              floating: true,
+              pinned: true,
               automaticallyImplyLeading: false,
               title: Row(
                 crossAxisAlignment: .center,

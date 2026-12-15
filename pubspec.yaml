@@ -8,7 +8,6 @@ environment:
 
 dependencies:
   app_links: ^7.0.0
-  cached_network_image: ^4.0.4
   collection: ^1.19.0
   flutter:
     sdk: flutter
@@ -45,6 +44,7 @@ dependencies:
   timeago: ^3.7.1
   hyper_render: ^1.14.1
   flutter_widget_from_html_core: ^0.17.4
+  cached_network_image_ce: ^4.14.0
 dev_dependencies:
   graphql_codegen: ^3.0.0
   flutter_test:

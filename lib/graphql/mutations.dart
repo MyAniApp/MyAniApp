@@ -243,3 +243,33 @@ Future<GQLResponse<Mutation$DeclineFollowRequest>> mutationDeclineFollowRequest(
       )
       .last;
 }
+
+Future<GQLResponse<Mutation$DeleteActivityReply>> mutationDeleteActivityReply(
+  int replyId,
+) {
+  return gqlClient
+      .query(
+        GQLRequest(
+          deleteActivityReplyQuery,
+          variables: Variables$Mutation$DeleteActivityReply(
+            id: replyId,
+          ).toJson(),
+          parseData: Mutation$DeleteActivityReply.fromJson,
+        ),
+      )
+      .last;
+}
+
+Future<GQLResponse<Mutation$DeleteComment>> mutationDeleteComment(
+  int commentId,
+) {
+  return gqlClient
+      .query(
+        GQLRequest(
+          deleteCommentQuery,
+          variables: Variables$Mutation$DeleteComment(id: commentId).toJson(),
+          parseData: Mutation$DeleteComment.fromJson,
+        ),
+      )
+      .last;
+}

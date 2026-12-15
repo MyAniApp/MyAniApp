@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:cached_network_image_ce/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CachedImage extends StatelessWidget {
@@ -37,9 +37,7 @@ class CachedImage extends StatelessWidget {
         color: color,
         progressIndicatorBuilder: (context, url, progress) => Center(
           heightFactor: 2,
-          child: CircularProgressIndicator.adaptive(
-            value: progress.progress,
-          ),
+          child: CircularProgressIndicator.adaptive(value: progress.progress),
         ),
       ),
     );

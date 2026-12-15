@@ -39,7 +39,7 @@ class ConfirmationDialog extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              "Are you sure you want to ${delete == true ? "delete " : ""}$thing.",
+              "Are you sure you want to ${delete == true ? "delete " : ""}$thing?",
               style: context.theme.textTheme.bodyLarge?.bold,
             ),
             if (delete == true)

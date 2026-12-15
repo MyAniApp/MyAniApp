@@ -1,6 +1,8 @@
+import 'package:cached_network_image_ce/cached_network_image.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:myaniapp/app/settings/widgets.dart';
@@ -10,6 +12,7 @@ import 'package:myaniapp/extensions.dart';
 import 'package:myaniapp/graphql/__gen/schema.graphql.dart';
 import 'package:myaniapp/graphql/__gen/viewer.graphql.dart';
 import 'package:myaniapp/graphql/mutations.dart';
+import 'package:myaniapp/main.dart';
 import 'package:myaniapp/providers/settings.dart';
 import 'package:myaniapp/providers/user.dart';
 import 'package:myaniapp/utils.dart';
@@ -90,13 +93,24 @@ const defaultSectionOrder = [
   },
 ];
 
-class SettingsScreen extends ConsumerWidget {
+class SettingsScreen extends HookConsumerWidget {
   const SettingsScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     var settings = ref.watch(settingsProvider);
     var user = ref.watch(userProvider);
+
+    final refreshKey = useState(0);
+
+    final manager = CachedNetworkImageProvider.defaultCacheManager;
+    final future = useMemoized(
+      () => manager is DefaultCacheManager
+          ? manager.getCacheSize()
+          : Future.value(0),
+      [refreshKey.value],
+    );
+    final snapshot = useFuture(future);
 
     return Scaffold(
       appBar: AppBar(
@@ -688,6 +702,41 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ],
             ),
+          SettingsSection(
+            title: "Cache",
+            tiles: [
+              SettingsTile(
+                title: Text("Clear Image Cache"),
+                subtitle: Text(
+                  snapshot.connectionState == ConnectionState.done
+                      ? "${((snapshot.data ?? 0) / (1024 * 1024)).toStringAsFixed(2)} MB"
+                      : "Loading...",
+                ),
+                onTap: snapshot.connectionState != ConnectionState.done
+                    ? null
+                    : () async {
+                        if (manager is! DefaultCacheManager) return;
+
+                        await manager.emptyCache();
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text("Image cache cleared")),
+                          );
+                        }
+                        refreshKey.value++;
+                      },
+              ),
+              SettingsTile(
+                title: Text("Clear Request Cache"),
+                onTap: () async {
+                  gqlClient.cache.store.clear();
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text("Request cache cleared")),
+                  );
+                },
+              ),
+            ],
+          ),
         ],
       ),
     );

@@ -88,42 +88,44 @@ class _MediaSearchEditorState extends ConsumerState<MediaSearchEditor> {
         padding: const EdgeInsets.all(0),
         controller: scrollController,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: ElevatedButton(
-                  style: ButtonStyle(
-                    backgroundColor: WidgetStatePropertyAll(
-                      context.theme.colorScheme.surfaceContainer,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+            child: Row(
+              children: [
+                Expanded(
+                  child: ElevatedButton(
+                    style: ButtonStyle(
+                      backgroundColor: WidgetStatePropertyAll(
+                        context.theme.colorScheme.surfaceContainer,
+                      ),
                     ),
-                  ),
-                  onPressed: () {
-                    ref.read(sharedPrefsProvider).setStringList(
-                      "mediaSearches",
-                      [
-                        // ...?ref
-                        //     .read(sharedPrefsProvider)
-                        //     .getStringList("mediaSearches"),
-                        jsonEncode(query.toJson()),
-                      ],
-                    );
+                    onPressed: () {
+                      ref.read(sharedPrefsProvider).setStringList(
+                        "mediaSearches",
+                        [
+                          // ...?ref
+                          //     .read(sharedPrefsProvider)
+                          //     .getStringList("mediaSearches"),
+                          jsonEncode(query.toJson()),
+                        ],
+                      );
 
-                    context.replace(Routes.searchMedia(query.toString()));
-                    context.pop();
-                  },
-                  child: const Text("Save"),
+                      context.replace(Routes.searchMedia(query.toString()));
+                      context.pop();
+                    },
+                    child: const Text("Save"),
+                  ),
                 ),
-              ),
-              const SizedBox(width: 5),
-              ListSettingButton(
-                type: listSettings.search,
-                onUpdate: (type) => ref
-                    .read(listSettingsProvider.notifier)
-                    .update(listSettings.copyWith(search: type)),
-              ),
-            ],
+                const SizedBox(width: 5),
+                ListSettingButton(
+                  type: listSettings.search,
+                  onUpdate: (type) => ref
+                      .read(listSettingsProvider.notifier)
+                      .update(listSettings.copyWith(search: type)),
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: 5),
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: SettingsSection(

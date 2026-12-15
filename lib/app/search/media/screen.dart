@@ -11,6 +11,7 @@ import 'package:myaniapp/common/media_cards/media_card.dart';
 import 'package:myaniapp/common/overlay/menu.dart';
 import 'package:myaniapp/common/pagination.dart';
 import 'package:myaniapp/common/show.dart';
+import 'package:myaniapp/constants.dart';
 import 'package:myaniapp/extensions.dart';
 import 'package:myaniapp/common/gql_widget.dart';
 import 'package:myaniapp/graphql/__gen/search_media.graphql.dart';
@@ -87,21 +88,19 @@ class _MediaSearchScreenState extends ConsumerState<MediaSearchScreen> {
     );
 
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        shape: UnderlineInputBorder(
-          borderSide: BorderSide(color: context.theme.dividerColor),
-        ),
-        flexibleSpace: FlexibleSpaceBar(
-          background: SafeArea(
+      appBar: PreferredSize(
+        preferredSize: .fromHeight(80),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
             child: TextField(
               focusNode: _focusNode,
               autofocus: false,
               onTap: () => _focusNode.requestFocus(),
               decoration: InputDecoration(
-                border: InputBorder.none,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(50),
+                ),
                 prefixIcon: const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 8),
                   child: BackButton(),
@@ -127,6 +126,47 @@ class _MediaSearchScreenState extends ConsumerState<MediaSearchScreen> {
           ),
         ),
       ),
+      // appBar: AppBar(
+      //   automaticallyImplyLeading: false,
+      //   toolbarHeight: 70,
+      //   flexibleSpace: FlexibleSpaceBar(
+      //     background: SafeArea(
+      //       child: Padding(
+      //         padding: const EdgeInsets.only(top: 8, left: 8, right: 8),
+      //         child: TextField(
+      //           focusNode: _focusNode,
+      //           autofocus: false,
+      //           onTap: () => _focusNode.requestFocus(),
+      //           decoration: InputDecoration(
+      //             border: OutlineInputBorder(
+      //               borderRadius: BorderRadius.circular(50),
+      //             ),
+      //             prefixIcon: const Padding(
+      //               padding: EdgeInsets.symmetric(horizontal: 8),
+      //               child: BackButton(),
+      //             ),
+      //             hintText: "Search",
+      //             contentPadding: const EdgeInsets.all(20),
+      //             suffixIcon: Padding(
+      //               padding: const EdgeInsets.symmetric(horizontal: 8),
+      //               child: IconButton(
+      //                 onPressed: () {
+      //                   MediaSearchEditor.show(context, query!);
+      //                   _focusNode.unfocus();
+      //                 },
+      //                 icon: const Icon(Icons.more_horiz),
+      //               ),
+      //             ),
+      //           ),
+      //           onSubmitted: (value) {
+      //             query!.search = value.isEmpty ? null : value;
+      //             context.replace(Routes.searchMedia(query.toString()));
+      //           },
+      //         ),
+      //       ),
+      //     ),
+      //   ),
+      // ),
       body: Show(
         when: !(query?.isEmpty ?? true),
         fallback: RecentMediaSearch(),

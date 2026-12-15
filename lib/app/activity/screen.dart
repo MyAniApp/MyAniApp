@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:myaniapp/common/activity_card.dart';
 import 'package:myaniapp/common/comment.dart';
+import 'package:myaniapp/common/dialogs/confirmation.dart';
 import 'package:myaniapp/common/markdown_editor.dart';
 import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/common/pagination.dart';
@@ -16,6 +17,7 @@ import 'package:myaniapp/graphql/mutations.dart';
 import 'package:myaniapp/graphql/queries.dart';
 import 'package:myaniapp/common/gql_widget.dart';
 import 'package:myaniapp/main.dart';
+import 'package:myaniapp/providers/user.dart';
 import 'package:myaniapp/routes.dart';
 import 'package:myaniapp/utils.dart';
 import 'package:mygraphql/graphql.dart';
@@ -177,18 +179,33 @@ class ActivityScreen extends HookConsumerWidget {
                       selectable: true,
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                     ),
-                    footer: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      child: CommentLikeButton(
-                        isLiked: comment.isLiked == true,
-                        likeCount: comment.likeCount,
-                        id: comment.id,
-                        type: .ACTIVITY_REPLY,
-                        onPressed: () => mutationToggleLike(
-                          .ACTIVITY_REPLY,
-                          comment.id,
-                        ).then((_) => refetch(.cacheFirst)),
-                      ),
+                    footer: Wrap(
+                      crossAxisAlignment: .center,
+                      children: [
+                        CommentLikeButton(
+                          isLiked: comment.isLiked == true,
+                          likeCount: comment.likeCount,
+                          id: comment.id,
+                          type: .ACTIVITY_REPLY,
+                          onPressed: () => mutationToggleLike(
+                            .ACTIVITY_REPLY,
+                            comment.id,
+                          ).then((_) => refetch(.cacheFirst)),
+                        ),
+                        if (comment.user!.id ==
+                            ref.read(userProvider).value?.id)
+                          IconButton(
+                            onPressed: () => ConfirmationDialog.show(
+                              context,
+                              "reply",
+                              () => mutationDeleteActivityReply(
+                                comment.id,
+                              ).then((_) => refetch()),
+                              delete: true,
+                            ),
+                            icon: Icon(Icons.delete, color: Colors.red),
+                          ),
+                      ],
                     ),
                     badge: [
                       if (comment.user!.moderatorRoles?.isNotEmpty == true)

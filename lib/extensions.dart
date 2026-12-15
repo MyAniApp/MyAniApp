@@ -154,7 +154,8 @@ extension GQLErrorNotFound on GraphQLError {
 }
 
 extension TimeAgoDate on DateTime {
-  String relativeTime() => timeago.format(this);
+  String relativeTime({bool allowFromNow = false}) =>
+      timeago.format(this, allowFromNow: allowFromNow);
 }
 
 extension Unique<E, Id> on List<E> {

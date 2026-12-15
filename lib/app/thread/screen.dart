@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:myaniapp/app/home/forum/screen.dart';
 import 'package:myaniapp/common/comment.dart';
+import 'package:myaniapp/common/dialogs/confirmation.dart';
 import 'package:myaniapp/common/hiding_floating_button.dart';
 import 'package:myaniapp/common/markdown/markdown.dart';
 import 'package:myaniapp/common/markdown_editor.dart';
@@ -18,6 +19,7 @@ import 'package:myaniapp/graphql/mutations.dart';
 import 'package:myaniapp/graphql/queries.dart';
 import 'package:myaniapp/common/gql_widget.dart';
 import 'package:myaniapp/main.dart';
+import 'package:myaniapp/providers/user.dart';
 import 'package:myaniapp/routes.dart';
 import 'package:myaniapp/utils.dart';
 import 'package:mygraphql/graphql.dart';
@@ -397,6 +399,7 @@ class ThreadComment extends HookConsumerWidget {
     this.modRoles,
     String? avatar,
     int? depth,
+    this.userId,
     required this.threadId,
   }) : avatar = avatar ?? anilistDefaultImage,
        depth = depth ?? 1;
@@ -416,6 +419,7 @@ class ThreadComment extends HookConsumerWidget {
   final String? donatorText;
   final List<String>? modRoles;
   final int depth;
+  final int? userId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -508,6 +512,7 @@ class ThreadComment extends HookConsumerWidget {
               refetch: refetch,
               depth: depth + 1,
               threadId: threadId,
+              userId: reply.user?.id,
               donatorText: reply.user?.donatorTier != 0
                   ? reply.user?.donatorBadge
                   : null,
@@ -583,6 +588,16 @@ class ThreadComment extends HookConsumerWidget {
               ),
               icon: const Icon(Icons.reply),
             ),
+            if (userId != null && userId == ref.read(userProvider).value?.id)
+              IconButton(
+                onPressed: () => ConfirmationDialog.show(
+                  context,
+                  "comment",
+                  () => mutationDeleteComment(id).then((_) => refetch()),
+                  delete: true,
+                ),
+                icon: Icon(Icons.delete, color: Colors.red),
+              ),
           ],
         ),
       ),

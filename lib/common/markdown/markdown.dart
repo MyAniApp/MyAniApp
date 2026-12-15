@@ -3,6 +3,7 @@ import 'package:flutter_markdown_plus/flutter_markdown_plus.dart' as md3;
 import 'package:go_router/go_router.dart';
 import "package:markdown/markdown.dart" as md2;
 import 'package:myaniapp/common/cached_image.dart';
+import 'package:myaniapp/common/dialogs/confirmation.dart';
 import 'package:myaniapp/common/image_viewer.dart';
 import 'package:myaniapp/common/ink_well_image.dart';
 import 'package:myaniapp/common/markdown/generator/image.dart';
@@ -170,7 +171,11 @@ class MarkdownWidget extends StatelessWidget {
       } catch (err) {}
     }
     if (uri != null) {
-      launchUrl(uri, mode: LaunchMode.externalApplication);
+      ConfirmationDialog.show(
+        context,
+        "open \"${uri.toString()}\"",
+        () => launchUrl(uri, mode: LaunchMode.externalApplication),
+      );
     }
   }
 }
