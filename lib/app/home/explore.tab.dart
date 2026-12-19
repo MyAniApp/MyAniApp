@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:myaniapp/app/home/screen.dart';
+import 'package:myaniapp/app/search/media/query.dart';
 import 'package:myaniapp/common/media_cards/grid_card.dart';
 import 'package:myaniapp/common/media_cards/sheet.dart';
 import 'package:myaniapp/common/text_viewall_button.dart';
@@ -17,7 +18,7 @@ import 'package:mygraphql/graphql.dart';
 class ExploreTab extends HookWidget {
   const ExploreTab({super.key});
 
-  Map<String, dynamic> getVars() {
+  Variables$Query$Explore getVars() {
     var now = DateTime.now();
     var season = getSeason(now);
     var nextSeason = getNextSeason(season);
@@ -27,7 +28,7 @@ class ExploreTab extends HookWidget {
       seasonYear: season.$2,
       nextSeason: nextSeason.$1,
       nextYear: nextSeason.$2,
-    ).toJson();
+    );
   }
 
   @override
@@ -36,7 +37,7 @@ class ExploreTab extends HookWidget {
     var (snapshot: data, fetchMore: _, :refetch) = gqlClient.useQuery(
       GQLRequest(
         exploreQuery,
-        variables: vars,
+        variables: vars.toJson(),
         parseData: Query$Explore.fromJson,
       ),
     );
@@ -51,59 +52,81 @@ class ExploreTab extends HookWidget {
           child: ListView(
             children: [
               Padding(
-                padding: const EdgeInsets.only(left: 8, top: 8),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: [
-                        SegmentedButton(
-                          segments: const [
-                            ButtonSegment(
-                              value: 0,
-                              icon: Icon(Icons.tv, size: 17),
-                              label: Text('Search Media'),
-                            ),
-                            ButtonSegment(
-                              value: 1,
-                              icon: Icon(Icons.people),
-                              label: Text('Search Staff'),
-                            ),
-                            ButtonSegment(
-                              value: 2,
-                              icon: Icon(Icons.people),
-                              label: Text('Search Characters'),
-                            ),
-                            ButtonSegment(
-                              value: 3,
-                              icon: Icon(Icons.people),
-                              label: Text('Search Users'),
-                            ),
-                          ],
-                          selected: const {9},
-                          onSelectionChanged: (v) {
-                            // throw "Down";
-                            switch (v.firstOrNull) {
-                              case 0:
-                                context.push(
-                                  Routes.searchMedia(null),
-                                  extra: {"autofocus": true},
-                                );
-                              case 1:
-                                context.push(Routes.searchStaff(null));
-                              case 2:
-                                context.push(Routes.searchCharacter(null));
-                              case 3:
-                                context.push(Routes.searchUsers(null));
-                            }
-                          },
+                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                child: Hero(
+                  tag: "search",
+                  child: Material(
+                    child: TextField(
+                      onTap: () => context.push(
+                        Routes.search,
+                        extra: {"autofocus": true},
+                      ),
+                      autofocus: false,
+                      decoration: InputDecoration(
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(50),
                         ),
-                      ],
+                        hintText: "Search",
+                        // contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                      ),
                     ),
                   ),
                 ),
               ),
+              // Padding(
+              //   padding: const EdgeInsets.only(left: 8, top: 8),
+              //   child: Align(
+              //     alignment: Alignment.centerLeft,
+              //     child: SingleChildScrollView(
+              //       scrollDirection: Axis.horizontal,
+              //       child: Row(
+              //         children: [
+              //           SegmentedButton(
+              //             segments: const [
+              //               ButtonSegment(
+              //                 value: 0,
+              //                 icon: Icon(Icons.tv, size: 17),
+              //                 label: Text('Search Media'),
+              //               ),
+              //               ButtonSegment(
+              //                 value: 1,
+              //                 icon: Icon(Icons.people),
+              //                 label: Text('Search Staff'),
+              //               ),
+              //               ButtonSegment(
+              //                 value: 2,
+              //                 icon: Icon(Icons.people),
+              //                 label: Text('Search Characters'),
+              //               ),
+              //               ButtonSegment(
+              //                 value: 3,
+              //                 icon: Icon(Icons.people),
+              //                 label: Text('Search Users'),
+              //               ),
+              //             ],
+              //             selected: const {9},
+              //             onSelectionChanged: (v) {
+              //               // throw "Down";
+              //               switch (v.firstOrNull) {
+              //                 case 0:
+              //                   context.push(
+              //                     Routes.search,
+              //                     extra: {"autofocus": true},
+              //                   );
+              //                 case 1:
+              //                   context.push(Routes.searchStaff(null));
+              //                 case 2:
+              //                   context.push(Routes.searchCharacter(null));
+              //                 case 3:
+              //                   context.push(Routes.searchUsers(null));
+              //               }
+              //             },
+              //           ),
+              //         ],
+              //       ),
+              //     ),
+              //   ),
+              // ),
               Padding(
                 padding: const EdgeInsets.only(left: 8, top: 8),
                 child: Align(
@@ -143,35 +166,58 @@ class ExploreTab extends HookWidget {
                 medias: data.parsedData!.trending!.media!,
                 title: "Trending",
                 onTap: () => context.push(
-                  "/search/media?sort=${Enum$MediaSort.TRENDING_DESC.name}",
+                  Routes.search,
+                  extra: {
+                    'query': MediaSearchQuery({}, sort: [.TRENDING_DESC]),
+                  },
                 ),
               ),
               _List(
                 medias: data.parsedData!.season!.media!,
                 title: "Releasing This Season",
                 onTap: () => context.push(
-                  "/search/media?season=${vars['season']}&year=${vars['seasonYear']}",
+                  Routes.search,
+                  extra: {
+                    'query': MediaSearchQuery(
+                      {},
+                      season: vars.season,
+                      year: vars.seasonYear,
+                    ),
+                  },
                 ),
               ),
               _List(
                 medias: data.parsedData!.nextSeason!.media!,
                 title: "Releasing Next Season",
                 onTap: () => context.push(
-                  "/search/media?season=${vars['nextSeason']}&year=${vars['nextYear']}",
+                  Routes.search,
+                  extra: {
+                    'query': MediaSearchQuery(
+                      {},
+                      season: vars.nextSeason,
+                      year: vars.nextYear,
+                    ),
+                  },
                 ),
               ),
               _List(
                 medias: data.parsedData!.popular!.media!,
                 title: "All Time Popular",
                 onTap: () => context.push(
-                  "/search/media?sort=${Enum$MediaSort.POPULARITY_DESC.name}",
+                  Routes.search,
+                  extra: {
+                    'query': MediaSearchQuery({}, sort: [.POPULARITY_DESC]),
+                  },
                 ),
               ),
               _List(
                 medias: data.parsedData!.recent!.media!,
                 title: "Recent",
                 onTap: () => context.push(
-                  "/search/media?sort=${Enum$MediaSort.ID_DESC.name}",
+                  Routes.search,
+                  extra: {
+                    'query': MediaSearchQuery({}, sort: [.ID_DESC]),
+                  },
                 ),
               ),
             ],

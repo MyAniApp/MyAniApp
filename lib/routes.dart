@@ -19,7 +19,9 @@ import 'package:myaniapp/app/recommendations/screen.dart';
 import 'package:myaniapp/app/review/screen.dart';
 import 'package:myaniapp/app/reviews/screen.dart';
 import 'package:myaniapp/app/search/character.screen.dart';
+import 'package:myaniapp/app/search/media/query.dart';
 import 'package:myaniapp/app/search/media/screen.dart';
+import 'package:myaniapp/app/search/screen.dart';
 import 'package:myaniapp/app/search/staff.screen.dart';
 import 'package:myaniapp/app/search/user.screen.dart';
 import 'package:myaniapp/app/settings/screen.dart';
@@ -233,30 +235,41 @@ final goRouter = GoRouter(
       path: Routes.tokenLogin,
       builder: (context, state) => TokenLoginScreen(),
     ),
+    // GoRoute(
+    //   path: Routes._searchStaff,
+    //   builder: (context, state) =>
+    //       StaffSearchScreen(state.uri.queryParameters['search']),
+    // ),
+    // GoRoute(
+    //   path: Routes._searchCharacter,
+    //   builder: (context, state) =>
+    //       CharacterSearchScreen(state.uri.queryParameters['search']),
+    // ),
+    // GoRoute(
+    //   path: Routes._searchMedia,
+    //   builder: (context, state) {
+    //     var autofocus = state.extra is Map
+    //         ? (state.extra as Map)['autofocus']
+    //         : null;
+    //     return MediaSearchScreen(autofocus: autofocus);
+    //   },
+    // ),
+    // GoRoute(
+    //   path: Routes._searchUsers,
+    //   builder: (context, state) {
+    //     return UserSearchScreen(state.uri.queryParameters['search']);
+    //   },
+    // ),
     GoRoute(
-      path: Routes._searchStaff,
-      builder: (context, state) =>
-          StaffSearchScreen(state.uri.queryParameters['search']),
-    ),
-    GoRoute(
-      path: Routes._searchCharacter,
-      builder: (context, state) =>
-          CharacterSearchScreen(state.uri.queryParameters['search']),
-    ),
-    GoRoute(
-      path: Routes._searchMedia,
-      builder: (context, state) {
-        var autofocus = state.extra is Map
+      path: Routes.search,
+      builder: (context, state) => SearchScreen(
+        autofocus: state.extra is Map
             ? (state.extra as Map)['autofocus']
-            : null;
-        return MediaSearchScreen(autofocus: autofocus);
-      },
-    ),
-    GoRoute(
-      path: Routes._searchUsers,
-      builder: (context, state) {
-        return UserSearchScreen(search: state.uri.queryParameters['search']);
-      },
+            : null,
+        initialQuery: state.extra is Map
+            ? (state.extra as Map)['query'] as MediaSearchQuery?
+            : null,
+      ),
     ),
     GoRoute(
       path: Routes.calendaer,
@@ -330,13 +343,13 @@ final class Routes {
   static String activity(int id) => _activity.replaceFirst(":id", "$id");
   static String forums(ForumTabs tab, {String? search, int? category}) =>
       "${_forums.replaceFirst(":tab", tab.name)}?${[if (search?.isNotEmpty == true) "search=$search", if (category != null) "category=$category"].join("&")}";
-  static String searchStaff(String? search) =>
-      "$_searchStaff${search != null ? "?search=$search" : ""}";
-  static String searchCharacter(String? search) =>
-      "$_searchCharacter${search != null ? "?search=$search" : ""}";
-  static String searchMedia(String? query) => "$_searchMedia${query ?? ""}";
-  static String searchUsers(String? search) =>
-      "$_searchUsers${search != null ? "?search=$search" : ""}";
+  // static String searchStaff(String? search) =>
+  //     "$_searchStaff${search != null ? "?search=$search" : ""}";
+  // static String searchCharacter(String? search) =>
+  //     "$_searchCharacter${search != null ? "?search=$search" : ""}";
+  // static String searchMedia(String? query) => "$_searchMedia${query ?? ""}";
+  // static String searchUsers(String? search) =>
+  //     "$_searchUsers${search != null ? "?search=$search" : ""}";
   static String studio(int id) => _studio.replaceFirst(":id", "$id");
   static String user(String name) => _user.replaceFirst(":name", name);
   static String userFavorites(String name, FavoriteTabs tab) =>
@@ -357,6 +370,7 @@ final class Routes {
   static String tokenLogin = "/login/token";
   static String calendaer = "/calendar";
   static String settings = "/settings";
+  static String search = "/search";
 
   static final String _media = "/media/:id/:tab";
   static final String _review = "/review/:id";

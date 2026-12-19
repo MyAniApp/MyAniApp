@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -16,43 +17,37 @@ import 'package:myaniapp/routes.dart';
 import 'package:myaniapp/utils.dart';
 import 'package:mygraphql/graphql.dart';
 
-class RecommendationsScreen extends StatefulHookConsumerWidget {
+class RecommendationsScreen extends HookConsumerWidget {
   const RecommendationsScreen({super.key});
-
   @override
-  ConsumerState<RecommendationsScreen> createState() =>
-      _RecommendationsStatePage();
-}
-
-class _RecommendationsStatePage extends ConsumerState<RecommendationsScreen> {
-  bool onMyList = false;
-  Enum$RecommendationSort sort = Enum$RecommendationSort.ID_DESC;
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final onMyList = useState(false);
+    final sort = useState(Enum$RecommendationSort.ID_DESC);
+    final includeAdult = useState(!hideAdultContent);
     var (:snapshot, :fetchMore, :refetch) = gqlClient.useQuery(
       GQLRequest(
         recommendationsQuery,
         variables: Variables$Query$Recommendations(
-          onList: onMyList,
-          sort: [sort],
+          onList: onMyList.value,
+          sort: [sort.value],
         ).toJson(),
         parseData: (json) {
           final recs = Query$Recommendations.fromJson(json);
-          if (hideAdultContent) {
-            return recs.copyWith(
-              Page: recs.Page?.copyWith(
-                recommendations: recs.Page?.recommendations
-                    ?.whereNot(
-                      (r) =>
-                          r?.media?.isAdult == true ||
-                          r?.mediaRecommendation?.isAdult == true,
-                    )
-                    .toList(),
-              ),
-            );
-          }
-          return recs;
+          // if (hideAdultContent) {
+          return recs.copyWith(
+            Page: recs.Page?.copyWith(
+              recommendations: recs.Page?.recommendations
+                  ?.whereNot(
+                    (r) =>
+                        (!includeAdult.value && r?.media?.isAdult == true) ||
+                        (!includeAdult.value &&
+                            r?.mediaRecommendation?.isAdult == true) ||
+                        r?.media == null ||
+                        r?.mediaRecommendation == null,
+                  )
+                  .toList(),
+            ),
+          );
         },
         mergeResults: defaultMergeResults("Page.recommendations"),
       ),
@@ -67,17 +62,16 @@ class _RecommendationsStatePage extends ConsumerState<RecommendationsScreen> {
             child: Padding(
               padding: const EdgeInsets.only(left: 8, right: 8, bottom: 8),
               child: Row(
+                spacing: 5,
                 children: [
                   SegmentedButton(
                     segments: const [
                       ButtonSegment(value: false, label: Text("All")),
                       ButtonSegment(value: true, label: Text("My List")),
                     ],
-                    selected: {onMyList},
-                    onSelectionChanged: (p0) =>
-                        setState(() => onMyList = p0.first),
+                    selected: {onMyList.value},
+                    onSelectionChanged: (p0) => onMyList.value = p0.first,
                   ),
-                  const SizedBox(width: 10),
                   SegmentedButton<Enum$RecommendationSort>(
                     segments: const [
                       ButtonSegment(
@@ -93,8 +87,19 @@ class _RecommendationsStatePage extends ConsumerState<RecommendationsScreen> {
                         label: Text('Lowest Rated'),
                       ),
                     ],
-                    selected: {sort},
-                    onSelectionChanged: (p0) => setState(() => sort = p0.first),
+                    selected: {sort.value},
+                    onSelectionChanged: (p0) => sort.value = p0.first,
+                  ),
+                  FilterChip(
+                    label: Text("Adult"),
+                    selected: includeAdult.value,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(50),
+                    ),
+                    onSelected: (selected) {
+                      includeAdult.value = selected;
+                      refetch(.cacheFirst);
+                    },
                   ),
                 ],
               ),
@@ -115,8 +120,8 @@ class _RecommendationsStatePage extends ConsumerState<RecommendationsScreen> {
               ).copyWith(page: nextPage).toJson(),
             ),
             gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: 350,
-              mainAxisExtent: 200,
+              maxCrossAxisExtent: 400,
+              mainAxisExtent: 215,
             ),
             itemBuilder: (context, index) {
               var rec = snapshot.parsedData!.Page!.recommendations![index]!;
@@ -132,8 +137,8 @@ class _RecommendationsStatePage extends ConsumerState<RecommendationsScreen> {
                       child: Row(
                         children: [
                           SizedBox(
-                            height: 130,
-                            width: 90,
+                            height: 150,
+                            width: 100,
                             child: GridCard(
                               image: rec.media!.coverImage!.extraLarge!,
                               title: rec.media!.title!.userPreferred,
@@ -148,8 +153,8 @@ class _RecommendationsStatePage extends ConsumerState<RecommendationsScreen> {
                           ),
                           Spacer(),
                           SizedBox(
-                            height: 130,
-                            width: 90,
+                            height: 150,
+                            width: 100,
                             child: GridCard(
                               image: rec
                                   .mediaRecommendation!
@@ -174,11 +179,11 @@ class _RecommendationsStatePage extends ConsumerState<RecommendationsScreen> {
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 8.0),
                       child: Row(
+                        mainAxisAlignment: .center,
                         children: [
                           Text(
                             "${(rec.rating ?? 0) > 0 ? "+ " : ""}${(rec.rating ?? 0)}",
                           ),
-                          Spacer(),
                           IconButton(
                             onPressed: requiredLogin(
                               ref,

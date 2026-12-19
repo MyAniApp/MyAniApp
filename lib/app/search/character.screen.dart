@@ -26,99 +26,68 @@ class CharacterSearchScreen extends HookWidget {
         characterSearchQuery,
         parseData: Query$CharacterSearch.fromJson,
         variables: Variables$Query$CharacterSearch(
-                isBirthday: search == null,
-                search: search,
-                sort: search?.isNotEmpty == true
-                    ? [Enum$CharacterSort.SEARCH_MATCH]
-                    : [
-                        Enum$CharacterSort.FAVOURITES_DESC,
-                        Enum$CharacterSort.ID_DESC
-                      ])
-            .toJson(),
+          isBirthday: search == null,
+          search: search,
+          sort: search?.isNotEmpty == true
+              ? [Enum$CharacterSort.SEARCH_MATCH]
+              : [
+                  Enum$CharacterSort.FAVOURITES_DESC,
+                  Enum$CharacterSort.ID_DESC,
+                ],
+        ).toJson(),
         mergeResults: defaultMergeResults("Page.characters"),
       ),
     );
 
-    return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        shape: UnderlineInputBorder(
-          borderSide: BorderSide(color: context.theme.dividerColor),
+    return GQLWidget(
+      response: snapshot,
+      refetch: refetch,
+      builder: () => GraphqlPagination(
+        pageInfo: snapshot.parsedData!.Page!.pageInfo!,
+        req: (nextPage) => fetchMore(
+          variables: Variables$Query$CharacterSearch.fromJson(
+            snapshot.request!.variables,
+          ).copyWith(page: nextPage).toJson(),
         ),
-        flexibleSpace: FlexibleSpaceBar(
-          background: SafeArea(
-            child: TextField(
-              autofocus: false,
-              decoration: InputDecoration(
-                border: InputBorder.none,
-                prefixIcon: const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 8),
-                  child: BackButton(),
-                ),
-                hintText: "Search",
-                contentPadding: const EdgeInsets.all(20),
-              ),
-              onSubmitted: (value) {
-                // query!.search = value.isEmpty ? null : value;
-                var v = value.isNotEmpty ? value : null;
-                context.replace(Routes.searchCharacter(v));
-                // setState(() => search = v);
-                // context.router.replaceNamed("/search/media${query.toString()}");
-              },
-            ),
-          ),
-        ),
-      ),
-      body: GQLWidget(
-        response: snapshot,
-        refetch: refetch,
-        builder: () => GraphqlPagination(
-          pageInfo: snapshot.parsedData!.Page!.pageInfo!,
-          req: (nextPage) => fetchMore(
-              variables: Variables$Query$CharacterSearch.fromJson(
-                      snapshot.request!.variables)
-                  .copyWith(page: nextPage)
-                  .toJson()),
-          child: CustomScrollView(
-            slivers: [
-              if (search == null)
-                SliverPadding(
-                  padding: const EdgeInsets.all(8),
-                  sliver: SliverToBoxAdapter(
-                    child: Text(
-                      "Birthdays",
-                      style: context.theme.textTheme.titleLarge?.bold,
-                    ),
-                  ),
-                ),
+        child: CustomScrollView(
+          slivers: [
+            if (search == null)
               SliverPadding(
-                padding: EdgeInsets.all(8),
-                sliver: SliverGrid.builder(
-                  gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                    maxCrossAxisExtent: 150,
-                    childAspectRatio: GridCard.listRatio,
-                    mainAxisSpacing: 10,
-                    crossAxisSpacing: 10,
+                padding: const EdgeInsets.all(8),
+                sliver: SliverToBoxAdapter(
+                  child: Text(
+                    "Birthdays",
+                    style: context.theme.textTheme.titleLarge?.bold,
                   ),
-                  itemBuilder: (context, index) {
-                    var character =
-                        snapshot.parsedData!.Page!.characters![index]!;
-
-                    return MediaCard(
-                      listType: ListType.grid,
-                      image: character.image!.large,
-                      title: character.name!.userPreferred,
-                      onTap: () => context.push(Routes.character(character.id),
-                          extra: {"placeholder": character}),
-                    );
-                  },
-                  itemCount: snapshot.parsedData!.Page!.characters!.length,
                 ),
-              )
-            ],
-          ),
+              ),
+            SliverPadding(
+              padding: EdgeInsets.all(8),
+              sliver: SliverGrid.builder(
+                gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                  maxCrossAxisExtent: 150,
+                  childAspectRatio: GridCard.listRatio,
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                ),
+                itemBuilder: (context, index) {
+                  var character =
+                      snapshot.parsedData!.Page!.characters![index]!;
+
+                  return MediaCard(
+                    listType: ListType.grid,
+                    image: character.image!.large,
+                    title: character.name!.userPreferred,
+                    onTap: () => context.push(
+                      Routes.character(character.id),
+                      extra: {"placeholder": character},
+                    ),
+                  );
+                },
+                itemCount: snapshot.parsedData!.Page!.characters!.length,
+              ),
+            ),
+          ],
         ),
       ),
     );

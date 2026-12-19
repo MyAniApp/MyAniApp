@@ -36,88 +36,54 @@ class StaffSearchScreen extends HookWidget {
       ),
     );
 
-    return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        shape: UnderlineInputBorder(
-          borderSide: BorderSide(color: context.theme.dividerColor),
+    return GQLWidget(
+      response: snapshot,
+      refetch: refetch,
+      builder: () => GraphqlPagination(
+        pageInfo: snapshot.parsedData!.Page!.pageInfo!,
+        req: (nextPage) => fetchMore(
+          variables: Variables$Query$StaffSearch.fromJson(
+            snapshot.request!.variables,
+          ).copyWith(page: nextPage).toJson(),
         ),
-        flexibleSpace: FlexibleSpaceBar(
-          background: SafeArea(
-            child: TextField(
-              autofocus: false,
-              decoration: InputDecoration(
-                border: InputBorder.none,
-                prefixIcon: const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 8),
-                  child: BackButton(),
-                ),
-                hintText: "Search",
-                contentPadding: const EdgeInsets.all(20),
-              ),
-              onSubmitted: (value) {
-                // query!.search = value.isEmpty ? null : value;
-                var v = value.isNotEmpty ? value : null;
-                context.replace(Routes.searchStaff(v));
-                // context.router.replaceNamed("/search/staff?search=$v");
-                // setState(() => search = v);
-                // context.router.replaceNamed("/search/media${query.toString()}");
-              },
-            ),
-          ),
-        ),
-      ),
-      body: GQLWidget(
-        response: snapshot,
-        refetch: refetch,
-        builder: () => GraphqlPagination(
-          pageInfo: snapshot.parsedData!.Page!.pageInfo!,
-          req: (nextPage) => fetchMore(
-            variables: Variables$Query$StaffSearch.fromJson(
-              snapshot.request!.variables,
-            ).copyWith(page: nextPage).toJson(),
-          ),
-          child: CustomScrollView(
-            slivers: [
-              if (search == null)
-                SliverPadding(
-                  padding: const EdgeInsets.all(8),
-                  sliver: SliverToBoxAdapter(
-                    child: Text(
-                      "Birthdays",
-                      style: context.theme.textTheme.titleLarge?.bold,
-                    ),
-                  ),
-                ),
+        child: CustomScrollView(
+          slivers: [
+            if (search == null)
               SliverPadding(
-                padding: EdgeInsets.all(8),
-                sliver: SliverGrid.builder(
-                  gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                    maxCrossAxisExtent: 150,
-                    childAspectRatio: GridCard.listRatio,
-                    mainAxisSpacing: 10,
-                    crossAxisSpacing: 10,
+                padding: const EdgeInsets.all(8),
+                sliver: SliverToBoxAdapter(
+                  child: Text(
+                    "Birthdays",
+                    style: context.theme.textTheme.titleLarge?.bold,
                   ),
-                  itemBuilder: (context, index) {
-                    var staff = snapshot.parsedData!.Page!.staff![index]!;
-
-                    return MediaCard(
-                      listType: ListType.grid,
-                      image: staff.image!.large,
-                      title: staff.name!.userPreferred,
-                      onTap: () => context.push(
-                        Routes.staff(staff.id),
-                        extra: {"placeholder": staff},
-                      ),
-                    );
-                  },
-                  itemCount: snapshot.parsedData!.Page!.staff!.length,
                 ),
               ),
-            ],
-          ),
+            SliverPadding(
+              padding: EdgeInsets.all(8),
+              sliver: SliverGrid.builder(
+                gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                  maxCrossAxisExtent: 150,
+                  childAspectRatio: GridCard.listRatio,
+                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 10,
+                ),
+                itemBuilder: (context, index) {
+                  var staff = snapshot.parsedData!.Page!.staff![index]!;
+
+                  return MediaCard(
+                    listType: ListType.grid,
+                    image: staff.image!.large,
+                    title: staff.name!.userPreferred,
+                    onTap: () => context.push(
+                      Routes.staff(staff.id),
+                      extra: {"placeholder": staff},
+                    ),
+                  );
+                },
+                itemCount: snapshot.parsedData!.Page!.staff!.length,
+              ),
+            ),
+          ],
         ),
       ),
     );

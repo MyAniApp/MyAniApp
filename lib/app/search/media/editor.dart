@@ -33,8 +33,11 @@ class MediaSearchEditor extends ConsumerStatefulWidget {
 
   final MediaSearchQuery oldQuery;
 
-  static void show(BuildContext context, MediaSearchQuery query) async {
-    showModalBottomSheet(
+  static Future<MediaSearchQuery?> show(
+    BuildContext context,
+    MediaSearchQuery query,
+  ) async {
+    return showModalBottomSheet(
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
@@ -110,8 +113,8 @@ class _MediaSearchEditorState extends ConsumerState<MediaSearchEditor> {
                         ],
                       );
 
-                      context.replace(Routes.searchMedia(query.toString()));
-                      context.pop();
+                      // context.replace(Routes.searchMedia(query.toString()));
+                      context.pop(query);
                     },
                     child: const Text("Save"),
                   ),
