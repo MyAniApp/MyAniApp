@@ -16,6 +16,14 @@ void callbackDispatcher() {
       if (!(await PushNotifications().hasPermission())) {
         return true;
       }
+      await PushNotifications().init();
+      // show debug notification
+      // PushNotifications().show(
+      //   'Notification run',
+      //   PushNotifications.testDetails(),
+      //   'Last ran at ${DateTime.now().toIso8601String()}',
+      //   id: 92127,
+      // );
       final client = GraphqlClient(
         cache: Cache(store: InMemoryStore()),
         link: AuthLink(
@@ -26,14 +34,6 @@ void callbackDispatcher() {
           authHeader: "Authorization",
         ).concat(HttpLink("https://graphql.anilist.co")),
       );
-
-      // show debug notification
-      //PushNotifications().show(
-      //  'Notification run',
-      //  PushNotifications.testDetails(),
-      //  'Last ran at ${_dateFormat.format(DateTime.now())}',
-      //  id: 92127,
-      //);
 
       var settings = await SharedPreferences.getInstance();
       if (!settings.containsKey('token')) return true;
@@ -132,6 +132,16 @@ void callbackDispatcher() {
             ),
             texts.join(),
             payload: {'path': Routes.user(notif.user!.name)},
+          );
+        } else if (notif
+            is Query$Notifications$Page$notifications$$FollowRequestNotification) {
+          await PushNotifications().show(
+            texts[0],
+            await PushNotifications.followingRequestDetails(
+              avatar: notif.user?.avatar?.large,
+            ),
+            texts.join(),
+            payload: {'path': Routes.notifications},
           );
         }
       }

@@ -111,6 +111,7 @@ class ActivityScreen extends HookConsumerWidget {
               child: ActivityCard(
                 activity: data?.activity ?? placeholder,
                 hasTap: false,
+                refetch: refetch,
                 onReply: () => reply(
                   ref,
                   context,

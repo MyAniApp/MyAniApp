@@ -39,7 +39,7 @@ class UserActivityTab extends HookWidget {
           itemBuilder: (context, index) {
             var activity = snapshot.parsedData!.Page!.activities![index]!;
 
-            return ActivityCard(activity: activity);
+            return ActivityCard(activity: activity, refetch: refetch);
           },
           itemCount: snapshot.parsedData!.Page!.activities!.length,
         ),

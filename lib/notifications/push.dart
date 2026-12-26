@@ -12,22 +12,22 @@ import 'package:myaniapp/routes.dart';
 class PushNotifications {
   factory PushNotifications() => _instance;
 
-  PushNotifications._private() {
+  PushNotifications._private();
+
+  Future<void> init() async {
+    if (!kIsWeb && !Platform.isAndroid) return;
+
     var android = const AndroidInitializationSettings('notification_icon');
     final linux = LinuxInitializationSettings(
       defaultActionName: "Open notification",
       defaultIcon: AssetsLinuxIcon("assets_icon.png"),
     );
 
-    _flutterLocalNotificationsPlugin.initialize(
+    await _flutterLocalNotificationsPlugin.initialize(
       settings: InitializationSettings(android: android, linux: linux),
       onDidReceiveBackgroundNotificationResponse: notificationTap,
       onDidReceiveNotificationResponse: notificationTap,
     );
-  }
-
-  void init() async {
-    if (!kIsWeb && !Platform.isAndroid) return;
 
     final NotificationAppLaunchDetails? notificationAppLaunchDetails =
         await _flutterLocalNotificationsPlugin
@@ -132,6 +132,29 @@ class PushNotifications {
     );
   }
 
+  static Future<NotificationDetails> followingRequestDetails({
+    String? avatar,
+  }) async {
+    Uint8List? avatarPicture = avatar != null
+        ? await getByteArrayFromUrl(avatar)
+        : null;
+
+    ByteArrayAndroidBitmap? largeIcon = avatarPicture != null
+        ? ByteArrayAndroidBitmap.fromBase64String(base64Encode(avatarPicture))
+        : null;
+
+    return NotificationDetails(
+      android: AndroidNotificationDetails(
+        NotificationChannels.followingRequestId,
+        NotificationChannels.followingRequestName,
+        channelDescription: 'Someone sent you a follow request',
+        importance: Importance.max,
+        priority: Priority.high,
+        largeIcon: largeIcon,
+      ),
+    );
+  }
+
   static Future<NotificationDetails> activityDetails({String? avatar}) async {
     Uint8List? avatarPicture = avatar != null
         ? await getByteArrayFromUrl(avatar)
@@ -214,6 +237,9 @@ class NotificationChannels {
 
   static const followingId = 'following_channel';
   static const followingName = 'Following';
+
+  static const followingRequestId = 'following_request_channel';
+  static const followingRequestName = 'Following Request';
 
   static const activityId = 'activity_channel';
   static const activityName = 'Activity';
