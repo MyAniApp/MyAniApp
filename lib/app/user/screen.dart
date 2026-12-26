@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -182,13 +183,14 @@ class FollowButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (user.privacy == .PRIVATE) {
+    if (user.privacy == .PRIVATE ||
+        ref.read(userProvider).value?.id == user.id) {
       return SizedBox();
     }
 
     return FloatingActionButton.extended(
       heroTag: null,
-      onPressed: () {
+      onPressed: () async {
         if (user.isFollowRequested == true) {
           mutationCancelFollowRequest(user.id).then((value) {
             onUserUpdate(
@@ -199,7 +201,12 @@ class FollowButton extends ConsumerWidget {
             );
           });
         } else {
-          mutationUserToggleFollow(user.id).then((value) {
+          final note = await showDialog<String?>(
+            context: context,
+            builder: (context) => FollowRequestDialog(),
+          );
+          if (note == null) return;
+          mutationUserToggleFollow(user.id, note).then((value) {
             onUserUpdate(
               user.copyWith(
                 isFollowing: value.parsedData?.ToggleFollow?.isFollowing,
@@ -224,6 +231,57 @@ class FollowButton extends ConsumerWidget {
                 ? Text("Request Sent")
                 : Text("Request To Follow")
           : Text("Follow"),
+    );
+  }
+}
+
+class FollowRequestDialog extends HookWidget {
+  const FollowRequestDialog({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final noteController = useTextEditingController();
+
+    return Dialog(
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: .start,
+          children: [
+            Text(
+              "Request to Follow",
+              style: context.theme.textTheme.titleMedium,
+            ),
+            SizedBox(height: 8),
+            Text("Add a note to your follow request. (Optional)"),
+            SizedBox(height: 8),
+            TextField(
+              maxLines: 3,
+              controller: noteController,
+              maxLength: 400,
+              decoration: InputDecoration(
+                border: OutlineInputBorder(),
+                hintText: "Optional note",
+              ),
+            ),
+            SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                TextButton(
+                  onPressed: () => context.pop(),
+                  child: Text("Cancel"),
+                ),
+                FilledButton(
+                  onPressed: () => context.pop(noteController.text),
+                  child: Text("Send"),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

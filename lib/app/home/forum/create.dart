@@ -77,7 +77,11 @@ class CreateThread extends HookConsumerWidget {
                   media: selectedMedias.value.map((m) => m.id).toList(),
                   categories: categories.map((c) => c.id).toList(),
                 ),
-              );
+              ).then((t) {
+                if (t.parsedData?.saveThread?.id != null && context.mounted) {
+                  context.replace(Routes.thread(t.parsedData!.saveThread!.id));
+                }
+              });
             },
             onPreviewPress: () {
               mockThread.value = Query$Thread$thread(

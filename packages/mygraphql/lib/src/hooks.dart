@@ -159,13 +159,18 @@ class _StreamHookState<T> extends HookState<QueryHookResult<T>, StreamHook<T>> {
       setState(() => _summary = GQLResponse(
             response: data,
             data: data['data'],
+            errors: req.errors,
+            linkError: req.linkError,
+            rawError: req.rawError,
             request: GQLRequest(
               _summary.request!.query,
               mergeResults: _summary.request!.mergeResults,
               parseData: _summary.request!.parseData,
               variables: variables,
             ),
-            parsedData: _summary.request?.parseData?.call(data['data']),
+            parsedData: data['data'] != null
+                ? _summary.request?.parseData?.call(data['data'])
+                : null,
           ));
 
       return _summary.parsedData;

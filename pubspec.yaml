@@ -46,6 +46,7 @@ dependencies:
   flutter_widget_from_html_core: ^0.17.4
   cached_network_image_ce: ^4.14.0
   material_hooks: ^0.1.0
+  timezone: ^0.11.2
 dev_dependencies:
   graphql_codegen: ^3.0.0
   flutter_test:

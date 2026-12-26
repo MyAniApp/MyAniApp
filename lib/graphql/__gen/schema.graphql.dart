@@ -4428,6 +4428,8 @@ Enum$SubmissionStatus fromJson$Enum$SubmissionStatus(String value) {
 enum Enum$ThreadCommentSort {
   ID,
   ID_DESC,
+  CREATED_AT,
+  CREATED_AT_DESC,
   $unknown;
 
   factory Enum$ThreadCommentSort.fromJson(String value) =>
@@ -4442,6 +4444,10 @@ String toJson$Enum$ThreadCommentSort(Enum$ThreadCommentSort e) {
       return r'ID';
     case Enum$ThreadCommentSort.ID_DESC:
       return r'ID_DESC';
+    case Enum$ThreadCommentSort.CREATED_AT:
+      return r'CREATED_AT';
+    case Enum$ThreadCommentSort.CREATED_AT_DESC:
+      return r'CREATED_AT_DESC';
     case Enum$ThreadCommentSort.$unknown:
       return r'$unknown';
   }
@@ -4453,6 +4459,10 @@ Enum$ThreadCommentSort fromJson$Enum$ThreadCommentSort(String value) {
       return Enum$ThreadCommentSort.ID;
     case r'ID_DESC':
       return Enum$ThreadCommentSort.ID_DESC;
+    case r'CREATED_AT':
+      return Enum$ThreadCommentSort.CREATED_AT;
+    case r'CREATED_AT_DESC':
+      return Enum$ThreadCommentSort.CREATED_AT_DESC;
     default:
       return Enum$ThreadCommentSort.$unknown;
   }

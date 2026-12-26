@@ -37,6 +37,7 @@ fragment ThisUser on User {
     activityMergeTime
     restrictMessagesToFollowing
     profileColor
+    timezoneName
   }
   mediaListOptions {
     scoreFormat
@@ -86,7 +87,7 @@ mutation UpdateUser(
   $profileColor: String
   $donatorBadge: String
   $notificationOptions: [NotificationOptionInput]
-  $timezone: String
+  $timezoneName: String
   $activityMergeTime: Int
   $animeListOptions: MediaListOptionsInput
   $mangaListOptions: MediaListOptionsInput
@@ -107,7 +108,7 @@ mutation UpdateUser(
     profileColor: $profileColor
     donatorBadge: $donatorBadge
     notificationOptions: $notificationOptions
-    timezone: $timezone
+    timezoneName: $timezoneName
     activityMergeTime: $activityMergeTime
     animeListOptions: $animeListOptions
     mangaListOptions: $mangaListOptions
@@ -116,5 +117,11 @@ mutation UpdateUser(
     disabledListActivity: $disabledListActivity
   ) {
     ...ThisUser
+  }
+}
+
+mutation DeleteCustomList($name: String, $type: MediaType) {
+  DeleteCustomList(customList: $name, type: $type) {
+    deleted
   }
 }

@@ -184,12 +184,16 @@ Future<GQLResponse> mutationSaveThread(
 
 Future<GQLResponse<Mutation$UserToggleFollow>> mutationUserToggleFollow(
   int userId,
+  String? note,
 ) {
   return gqlClient
       .query(
         GQLRequest(
           userToggleFollowQuery,
-          variables: Variables$Mutation$UserToggleFollow(id: userId).toJson(),
+          variables: Variables$Mutation$UserToggleFollow(
+            id: userId,
+            note: note,
+          ).toJson(),
           parseData: Mutation$UserToggleFollow.fromJson,
         ),
       )
@@ -269,6 +273,24 @@ Future<GQLResponse<Mutation$DeleteComment>> mutationDeleteComment(
           deleteCommentQuery,
           variables: Variables$Mutation$DeleteComment(id: commentId).toJson(),
           parseData: Mutation$DeleteComment.fromJson,
+        ),
+      )
+      .last;
+}
+
+Future<GQLResponse<Mutation$DeleteCustomList>> mutationDeleteCustomList(
+  String name,
+  Enum$MediaType type,
+) {
+  return gqlClient
+      .query(
+        GQLRequest(
+          deleteCustomListQuery,
+          variables: Variables$Mutation$DeleteCustomList(
+            name: name,
+            type: type,
+          ).toJson(),
+          parseData: Mutation$DeleteCustomList.fromJson,
         ),
       )
       .last;

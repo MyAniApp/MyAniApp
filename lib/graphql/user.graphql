@@ -65,8 +65,8 @@ query User($name: String) {
     }
 }
 
-mutation UserToggleFollow($id: Int) {
-    ToggleFollow(userId: $id) {
+mutation UserToggleFollow($id: Int, $note: String) {
+    ToggleFollow(userId: $id, note: $note) {
         id
         name
         isFollowing

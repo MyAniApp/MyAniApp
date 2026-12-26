@@ -573,6 +573,13 @@ const documentNodeQueryNotifications = DocumentNode(
                               selectionSet: null,
                             ),
                             FieldNode(
+                              name: NameNode(value: 'note'),
+                              alias: null,
+                              arguments: [],
+                              directives: [],
+                              selectionSet: null,
+                            ),
+                            FieldNode(
                               name: NameNode(value: 'user'),
                               alias: null,
                               arguments: [],
@@ -3491,6 +3498,7 @@ class Query$Notifications$Page$notifications$$FollowRequestNotification
     this.type,
     this.context,
     this.pending,
+    this.note,
     this.user,
     this.createdAt,
     this.$__typename = 'FollowRequestNotification',
@@ -3503,6 +3511,7 @@ class Query$Notifications$Page$notifications$$FollowRequestNotification
     final l$type = json['type'];
     final l$context = json['context'];
     final l$pending = json['pending'];
+    final l$note = json['note'];
     final l$user = json['user'];
     final l$createdAt = json['createdAt'];
     final l$$__typename = json['__typename'];
@@ -3513,6 +3522,7 @@ class Query$Notifications$Page$notifications$$FollowRequestNotification
           : fromJson$Enum$NotificationType((l$type as String)),
       context: (l$context as String?),
       pending: (l$pending as bool?),
+      note: (l$note as String?),
       user: l$user == null
           ? null
           : Fragment$UserFragment.fromJson((l$user as Map<String, dynamic>)),
@@ -3528,6 +3538,8 @@ class Query$Notifications$Page$notifications$$FollowRequestNotification
   final String? context;
 
   final bool? pending;
+
+  final String? note;
 
   final Fragment$UserFragment? user;
 
@@ -3547,6 +3559,8 @@ class Query$Notifications$Page$notifications$$FollowRequestNotification
     _resultData['context'] = l$context;
     final l$pending = pending;
     _resultData['pending'] = l$pending;
+    final l$note = note;
+    _resultData['note'] = l$note;
     final l$user = user;
     _resultData['user'] = l$user?.toJson();
     final l$createdAt = createdAt;
@@ -3562,6 +3576,7 @@ class Query$Notifications$Page$notifications$$FollowRequestNotification
     final l$type = type;
     final l$context = context;
     final l$pending = pending;
+    final l$note = note;
     final l$user = user;
     final l$createdAt = createdAt;
     final l$$__typename = $__typename;
@@ -3570,6 +3585,7 @@ class Query$Notifications$Page$notifications$$FollowRequestNotification
       l$type,
       l$context,
       l$pending,
+      l$note,
       l$user,
       l$createdAt,
       l$$__typename,
@@ -3604,6 +3620,11 @@ class Query$Notifications$Page$notifications$$FollowRequestNotification
     final l$pending = pending;
     final lOther$pending = other.pending;
     if (l$pending != lOther$pending) {
+      return false;
+    }
+    final l$note = note;
+    final lOther$note = other.note;
+    if (l$note != lOther$note) {
       return false;
     }
     final l$user = user;
@@ -3657,6 +3678,7 @@ abstract class CopyWith$Query$Notifications$Page$notifications$$FollowRequestNot
     Enum$NotificationType? type,
     String? context,
     bool? pending,
+    String? note,
     Fragment$UserFragment? user,
     int? createdAt,
     String? $__typename,
@@ -3691,6 +3713,7 @@ class _CopyWithImpl$Query$Notifications$Page$notifications$$FollowRequestNotific
     Object? type = _undefined,
     Object? context = _undefined,
     Object? pending = _undefined,
+    Object? note = _undefined,
     Object? user = _undefined,
     Object? createdAt = _undefined,
     Object? $__typename = _undefined,
@@ -3702,6 +3725,7 @@ class _CopyWithImpl$Query$Notifications$Page$notifications$$FollowRequestNotific
           : (type as Enum$NotificationType?),
       context: context == _undefined ? _instance.context : (context as String?),
       pending: pending == _undefined ? _instance.pending : (pending as bool?),
+      note: note == _undefined ? _instance.note : (note as String?),
       user: user == _undefined
           ? _instance.user
           : (user as Fragment$UserFragment?),
@@ -3740,6 +3764,7 @@ class _CopyWithStubImpl$Query$Notifications$Page$notifications$$FollowRequestNot
     Enum$NotificationType? type,
     String? context,
     bool? pending,
+    String? note,
     Fragment$UserFragment? user,
     int? createdAt,
     String? $__typename,

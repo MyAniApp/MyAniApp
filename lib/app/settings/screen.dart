@@ -6,6 +6,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:myaniapp/app/settings/widgets.dart';
+import 'package:myaniapp/common/dialogs/confirmation.dart';
 import 'package:myaniapp/common/markdown_editor.dart';
 import 'package:myaniapp/constants.dart';
 import 'package:myaniapp/extensions.dart';
@@ -130,615 +131,601 @@ class SettingsScreen extends HookConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.only(bottom: 8, left: 8, right: 8),
         children: [
-          SettingsSection(
-            title: "Appearance",
-            tiles: [
-              PopupSettingsTile(
-                title: "Theme",
-                icon: const Icon(Icons.palette),
-                value: settings.themeMode,
-                items: [
-                  PopupSettingItem(value: ThemeMode.light, label: "Light"),
-                  PopupSettingItem(value: ThemeMode.dark, label: "Dark"),
-                  PopupSettingItem(value: ThemeMode.system, label: "System"),
-                ],
-                onSelected: (value) =>
-                    ref.read(settingsProvider.notifier).updateThemeMode(value),
-              ),
-              PopupSettingsTile(
-                title: "Color",
-                value: settings.primaryColor ?? Colors.blue[500],
-                icon: const Icon(Icons.palette),
-                subtitle: Container(
-                  height: 20,
-                  width: 20,
-                  color: settings.primaryColor ?? Colors.blue[500],
-                ),
-                items: Colors.primaries
-                    .map(
-                      (e) => PopupSettingItem(
-                        value: e.shade500,
-                        label: null,
-                        child: Container(
-                          width: double.maxFinite,
-                          height: 40,
-                          color: e.shade500,
-                        ),
-                      ),
-                    )
-                    .toList(),
-                onSelected: (value) => ref
-                    .read(settingsProvider.notifier)
-                    .updatePrimaryColor(value),
-              ),
-              SwitchSettingsTile(
-                title: "Blur 18+ covers",
-                value: settings.blurCovers,
-                onChanged: (value) =>
-                    ref.read(settingsProvider.notifier).updateBlurCovers(value),
-              ),
-            ],
-          ),
+          _buildAppearance(ref),
           if (user.value != null) ...[
-            SettingsSection(
-              title: "Profile",
-              tiles: [
-                PopupSettingsTile(
-                  title: 'Profile Color',
-                  icon: Icon(Icons.palette),
-                  value: user.value?.options?.profileColor,
-                  onSelected: (value) =>
-                      mutationUpdateUser(
-                        Variables$Mutation$UpdateUser(profileColor: value),
-                      ).then(
-                        (value) => ref
-                            .read(userProvider.notifier)
-                            .updateUser(value.parsedData),
-                      ),
-                  subtitle: Container(
-                    color: switch (user.value?.options?.profileColor) {
-                      'blue' => defaultProfileColors['blue']!.hexToColor(),
-                      'purple' => defaultProfileColors['purple']!.hexToColor(),
-                      'green' => defaultProfileColors['green']!.hexToColor(),
-                      'orange' => defaultProfileColors['orange']!.hexToColor(),
-                      'red' => defaultProfileColors['red']!.hexToColor(),
-                      'pink' => defaultProfileColors['pink']!.hexToColor(),
-                      'gray' => defaultProfileColors['gray']!.hexToColor(),
-                      String() =>
-                        user.value?.options!.profileColor!.hexToColor(),
-                      null => null,
-                    },
-                    height: 20,
-                    width: 20,
-                  ),
-                  items: defaultProfileColors.entries
-                      .map(
-                        (entry) => PopupSettingItem(
-                          label: null,
-                          value: entry.key,
-                          child: Container(
-                            color: entry.value.hexToColor(),
-                            height: 40,
-                          ),
-                        ),
-                      )
-                      .toList(),
-                ),
-                SettingsTile(
-                  title: Text("About"),
-                  subtitle: Text("(Click to edit)"),
-                  onTap: () => MarkdownEditor.show(
-                    context,
-                    text: user.value!.about,
-                    onSave: (text) =>
-                        mutationUpdateUser(
-                          Variables$Mutation$UpdateUser(about: text),
-                        ).then(
-                          (value) => ref
-                              .read(userProvider.notifier)
-                              .updateUser(value.parsedData),
-                        ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Text(
-                    "(Click top right to visit site for more settings)",
-                    style: context.theme.textTheme.labelMedium?.copyWith(
-                      color: context.theme.hintColor,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            SettingsSection(
-              title: "Anime & Manga",
-              tiles: [
-                PopupSettingsTile(
-                  title: "Title Language",
-                  value: user.value?.options?.titleLanguage,
-                  items: [
-                    PopupSettingItem(
-                      value: Enum$UserTitleLanguage.NATIVE,
-                      label: Enum$UserTitleLanguage.NATIVE.name.capitalize(),
-                    ),
-                    PopupSettingItem(
-                      value: Enum$UserTitleLanguage.ROMAJI,
-                      label: Enum$UserTitleLanguage.ROMAJI.name.capitalize(),
-                    ),
-                    PopupSettingItem(
-                      value: Enum$UserTitleLanguage.ENGLISH,
-                      label: Enum$UserTitleLanguage.ENGLISH.name.capitalize(),
-                    ),
-                  ],
-                  onSelected: (value) =>
-                      mutationUpdateUser(
-                        Variables$Mutation$UpdateUser(titleLanguage: value),
-                      ).then(
-                        (value) => ref
-                            .read(userProvider.notifier)
-                            .updateUser(value.parsedData),
-                      ),
-                ),
-                PopupSettingsTile(
-                  title: "Staff & Character Name Language",
-                  value: user.value?.options?.staffNameLanguage,
-                  items: [
-                    PopupSettingItem(
-                      value: Enum$UserStaffNameLanguage.NATIVE,
-                      label: Enum$UserStaffNameLanguage.NATIVE.name
-                          .capitalize(),
-                    ),
-                    PopupSettingItem(
-                      value: Enum$UserStaffNameLanguage.ROMAJI,
-                      label: Enum$UserStaffNameLanguage.ROMAJI.name
-                          .capitalize(),
-                    ),
-                    PopupSettingItem(
-                      value: Enum$UserStaffNameLanguage.ROMAJI_WESTERN,
-                      label: Enum$UserStaffNameLanguage.ROMAJI_WESTERN.name
-                          .capitalize(),
-                    ),
-                  ],
-                  onSelected: (value) =>
-                      mutationUpdateUser(
-                        Variables$Mutation$UpdateUser(staffNameLanguage: value),
-                      ).then(
-                        (value) => ref
-                            .read(userProvider.notifier)
-                            .updateUser(value.parsedData),
-                      ),
-                ),
-                PopupSettingsTile(
-                  title: "Activity Time",
-                  value: user.value!.options!.activityMergeTime!,
-                  items: mergeTimes
-                      .map(
-                        (e) => PopupSettingItem(
-                          value: e,
-                          label: switch (e) {
-                            0 => 'Never',
-                            30 => '30 Minutes',
-                            60 => '1 Hour',
-                            120 => '2 Hours',
-                            180 => '3 Hours',
-                            360 => '6 Hours',
-                            720 => '12 Hours',
-                            1440 => '1 Day',
-                            2880 => '2 Days',
-                            4320 => '3 Days',
-                            10080 => '1 Week',
-                            20160 => '2 Weeks',
-                            29160 => 'Always',
-                            _ => e.toString(),
-                          },
-                        ),
-                      )
-                      .toList(),
-                  onSelected: (value) =>
-                      mutationUpdateUser(
-                        Variables$Mutation$UpdateUser(activityMergeTime: value),
-                      ).then(
-                        (value) => ref
-                            .read(userProvider.notifier)
-                            .updateUser(value.parsedData),
-                      ),
-                ),
-                SwitchSettingsTile(
-                  title: "Airing Anime Notifications",
-                  value: user.value!.options!.airingNotifications!,
-                  onChanged: (value) =>
-                      mutationUpdateUser(
-                        Variables$Mutation$UpdateUser(
-                          airingNotifications: value,
-                        ),
-                      ).then(
-                        (value) => ref
-                            .read(userProvider.notifier)
-                            .updateUser(value.parsedData),
-                      ),
-                ),
-                if (!hideAdultContent) ...[
-                  SwitchSettingsTile(
-                    title: "Dsiplay 18+ Content",
-                    value: user.value!.options!.displayAdultContent!,
-                    onChanged: (value) =>
-                        mutationUpdateUser(
-                          Variables$Mutation$UpdateUser(
-                            displayAdultContent: value,
-                          ),
-                        ).then(
-                          (value) => ref
-                              .read(userProvider.notifier)
-                              .updateUser(value.parsedData),
-                        ),
-                  ),
-                  SwitchSettingsTile(
-                    title: "Include 18+ Media on Browse Page by Default",
-                    value:
-                        user.value!.options!.includeAdultContentInSearch ??
-                        true,
-                    onChanged: (value) =>
-                        mutationUpdateUser(
-                          Variables$Mutation$UpdateUser(
-                            includeAdultContentInSearch: value,
-                          ),
-                        ).then(
-                          (value) => ref
-                              .read(userProvider.notifier)
-                              .updateUser(value.parsedData),
-                        ),
-                  ),
-                ],
-              ],
-            ),
+            _buildProfile(user, ref, context),
+            _buildAnimeManga(user, ref),
           ],
-          if (user.value != null)
-            SettingsSection(
-              title: "Lists",
-              tiles: [
-                PopupSettingsTile(
-                  title: "Scoring System",
-                  value: user.value!.mediaListOptions!.scoreFormat!,
-                  items: [
-                    for (var score in Enum$ScoreFormat.values.noUnknown)
-                      PopupSettingItem(
-                        value: score,
-                        label: switch (score) {
-                          Enum$ScoreFormat.POINT_3 =>
-                            "3 Point Smiley ${scoreToText(score, 3)}",
-                          Enum$ScoreFormat.POINT_5 =>
-                            "5 Point ${scoreToText(score, 3)}",
-                          Enum$ScoreFormat.POINT_10 =>
-                            "10 Point ${scoreToText(score, 5)}",
-                          Enum$ScoreFormat.POINT_10_DECIMAL =>
-                            "10 Point Decimal ${scoreToText(score, 5.5)}",
-                          Enum$ScoreFormat.POINT_100 =>
-                            "100 Point ${scoreToText(score, 50)}",
-                          _ => "",
-                        },
-                      ),
-                  ],
-                  onSelected: (value) =>
-                      mutationUpdateUser(
-                        Variables$Mutation$UpdateUser(scoreFormat: value),
-                      ).then(
-                        (value) => ref
-                            .read(userProvider.notifier)
-                            .updateUser(value.parsedData),
-                      ),
-                ),
-                PopupSettingsTile(
-                  title: "Default List Order",
-                  value: user.value!.mediaListOptions!.rowOrder!,
-                  items: [
-                    PopupSettingItem(value: "score", label: "Score"),
-                    PopupSettingItem(value: "title", label: "Title"),
-                    PopupSettingItem(value: "updatedAt", label: "Last Updated"),
-                    PopupSettingItem(value: "id", label: "Last Added"),
-                  ],
-                  onSelected: (value) =>
-                      mutationUpdateUser(
-                        Variables$Mutation$UpdateUser(rowOrder: value),
-                      ).then(
-                        (value) => ref
-                            .read(userProvider.notifier)
-                            .updateUser(value.parsedData),
-                      ),
-                ),
-                MultiPopupSettingsTile(
-                  title: "Split Completed List Section By Format",
-                  initialValues: [
-                    user
+          if (user.value != null) _buildLists(user, ref, context),
+          _buildCache(snapshot, manager, context, refreshKey),
+        ],
+      ),
+    );
+  }
+
+  SettingsSection _buildCache(
+    AsyncSnapshot<int> snapshot,
+    BaseCacheManager manager,
+    BuildContext context,
+    ValueNotifier<int> refreshKey,
+  ) {
+    return SettingsSection(
+      title: "Cache",
+      tiles: [
+        SettingsTile(
+          title: Text("Clear Image Cache"),
+          subtitle: Text(
+            snapshot.connectionState == ConnectionState.done
+                ? "${((snapshot.data ?? 0) / (1024 * 1024)).toStringAsFixed(2)} MB"
+                : "Loading...",
+          ),
+          onTap: snapshot.connectionState != ConnectionState.done
+              ? null
+              : () async {
+                  if (manager is! DefaultCacheManager) return;
+
+                  await manager.emptyCache();
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text("Image cache cleared")),
+                    );
+                  }
+                  refreshKey.value++;
+                },
+        ),
+        SettingsTile(
+          title: Text("Clear Request Cache"),
+          onTap: () async {
+            gqlClient.cache.store.clear();
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text("Request cache cleared")));
+          },
+        ),
+      ],
+    );
+  }
+
+  SettingsSection _buildLists(
+    AsyncValue<Fragment$ThisUser?> user,
+    WidgetRef ref,
+    BuildContext context,
+  ) {
+    var settings = ref.watch(settingsProvider);
+
+    return SettingsSection(
+      title: "Lists",
+      tiles: [
+        PopupSettingsTile(
+          title: "Scoring System",
+          value: user.value!.mediaListOptions!.scoreFormat!,
+          items: [
+            for (var score in Enum$ScoreFormat.values.noUnknown)
+              PopupSettingItem(
+                value: score,
+                label: switch (score) {
+                  Enum$ScoreFormat.POINT_3 =>
+                    "3 Point Smiley ${scoreToText(score, 3)}",
+                  Enum$ScoreFormat.POINT_5 =>
+                    "5 Point ${scoreToText(score, 3)}",
+                  Enum$ScoreFormat.POINT_10 =>
+                    "10 Point ${scoreToText(score, 5)}",
+                  Enum$ScoreFormat.POINT_10_DECIMAL =>
+                    "10 Point Decimal ${scoreToText(score, 5.5)}",
+                  Enum$ScoreFormat.POINT_100 =>
+                    "100 Point ${scoreToText(score, 50)}",
+                  _ => "",
+                },
+              ),
+          ],
+          onSelected: (value) => mutationUpdateUser(
+            Variables$Mutation$UpdateUser(scoreFormat: value),
+          ).then((value) => ref.read(userProvider.notifier).refreshCache()),
+        ),
+        PopupSettingsTile(
+          title: "Default List Order",
+          value: user.value!.mediaListOptions!.rowOrder!,
+          items: [
+            PopupSettingItem(value: "score", label: "Score"),
+            PopupSettingItem(value: "title", label: "Title"),
+            PopupSettingItem(value: "updatedAt", label: "Last Updated"),
+            PopupSettingItem(value: "id", label: "Last Added"),
+          ],
+          onSelected: (value) => mutationUpdateUser(
+            Variables$Mutation$UpdateUser(rowOrder: value),
+          ).then((value) => ref.read(userProvider.notifier).refreshCache()),
+        ),
+        MultiPopupSettingsTile(
+          title: "Split Completed List Section By Format",
+          initialValues: [
+            user
+                        .value!
+                        .mediaListOptions!
+                        .animeList!
+                        .splitCompletedSectionByFormat ==
+                    true
+                ? "anime"
+                : null,
+            user
+                        .value!
+                        .mediaListOptions!
+                        .mangaList!
+                        .splitCompletedSectionByFormat ==
+                    true
+                ? "manga"
+                : null,
+          ],
+          items: [
+            PopupSettingCheckbox(value: "anime", label: "Anime"),
+            PopupSettingCheckbox(value: "manga", label: "Manga"),
+          ],
+          onSaved: (values) {
+            if (values.contains("anime")) {
+              mutationUpdateUser(
+                Variables$Mutation$UpdateUser(
+                  animeListOptions: Input$MediaListOptionsInput(
+                    splitCompletedSectionByFormat:
+                        !(user
                                 .value!
                                 .mediaListOptions!
                                 .animeList!
-                                .splitCompletedSectionByFormat ==
-                            true
-                        ? "anime"
-                        : null,
-                    user
+                                .splitCompletedSectionByFormat ??
+                            false),
+                  ),
+                ),
+              ).then((value) => ref.read(userProvider.notifier).refreshCache());
+            }
+            if (values.contains("manga")) {
+              mutationUpdateUser(
+                Variables$Mutation$UpdateUser(
+                  mangaListOptions: Input$MediaListOptionsInput(
+                    splitCompletedSectionByFormat:
+                        !(user
                                 .value!
                                 .mediaListOptions!
                                 .mangaList!
-                                .splitCompletedSectionByFormat ==
-                            true
-                        ? "manga"
-                        : null,
-                  ],
-                  items: [
-                    PopupSettingCheckbox(value: "anime", label: "Anime"),
-                    PopupSettingCheckbox(value: "manga", label: "Manga"),
-                  ],
-                  onSaved: (values) {
-                    if (values.contains("anime")) {
-                      mutationUpdateUser(
-                        Variables$Mutation$UpdateUser(
-                          animeListOptions: Input$MediaListOptionsInput(
-                            splitCompletedSectionByFormat:
-                                !(user
-                                        .value!
-                                        .mediaListOptions!
-                                        .animeList!
-                                        .splitCompletedSectionByFormat ??
-                                    false),
-                          ),
-                        ),
-                      ).then(
-                        (value) => ref
-                            .read(userProvider.notifier)
-                            .updateUser(value.parsedData),
-                      );
-                    }
-                    if (values.contains("manga")) {
-                      mutationUpdateUser(
-                        Variables$Mutation$UpdateUser(
-                          mangaListOptions: Input$MediaListOptionsInput(
-                            splitCompletedSectionByFormat:
-                                !(user
-                                        .value!
-                                        .mediaListOptions!
-                                        .mangaList!
-                                        .splitCompletedSectionByFormat ??
-                                    false),
-                          ),
-                        ),
-                      ).then(
-                        (value) => ref
-                            .read(userProvider.notifier)
-                            .updateUser(value.parsedData),
-                      );
-                    }
+                                .splitCompletedSectionByFormat ??
+                            false),
+                  ),
+                ),
+              ).then((value) => ref.read(userProvider.notifier).refreshCache());
+            }
 
-                    if (values.length == 1 && values.first == null) {
-                      mutationUpdateUser(
-                        Variables$Mutation$UpdateUser(
-                          mangaListOptions: Input$MediaListOptionsInput(
-                            splitCompletedSectionByFormat: false,
-                          ),
-                          animeListOptions: Input$MediaListOptionsInput(
-                            splitCompletedSectionByFormat: false,
-                          ),
-                        ),
-                      ).then(
-                        (value) => ref
-                            .read(userProvider.notifier)
-                            .updateUser(value.parsedData),
-                      );
-                    }
-                  },
-                ),
-                if (user.value!.mediaListOptions!.scoreFormat != .POINT_3)
-                  SwitchSettingsTile(
-                    title: "Advaced Scores",
-                    value:
-                        user
-                            .value!
-                            .mediaListOptions!
-                            .animeList!
-                            .advancedScoringEnabled ??
-                        false,
-                    onChanged: (value) =>
-                        mutationUpdateUser(
-                          Variables$Mutation$UpdateUser(
-                            animeListOptions: Input$MediaListOptionsInput(
-                              advancedScoringEnabled: value,
-                            ),
-                          ),
-                        ).then(
-                          (value) => ref
-                              .read(userProvider.notifier)
-                              .updateUser(value.parsedData),
-                        ),
+            if (values.length == 1 && values.first == null) {
+              mutationUpdateUser(
+                Variables$Mutation$UpdateUser(
+                  mangaListOptions: Input$MediaListOptionsInput(
+                    splitCompletedSectionByFormat: false,
                   ),
-                if (user
-                        .value!
-                        .mediaListOptions!
-                        .animeList!
-                        .advancedScoringEnabled ==
-                    true)
-                  CustomListSetting(
-                    initialList: user
-                        .value!
-                        .mediaListOptions!
-                        .animeList!
-                        .advancedScoring!,
-                    onUpdate: (values) =>
-                        mutationUpdateUser(
-                          Variables$Mutation$UpdateUser(
-                            animeListOptions: Input$MediaListOptionsInput(
-                              advancedScoring: values,
-                            ),
-                          ),
-                        ).then(
-                          (v) => ref
-                              .read(userProvider.notifier)
-                              .updateUser(v.parsedData),
-                        ),
-                    title: "Advaced Scores Category",
+                  animeListOptions: Input$MediaListOptionsInput(
+                    splitCompletedSectionByFormat: false,
                   ),
-                PopupSettingsTile(
-                  title: "Default Home Page List",
-                  value: settings.defaultHomeList,
-                  onSelected: (value) => ref
-                      .read(settingsProvider.notifier)
-                      .updateDefaultHomeList(value),
-                  items: [
-                    PopupSettingItem(
-                      value: Enum$MediaType.ANIME,
-                      label: "Anime",
-                    ),
-                    PopupSettingItem(
-                      value: Enum$MediaType.MANGA,
-                      label: "Manga",
-                    ),
-                  ],
                 ),
-                SettingsTile(
-                  title: Text("Reorder Anime List"),
-                  onTap: () async {
-                    final initialList = combineList(
-                      user.value!.mediaListOptions!.animeList!.customLists!,
-                      user
-                                  .value!
-                                  .mediaListOptions!
-                                  .animeList!
-                                  .splitCompletedSectionByFormat ==
-                              true
-                          ? defaultSectionOrder[1]['anime']!
-                          : defaultSectionOrder[0]['anime']!,
-                    );
-                    final updatedList = await showDialog<List<String?>>(
-                      context: context,
-                      builder: (context) =>
-                          ReorderSections(initialList: initialList),
-                    );
-                    if (updatedList != null &&
-                        !updatedList.equals(initialList)) {
-                      mutationUpdateUser(
-                        Variables$Mutation$UpdateUser(
-                          animeListOptions: Input$MediaListOptionsInput(
-                            sectionOrder: updatedList,
-                          ),
-                        ),
-                      ).then(
-                        (value) => ref
-                            .read(userProvider.notifier)
-                            .updateUser(value.parsedData),
-                      );
-                    }
-                  },
+              ).then((value) => ref.read(userProvider.notifier).refreshCache());
+            }
+          },
+        ),
+        if (user.value!.mediaListOptions!.scoreFormat != .POINT_3)
+          SwitchSettingsTile(
+            title: "Advanced Scores",
+            value:
+                user
+                    .value!
+                    .mediaListOptions!
+                    .animeList!
+                    .advancedScoringEnabled ??
+                false,
+            onChanged: (value) => mutationUpdateUser(
+              Variables$Mutation$UpdateUser(
+                animeListOptions: Input$MediaListOptionsInput(
+                  advancedScoringEnabled: value,
                 ),
-                SettingsTile(
-                  title: Text("Reorder Manga List"),
-                  onTap: () async {
-                    final initialList = combineList(
-                      user.value!.mediaListOptions!.mangaList!.customLists!,
-                      user
-                                  .value!
-                                  .mediaListOptions!
-                                  .mangaList!
-                                  .splitCompletedSectionByFormat ==
-                              true
-                          ? defaultSectionOrder[1]['manga']!
-                          : defaultSectionOrder[0]['manga']!,
-                    );
-                    final updatedList = await showDialog<List<String?>>(
-                      context: context,
-                      builder: (context) =>
-                          ReorderSections(initialList: initialList),
-                    );
-                    if (updatedList != null &&
-                        !updatedList.equals(initialList)) {
-                      mutationUpdateUser(
-                        Variables$Mutation$UpdateUser(
-                          mangaListOptions: Input$MediaListOptionsInput(
-                            sectionOrder: updatedList,
-                          ),
-                        ),
-                      ).then(
-                        (value) => ref
-                            .read(userProvider.notifier)
-                            .updateUser(value.parsedData),
-                      );
-                    }
-                  },
+              ),
+            ).then((value) => ref.read(userProvider.notifier).refreshCache()),
+          ),
+        if (user.value!.mediaListOptions!.animeList!.advancedScoringEnabled ==
+            true)
+          CustomListSetting.score(
+            initialList:
+                user.value!.mediaListOptions!.animeList!.advancedScoring!,
+            onUpdate: (values) => mutationUpdateUser(
+              Variables$Mutation$UpdateUser(
+                animeListOptions: Input$MediaListOptionsInput(
+                  advancedScoring: values,
                 ),
-                CustomListSetting(
-                  title: "Custom Anime List",
-                  initialList:
-                      user.value!.mediaListOptions!.animeList!.customLists ??
-                      [],
-                  onUpdate: (values) =>
-                      mutationUpdateUser(
-                        Variables$Mutation$UpdateUser(
-                          animeListOptions: Input$MediaListOptionsInput(
-                            customLists: values,
-                          ),
-                        ),
-                      ).then(
-                        (value) => ref
-                            .read(userProvider.notifier)
-                            .updateUser(value.parsedData),
-                      ),
+              ),
+            ).then((v) => ref.read(userProvider.notifier).refreshCache()),
+            title: "Advanced Scores Category",
+          ),
+        PopupSettingsTile(
+          title: "Default Home Page List",
+          value: settings.defaultHomeList,
+          onSelected: (value) =>
+              ref.read(settingsProvider.notifier).updateDefaultHomeList(value),
+          items: [
+            PopupSettingItem(value: Enum$MediaType.ANIME, label: "Anime"),
+            PopupSettingItem(value: Enum$MediaType.MANGA, label: "Manga"),
+          ],
+        ),
+        SettingsTile(
+          title: Text("Reorder Anime List"),
+          onTap: () async {
+            final initialList = combineList(
+              user.value!.mediaListOptions!.animeList!.customLists!,
+              user
+                          .value!
+                          .mediaListOptions!
+                          .animeList!
+                          .splitCompletedSectionByFormat ==
+                      true
+                  ? defaultSectionOrder[1]['anime']!
+                  : defaultSectionOrder[0]['anime']!,
+            );
+            final updatedList = await showDialog<List<String?>>(
+              context: context,
+              builder: (context) => ReorderSections(initialList: initialList),
+            );
+            if (updatedList != null && !updatedList.equals(initialList)) {
+              mutationUpdateUser(
+                Variables$Mutation$UpdateUser(
+                  animeListOptions: Input$MediaListOptionsInput(
+                    sectionOrder: updatedList,
+                  ),
                 ),
-                CustomListSetting(
-                  title: "Custom Manga List",
-                  initialList:
-                      user.value!.mediaListOptions!.mangaList!.customLists ??
-                      [],
-                  onUpdate: (values) =>
-                      mutationUpdateUser(
-                        Variables$Mutation$UpdateUser(
-                          mangaListOptions: Input$MediaListOptionsInput(
-                            customLists: values,
-                          ),
-                        ),
-                      ).then(
-                        (value) => ref
-                            .read(userProvider.notifier)
-                            .updateUser(value.parsedData),
-                      ),
+              ).then((value) => ref.read(userProvider.notifier).refreshCache());
+            }
+          },
+        ),
+        SettingsTile(
+          title: Text("Reorder Manga List"),
+          onTap: () async {
+            final initialList = combineList(
+              user.value!.mediaListOptions!.mangaList!.customLists!,
+              user
+                          .value!
+                          .mediaListOptions!
+                          .mangaList!
+                          .splitCompletedSectionByFormat ==
+                      true
+                  ? defaultSectionOrder[1]['manga']!
+                  : defaultSectionOrder[0]['manga']!,
+            );
+            final updatedList = await showDialog<List<String?>>(
+              context: context,
+              builder: (context) => ReorderSections(initialList: initialList),
+            );
+            if (updatedList != null && !updatedList.equals(initialList)) {
+              mutationUpdateUser(
+                Variables$Mutation$UpdateUser(
+                  mangaListOptions: Input$MediaListOptionsInput(
+                    sectionOrder: updatedList,
+                  ),
                 ),
-              ],
+              ).then((value) => ref.read(userProvider.notifier).refreshCache());
+            }
+          },
+        ),
+        CustomListSetting.sort(
+          title: "Custom Anime List",
+          initialList:
+              user.value!.mediaListOptions!.animeList!.customLists ?? [],
+          onUpdate: (values) => mutationUpdateUser(
+            Variables$Mutation$UpdateUser(
+              animeListOptions: Input$MediaListOptionsInput(
+                customLists: values,
+              ),
             ),
-          SettingsSection(
-            title: "Cache",
-            tiles: [
-              SettingsTile(
-                title: Text("Clear Image Cache"),
-                subtitle: Text(
-                  snapshot.connectionState == ConnectionState.done
-                      ? "${((snapshot.data ?? 0) / (1024 * 1024)).toStringAsFixed(2)} MB"
-                      : "Loading...",
-                ),
-                onTap: snapshot.connectionState != ConnectionState.done
-                    ? null
-                    : () async {
-                        if (manager is! DefaultCacheManager) return;
-
-                        await manager.emptyCache();
-                        if (context.mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text("Image cache cleared")),
-                          );
-                        }
-                        refreshKey.value++;
-                      },
-              ),
-              SettingsTile(
-                title: Text("Clear Request Cache"),
-                onTap: () async {
-                  gqlClient.cache.store.clear();
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text("Request cache cleared")),
+          ).then((value) => ref.read(userProvider.notifier).refreshCache()),
+          onDelete: (list) {
+            mutationDeleteCustomList(list, .ANIME).then((value) {
+              ref
+                  .read(userProvider.notifier)
+                  .updateUser(
+                    ref
+                        .read(userProvider)
+                        .value
+                        ?.copyWith(
+                          mediaListOptions: ref
+                              .read(userProvider)
+                              .value
+                              ?.mediaListOptions
+                              ?.copyWith(
+                                animeList: ref
+                                    .read(userProvider)
+                                    .value
+                                    ?.mediaListOptions
+                                    ?.animeList
+                                    ?.copyWith(
+                                      customLists:
+                                          ref
+                                              .read(userProvider)
+                                              .value
+                                              ?.mediaListOptions
+                                              ?.animeList
+                                              ?.customLists
+                                              ?.where((e) => e != list)
+                                              .toList() ??
+                                          [],
+                                    ),
+                              ),
+                        ),
                   );
-                },
+            });
+          },
+        ),
+        CustomListSetting.sort(
+          title: "Custom Manga List",
+          initialList:
+              user.value!.mediaListOptions!.mangaList!.customLists ?? [],
+          onUpdate: (values) => mutationUpdateUser(
+            Variables$Mutation$UpdateUser(
+              mangaListOptions: Input$MediaListOptionsInput(
+                customLists: values,
               ),
-            ],
+            ),
+          ).then((value) => ref.read(userProvider.notifier).refreshCache()),
+          onDelete: (list) {
+            mutationDeleteCustomList(list, .MANGA).then((value) {
+              ref
+                  .read(userProvider.notifier)
+                  .updateUser(
+                    ref
+                        .read(userProvider)
+                        .value
+                        ?.copyWith(
+                          mediaListOptions: ref
+                              .read(userProvider)
+                              .value
+                              ?.mediaListOptions
+                              ?.copyWith(
+                                mangaList: ref
+                                    .read(userProvider)
+                                    .value
+                                    ?.mediaListOptions
+                                    ?.mangaList
+                                    ?.copyWith(
+                                      customLists:
+                                          ref
+                                              .read(userProvider)
+                                              .value
+                                              ?.mediaListOptions
+                                              ?.mangaList
+                                              ?.customLists
+                                              ?.where((e) => e != list)
+                                              .toList() ??
+                                          [],
+                                    ),
+                              ),
+                        ),
+                  );
+            });
+          },
+        ),
+      ],
+    );
+  }
+
+  SettingsSection _buildAnimeManga(
+    AsyncValue<Fragment$ThisUser?> user,
+    WidgetRef ref,
+  ) {
+    return SettingsSection(
+      title: "Anime & Manga",
+      tiles: [
+        PopupSettingsTile(
+          title: "Title Language",
+          value: user.value?.options?.titleLanguage,
+          items: [
+            PopupSettingItem(
+              value: Enum$UserTitleLanguage.NATIVE,
+              label: Enum$UserTitleLanguage.NATIVE.name.capitalize(),
+            ),
+            PopupSettingItem(
+              value: Enum$UserTitleLanguage.ROMAJI,
+              label: Enum$UserTitleLanguage.ROMAJI.name.capitalize(),
+            ),
+            PopupSettingItem(
+              value: Enum$UserTitleLanguage.ENGLISH,
+              label: Enum$UserTitleLanguage.ENGLISH.name.capitalize(),
+            ),
+          ],
+          onSelected: (value) => mutationUpdateUser(
+            Variables$Mutation$UpdateUser(titleLanguage: value),
+          ).then((value) => ref.read(userProvider.notifier).refreshCache()),
+        ),
+        PopupSettingsTile(
+          title: "Staff & Character Name Language",
+          value: user.value?.options?.staffNameLanguage,
+          items: [
+            PopupSettingItem(
+              value: Enum$UserStaffNameLanguage.NATIVE,
+              label: Enum$UserStaffNameLanguage.NATIVE.name.capitalize(),
+            ),
+            PopupSettingItem(
+              value: Enum$UserStaffNameLanguage.ROMAJI,
+              label: Enum$UserStaffNameLanguage.ROMAJI.name.capitalize(),
+            ),
+            PopupSettingItem(
+              value: Enum$UserStaffNameLanguage.ROMAJI_WESTERN,
+              label: Enum$UserStaffNameLanguage.ROMAJI_WESTERN.name
+                  .capitalize(),
+            ),
+          ],
+          onSelected: (value) => mutationUpdateUser(
+            Variables$Mutation$UpdateUser(staffNameLanguage: value),
+          ).then((value) => ref.read(userProvider.notifier).refreshCache()),
+        ),
+        PopupSettingsTile(
+          title: "Activity Time",
+          value: user.value!.options!.activityMergeTime!,
+          items: mergeTimes
+              .map(
+                (e) => PopupSettingItem(
+                  value: e,
+                  label: switch (e) {
+                    0 => 'Never',
+                    30 => '30 Minutes',
+                    60 => '1 Hour',
+                    120 => '2 Hours',
+                    180 => '3 Hours',
+                    360 => '6 Hours',
+                    720 => '12 Hours',
+                    1440 => '1 Day',
+                    2880 => '2 Days',
+                    4320 => '3 Days',
+                    10080 => '1 Week',
+                    20160 => '2 Weeks',
+                    29160 => 'Always',
+                    _ => e.toString(),
+                  },
+                ),
+              )
+              .toList(),
+          onSelected: (value) => mutationUpdateUser(
+            Variables$Mutation$UpdateUser(activityMergeTime: value),
+          ).then((value) => ref.read(userProvider.notifier).refreshCache()),
+        ),
+        SwitchSettingsTile(
+          title: "Airing Anime Notifications",
+          value: user.value!.options!.airingNotifications!,
+          onChanged: (value) => mutationUpdateUser(
+            Variables$Mutation$UpdateUser(airingNotifications: value),
+          ).then((value) => ref.read(userProvider.notifier).refreshCache()),
+        ),
+        if (!hideAdultContent) ...[
+          SwitchSettingsTile(
+            title: "Dsiplay 18+ Content",
+            value: user.value!.options!.displayAdultContent!,
+            onChanged: (value) => mutationUpdateUser(
+              Variables$Mutation$UpdateUser(displayAdultContent: value),
+            ).then((value) => ref.read(userProvider.notifier).refreshCache()),
+          ),
+          SwitchSettingsTile(
+            title: "Include 18+ Media on Browse Page by Default",
+            value: user.value!.options!.includeAdultContentInSearch ?? true,
+            onChanged: (value) => mutationUpdateUser(
+              Variables$Mutation$UpdateUser(includeAdultContentInSearch: value),
+            ).then((value) => ref.read(userProvider.notifier).refreshCache()),
           ),
         ],
-      ),
+      ],
+    );
+  }
+
+  SettingsSection _buildProfile(
+    AsyncValue<Fragment$ThisUser?> user,
+    WidgetRef ref,
+    BuildContext context,
+  ) {
+    return SettingsSection(
+      title: "Profile",
+      tiles: [
+        PopupSettingsTile(
+          title: 'Profile Color',
+          icon: Icon(Icons.palette),
+          value: user.value?.options?.profileColor,
+          onSelected: (value) => mutationUpdateUser(
+            Variables$Mutation$UpdateUser(profileColor: value),
+          ).then((value) => ref.read(userProvider.notifier).refreshCache()),
+          subtitle: Container(
+            color: switch (user.value?.options?.profileColor) {
+              'blue' => defaultProfileColors['blue']!.hexToColor(),
+              'purple' => defaultProfileColors['purple']!.hexToColor(),
+              'green' => defaultProfileColors['green']!.hexToColor(),
+              'orange' => defaultProfileColors['orange']!.hexToColor(),
+              'red' => defaultProfileColors['red']!.hexToColor(),
+              'pink' => defaultProfileColors['pink']!.hexToColor(),
+              'gray' => defaultProfileColors['gray']!.hexToColor(),
+              String() => user.value?.options!.profileColor!.hexToColor(),
+              null => null,
+            },
+            height: 20,
+            width: 20,
+          ),
+          items: defaultProfileColors.entries
+              .map(
+                (entry) => PopupSettingItem(
+                  label: null,
+                  value: entry.key,
+                  child: Container(color: entry.value.hexToColor(), height: 40),
+                ),
+              )
+              .toList(),
+        ),
+        SettingsTile(
+          title: Text("About"),
+          subtitle: Text("(Click to edit)"),
+          onTap: () => MarkdownEditor.show(
+            context,
+            text: user.value!.about,
+            onSave: (text) => mutationUpdateUser(
+              Variables$Mutation$UpdateUser(about: text),
+            ).then((value) => ref.read(userProvider.notifier).refreshCache()),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Text(
+            "(Click top right to visit site for more settings)",
+            style: context.theme.textTheme.labelMedium?.copyWith(
+              color: context.theme.hintColor,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  SettingsSection _buildAppearance(WidgetRef ref) {
+    var settings = ref.watch(settingsProvider);
+
+    return SettingsSection(
+      title: "Appearance",
+      tiles: [
+        PopupSettingsTile(
+          title: "Theme",
+          icon: const Icon(Icons.palette),
+          value: settings.themeMode,
+          items: [
+            PopupSettingItem(value: ThemeMode.light, label: "Light"),
+            PopupSettingItem(value: ThemeMode.dark, label: "Dark"),
+            PopupSettingItem(value: ThemeMode.system, label: "System"),
+          ],
+          onSelected: (value) =>
+              ref.read(settingsProvider.notifier).updateThemeMode(value),
+        ),
+        PopupSettingsTile(
+          title: "Color",
+          value: settings.primaryColor ?? Colors.blue[500],
+          icon: const Icon(Icons.palette),
+          subtitle: Container(
+            height: 20,
+            width: 20,
+            color: settings.primaryColor ?? Colors.blue[500],
+          ),
+          items: Colors.primaries
+              .map(
+                (e) => PopupSettingItem(
+                  value: e.shade500,
+                  label: null,
+                  child: Container(
+                    width: double.maxFinite,
+                    height: 40,
+                    color: e.shade500,
+                  ),
+                ),
+              )
+              .toList(),
+          onSelected: (value) =>
+              ref.read(settingsProvider.notifier).updatePrimaryColor(value),
+        ),
+        SwitchSettingsTile(
+          title: "Blur 18+ covers",
+          value: settings.blurCovers,
+          onChanged: (value) =>
+              ref.read(settingsProvider.notifier).updateBlurCovers(value),
+        ),
+      ],
     );
   }
 
@@ -806,18 +793,69 @@ class CustomListSetting extends HookWidget {
     required this.initialList,
     required this.onUpdate,
     required this.title,
-  });
+    this.onDelete,
+  }) : isScore = false,
+       sort = false;
+
+  const CustomListSetting.score({
+    super.key,
+    required this.initialList,
+    required this.onUpdate,
+    required this.title,
+  }) : isScore = true,
+       onDelete = null,
+       sort = false;
+
+  const CustomListSetting.sort({
+    super.key,
+    required this.initialList,
+    required this.onUpdate,
+    required this.title,
+    this.onDelete,
+  }) : isScore = false,
+       sort = true;
 
   final List<String?> initialList;
   final String title;
   final Function(List<String?> values) onUpdate;
+  final Function(String list)? onDelete;
+  final bool isScore;
+  final bool sort;
 
   @override
   Widget build(BuildContext context) {
     final customLists = useState([...initialList]);
 
+    useEffect(() {
+      if (initialList.length != customLists.value.length) {
+        customLists.value = [...initialList];
+      }
+      return null;
+    }, [initialList]);
+
     return SettingsTile(
-      title: Text(title),
+      title: Row(
+        crossAxisAlignment: .center,
+        mainAxisAlignment: .spaceBetween,
+        children: [
+          Text(title),
+          if (sort)
+            IconButton(
+              onPressed: () async {
+                final updatedList = await showDialog<List<String?>>(
+                  context: context,
+                  builder: (context) =>
+                      ReorderSections(initialList: initialList),
+                );
+                if (updatedList != null && !updatedList.equals(initialList)) {
+                  customLists.value = [...updatedList];
+                  onUpdate(updatedList);
+                }
+              },
+              icon: Icon(Icons.sort),
+            ),
+        ],
+      ),
       subtitle: DefaultTextStyle(
         style: TextStyle(),
         child: Column(
@@ -836,9 +874,16 @@ class CustomListSetting extends HookWidget {
                           ..replaceRange(idx, idx + 1, [value]),
                       ];
                     },
-                    onDelete: () => customLists.value = [
-                      ...customLists.value..removeAt(idx),
-                    ],
+                    onDelete: isScore
+                        ? () => customLists.value = [
+                            ...customLists.value..removeAt(idx),
+                          ]
+                        : () => ConfirmationDialog.show(
+                            context,
+                            delete: true,
+                            "list \"${list}\" (its entries stay on your list)",
+                            () => onDelete?.call(list),
+                          ),
                   ),
                 ),
             Row(

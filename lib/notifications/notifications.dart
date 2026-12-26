@@ -38,6 +38,16 @@ class AnilistNotification {
     );
   }
 
+  bool get isComment {
+    return notification.maybeWhen(
+      threadCommentMentionNotification: (p0) => true,
+      threadCommentReplyNotification: (p0) => true,
+      threadCommentLikeNotification: (p0) => true,
+      threadCommentSubscribedNotification: (p0) => true,
+      orElse: () => false,
+    );
+  }
+
   List<String> extractText() {
     return notification.maybeWhen(
       airingNotification: (n) => [

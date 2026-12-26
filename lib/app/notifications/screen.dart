@@ -115,9 +115,15 @@ class NotificationScreen extends HookWidget {
                       context.push(Routes.activity(n.activityId));
                     }
                   : notif.isThread
-                  ? () {
-                      context.push(Routes.thread(n.thread.id));
-                    }
+                  ? notif.isComment
+                        ? () {
+                            context.push(
+                              Routes.threadComment(n.thread.id, n.commentId),
+                            );
+                          }
+                        : () {
+                            context.push(Routes.thread(n.thread.id));
+                          }
                   : (n.type == Enum$NotificationType.FOLLOWING ||
                         n.type == Enum$NotificationType.FOLLOW_REQUEST ||
                         n.type == Enum$NotificationType.FOLLOW_REQUEST_ACCEPTED)
@@ -147,7 +153,7 @@ class NotificationScreen extends HookWidget {
                                 borderRadius: imageRadius,
                                 child: CachedImage(
                                   n.media.coverImage.extraLarge,
-                                  fit: BoxFit.fill,
+                                  fit: .cover,
                                 ),
                               ),
                             )
@@ -159,7 +165,7 @@ class NotificationScreen extends HookWidget {
                                 borderRadius: imageRadius,
                                 child: CachedImage(
                                   anilistDefaultImage,
-                                  fit: BoxFit.fill,
+                                  fit: .fill,
                                 ),
                               ),
                             )
@@ -171,7 +177,7 @@ class NotificationScreen extends HookWidget {
                                 borderRadius: imageRadius,
                                 child: CachedImage(
                                   n.user.avatar.large,
-                                  // fit: BoxFit.fill,
+                                  fit: .cover,
                                 ),
                               ),
                             )
@@ -183,7 +189,7 @@ class NotificationScreen extends HookWidget {
                                 borderRadius: imageRadius,
                                 child: CachedImage(
                                   n.user.avatar.large,
-                                  fit: BoxFit.fill,
+                                  fit: BoxFit.cover,
                                 ),
                               ),
                             )
@@ -198,7 +204,7 @@ class NotificationScreen extends HookWidget {
                                 borderRadius: imageRadius,
                                 child: CachedImage(
                                   n.user.avatar.large,
-                                  fit: BoxFit.fill,
+                                  fit: .cover,
                                 ),
                               ),
                             ),
@@ -237,7 +243,22 @@ class NotificationScreen extends HookWidget {
                             spacing: 5,
                             runSpacing: 5,
                             children: [
-                              ElevatedButton(
+                              if (n.note != null)
+                                ElevatedButton(
+                                  onPressed: () => showDialog(
+                                    context: context,
+                                    builder: (context) => AlertDialog(
+                                      title: Text(
+                                        "Follow Request Note",
+                                        style:
+                                            context.theme.textTheme.titleMedium,
+                                      ),
+                                      content: Text(n.note!),
+                                    ),
+                                  ),
+                                  child: Text("View note"),
+                                ),
+                              FilledButton(
                                 child: Text("Accept"),
                                 onPressed: () {
                                   mutationApproveFollowRequest(n.user!.id).then(

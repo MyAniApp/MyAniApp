@@ -761,6 +761,9 @@ type FollowRequestNotification {
   """If the request is still waiting for an answer"""
   pending: Boolean
 
+  """The note sent with the request, while it is waiting for an answer"""
+  note: String
+
   """The time the notification was created at"""
   createdAt: Int
 
@@ -938,6 +941,9 @@ type InternalPage {
 
     """(max 10,000 items)"""
     modId_not_in: [Int]
+
+    """Filter by search query"""
+    search: String
   ): [ModAction]
   userBlockSearch(
     """Filter by search query"""
@@ -1946,6 +1952,9 @@ type Media {
   """The media's next episode airing schedule"""
   nextAiringEpisode: AiringSchedule
 
+  """The media's most recently aired episode airing schedule"""
+  previousAiringEpisode: AiringSchedule
+
   """The media's entire airing schedule"""
   airingSchedule(
     """Filter to episodes that have not yet aired"""
@@ -2374,7 +2383,11 @@ input MediaListOptionsInput {
   """If the completed sections of the list should be separated by format"""
   splitCompletedSectionByFormat: Boolean
 
-  """The names of the user's custom lists"""
+  """
+  The names of the user's custom lists. Entries stay with each position unless
+  the existing names are only reordered, so rename and reorder lists in separate
+  requests. Use DeleteCustomList to remove a list.
+  """
   customLists: [String]
 
   """The names of the user's advanced scoring sections"""
@@ -3075,6 +3088,7 @@ type ModAction {
   objectId: Int
   objectType: String
   data: String
+  displayText: String
   createdAt: Int!
 }
 
@@ -3180,8 +3194,15 @@ type Mutation {
     """Notification options"""
     notificationOptions: [NotificationOptionInput]
 
-    """Timezone offset format: -?HH:MM"""
+    """
+    Timezone offset format: -?HH:MM. Rejected if the user has a timezoneName that doesn't use this offset this year.
+    """
     timezone: String
+
+    """
+    IANA timezone name, e.g. America/New_York. Replaces any timezone offset.
+    """
+    timezoneName: String
 
     """
     Minutes between activity for them to be merged together. 0 is Never, Above 2 weeks (20160 mins) is Always. (Min: 0)
@@ -3433,6 +3454,11 @@ type Mutation {
   ToggleFollow(
     """The id of the user to un/follow"""
     userId: Int
+
+    """
+    Text shown to the user with the follow request. Ignored unless this sends a new follow request. (Max: 400)
+    """
+    note: String
   ): User
 
   """Removes a follower"""
@@ -6529,6 +6555,8 @@ type ThreadCommentReplyNotification {
 enum ThreadCommentSort {
   ID
   ID_DESC
+  CREATED_AT
+  CREATED_AT_DESC
 }
 
 """Notification for when a user replies to a subscribed forum thread"""
@@ -6641,6 +6669,13 @@ type User {
 
   """If the authenticated user has a pending request to follow this user"""
   isFollowRequested: Boolean
+
+  """
+  The note sent with a pending follow request. Only set when the user comes from
+  the authenticated user's own requests (FollowRequest, SentFollowRequest, or
+  Page's followRequests and sentFollowRequests).
+  """
+  followRequestNote: String
 
   """
   If the user's privacy setting hides their profile from the authenticated user
@@ -6810,8 +6845,14 @@ type UserOptions {
   """Notification options"""
   notificationOptions: [NotificationOption]
 
-  """The user's timezone offset (Auth user only)"""
+  """
+  The user's timezone offset. When timezoneName is set, this is that zone's
+  current offset, which changes with daylight saving (Auth user only)
+  """
   timezone: String
+
+  """The user's IANA timezone name, e.g. America/New_York (Auth user only)"""
+  timezoneName: String
 
   """
   Minutes between activity for them to be merged together. 0 is Never, Above 2 weeks (20160 mins) is Always.

@@ -696,6 +696,13 @@ const fragmentDefinitionThisUser = FragmentDefinitionNode(
               selectionSet: null,
             ),
             FieldNode(
+              name: NameNode(value: 'timezoneName'),
+              alias: null,
+              arguments: [],
+              directives: [],
+              selectionSet: null,
+            ),
+            FieldNode(
               name: NameNode(value: '__typename'),
               alias: null,
               arguments: [],
@@ -1548,6 +1555,7 @@ class Fragment$ThisUser$options {
     this.activityMergeTime,
     this.restrictMessagesToFollowing,
     this.profileColor,
+    this.timezoneName,
     this.$__typename = 'UserOptions',
   });
 
@@ -1563,6 +1571,7 @@ class Fragment$ThisUser$options {
     final l$activityMergeTime = json['activityMergeTime'];
     final l$restrictMessagesToFollowing = json['restrictMessagesToFollowing'];
     final l$profileColor = json['profileColor'];
+    final l$timezoneName = json['timezoneName'];
     final l$$__typename = json['__typename'];
     return Fragment$ThisUser$options(
       displayAdultContent: (l$displayAdultContent as bool?),
@@ -1582,6 +1591,7 @@ class Fragment$ThisUser$options {
       activityMergeTime: (l$activityMergeTime as int?),
       restrictMessagesToFollowing: (l$restrictMessagesToFollowing as bool?),
       profileColor: (l$profileColor as String?),
+      timezoneName: (l$timezoneName as String?),
       $__typename: (l$$__typename as String),
     );
   }
@@ -1605,6 +1615,8 @@ class Fragment$ThisUser$options {
   final bool? restrictMessagesToFollowing;
 
   final String? profileColor;
+
+  final String? timezoneName;
 
   final String $__typename;
 
@@ -1635,6 +1647,8 @@ class Fragment$ThisUser$options {
     _resultData['restrictMessagesToFollowing'] = l$restrictMessagesToFollowing;
     final l$profileColor = profileColor;
     _resultData['profileColor'] = l$profileColor;
+    final l$timezoneName = timezoneName;
+    _resultData['timezoneName'] = l$timezoneName;
     final l$$__typename = $__typename;
     _resultData['__typename'] = l$$__typename;
     return _resultData;
@@ -1652,6 +1666,7 @@ class Fragment$ThisUser$options {
     final l$activityMergeTime = activityMergeTime;
     final l$restrictMessagesToFollowing = restrictMessagesToFollowing;
     final l$profileColor = profileColor;
+    final l$timezoneName = timezoneName;
     final l$$__typename = $__typename;
     return Object.hashAll([
       l$displayAdultContent,
@@ -1664,6 +1679,7 @@ class Fragment$ThisUser$options {
       l$activityMergeTime,
       l$restrictMessagesToFollowing,
       l$profileColor,
+      l$timezoneName,
       l$$__typename,
     ]);
   }
@@ -1731,6 +1747,11 @@ class Fragment$ThisUser$options {
     if (l$profileColor != lOther$profileColor) {
       return false;
     }
+    final l$timezoneName = timezoneName;
+    final lOther$timezoneName = other.timezoneName;
+    if (l$timezoneName != lOther$timezoneName) {
+      return false;
+    }
     final l$$__typename = $__typename;
     final lOther$$__typename = other.$__typename;
     if (l$$__typename != lOther$$__typename) {
@@ -1766,6 +1787,7 @@ abstract class CopyWith$Fragment$ThisUser$options<TRes> {
     int? activityMergeTime,
     bool? restrictMessagesToFollowing,
     String? profileColor,
+    String? timezoneName,
     String? $__typename,
   });
 }
@@ -1791,6 +1813,7 @@ class _CopyWithImpl$Fragment$ThisUser$options<TRes>
     Object? activityMergeTime = _undefined,
     Object? restrictMessagesToFollowing = _undefined,
     Object? profileColor = _undefined,
+    Object? timezoneName = _undefined,
     Object? $__typename = _undefined,
   }) => _then(
     Fragment$ThisUser$options(
@@ -1825,6 +1848,9 @@ class _CopyWithImpl$Fragment$ThisUser$options<TRes>
       profileColor: profileColor == _undefined
           ? _instance.profileColor
           : (profileColor as String?),
+      timezoneName: timezoneName == _undefined
+          ? _instance.timezoneName
+          : (timezoneName as String?),
       $__typename: $__typename == _undefined || $__typename == null
           ? _instance.$__typename
           : ($__typename as String),
@@ -1849,6 +1875,7 @@ class _CopyWithStubImpl$Fragment$ThisUser$options<TRes>
     int? activityMergeTime,
     bool? restrictMessagesToFollowing,
     String? profileColor,
+    String? timezoneName,
     String? $__typename,
   }) => _res;
 }
@@ -3231,7 +3258,7 @@ class Variables$Mutation$UpdateUser {
     String? profileColor,
     String? donatorBadge,
     List<Input$NotificationOptionInput?>? notificationOptions,
-    String? timezone,
+    String? timezoneName,
     int? activityMergeTime,
     Input$MediaListOptionsInput? animeListOptions,
     Input$MediaListOptionsInput? mangaListOptions,
@@ -3257,7 +3284,7 @@ class Variables$Mutation$UpdateUser {
     if (donatorBadge != null) r'donatorBadge': donatorBadge,
     if (notificationOptions != null)
       r'notificationOptions': notificationOptions,
-    if (timezone != null) r'timezone': timezone,
+    if (timezoneName != null) r'timezoneName': timezoneName,
     if (activityMergeTime != null) r'activityMergeTime': activityMergeTime,
     if (animeListOptions != null) r'animeListOptions': animeListOptions,
     if (mangaListOptions != null) r'mangaListOptions': mangaListOptions,
@@ -3337,9 +3364,9 @@ class Variables$Mutation$UpdateUser {
               )
               .toList();
     }
-    if (data.containsKey('timezone')) {
-      final l$timezone = data['timezone'];
-      result$data['timezone'] = (l$timezone as String?);
+    if (data.containsKey('timezoneName')) {
+      final l$timezoneName = data['timezoneName'];
+      result$data['timezoneName'] = (l$timezoneName as String?);
     }
     if (data.containsKey('activityMergeTime')) {
       final l$activityMergeTime = data['activityMergeTime'];
@@ -3422,7 +3449,7 @@ class Variables$Mutation$UpdateUser {
   List<Input$NotificationOptionInput?>? get notificationOptions =>
       (_$data['notificationOptions'] as List<Input$NotificationOptionInput?>?);
 
-  String? get timezone => (_$data['timezone'] as String?);
+  String? get timezoneName => (_$data['timezoneName'] as String?);
 
   int? get activityMergeTime => (_$data['activityMergeTime'] as int?);
 
@@ -3500,9 +3527,9 @@ class Variables$Mutation$UpdateUser {
           ?.map((e) => e?.toJson())
           .toList();
     }
-    if (_$data.containsKey('timezone')) {
-      final l$timezone = timezone;
-      result$data['timezone'] = l$timezone;
+    if (_$data.containsKey('timezoneName')) {
+      final l$timezoneName = timezoneName;
+      result$data['timezoneName'] = l$timezoneName;
     }
     if (_$data.containsKey('activityMergeTime')) {
       final l$activityMergeTime = activityMergeTime;
@@ -3669,13 +3696,13 @@ class Variables$Mutation$UpdateUser {
     } else if (l$notificationOptions != lOther$notificationOptions) {
       return false;
     }
-    final l$timezone = timezone;
-    final lOther$timezone = other.timezone;
-    if (_$data.containsKey('timezone') !=
-        other._$data.containsKey('timezone')) {
+    final l$timezoneName = timezoneName;
+    final lOther$timezoneName = other.timezoneName;
+    if (_$data.containsKey('timezoneName') !=
+        other._$data.containsKey('timezoneName')) {
       return false;
     }
-    if (l$timezone != lOther$timezone) {
+    if (l$timezoneName != lOther$timezoneName) {
       return false;
     }
     final l$activityMergeTime = activityMergeTime;
@@ -3762,7 +3789,7 @@ class Variables$Mutation$UpdateUser {
     final l$profileColor = profileColor;
     final l$donatorBadge = donatorBadge;
     final l$notificationOptions = notificationOptions;
-    final l$timezone = timezone;
+    final l$timezoneName = timezoneName;
     final l$activityMergeTime = activityMergeTime;
     final l$animeListOptions = animeListOptions;
     final l$mangaListOptions = mangaListOptions;
@@ -3796,7 +3823,7 @@ class Variables$Mutation$UpdateUser {
                 ? null
                 : Object.hashAll(l$notificationOptions.map((v) => v))
           : const {},
-      _$data.containsKey('timezone') ? l$timezone : const {},
+      _$data.containsKey('timezoneName') ? l$timezoneName : const {},
       _$data.containsKey('activityMergeTime') ? l$activityMergeTime : const {},
       _$data.containsKey('animeListOptions') ? l$animeListOptions : const {},
       _$data.containsKey('mangaListOptions') ? l$mangaListOptions : const {},
@@ -3835,7 +3862,7 @@ abstract class CopyWith$Variables$Mutation$UpdateUser<TRes> {
     String? profileColor,
     String? donatorBadge,
     List<Input$NotificationOptionInput?>? notificationOptions,
-    String? timezone,
+    String? timezoneName,
     int? activityMergeTime,
     Input$MediaListOptionsInput? animeListOptions,
     Input$MediaListOptionsInput? mangaListOptions,
@@ -3868,7 +3895,7 @@ class _CopyWithImpl$Variables$Mutation$UpdateUser<TRes>
     Object? profileColor = _undefined,
     Object? donatorBadge = _undefined,
     Object? notificationOptions = _undefined,
-    Object? timezone = _undefined,
+    Object? timezoneName = _undefined,
     Object? activityMergeTime = _undefined,
     Object? animeListOptions = _undefined,
     Object? mangaListOptions = _undefined,
@@ -3900,7 +3927,7 @@ class _CopyWithImpl$Variables$Mutation$UpdateUser<TRes>
       if (notificationOptions != _undefined)
         'notificationOptions':
             (notificationOptions as List<Input$NotificationOptionInput?>?),
-      if (timezone != _undefined) 'timezone': (timezone as String?),
+      if (timezoneName != _undefined) 'timezoneName': (timezoneName as String?),
       if (activityMergeTime != _undefined)
         'activityMergeTime': (activityMergeTime as int?),
       if (animeListOptions != _undefined)
@@ -3937,7 +3964,7 @@ class _CopyWithStubImpl$Variables$Mutation$UpdateUser<TRes>
     String? profileColor,
     String? donatorBadge,
     List<Input$NotificationOptionInput?>? notificationOptions,
-    String? timezone,
+    String? timezoneName,
     int? activityMergeTime,
     Input$MediaListOptionsInput? animeListOptions,
     Input$MediaListOptionsInput? mangaListOptions,
@@ -4192,7 +4219,7 @@ const documentNodeMutationUpdateUser = DocumentNode(
           directives: [],
         ),
         VariableDefinitionNode(
-          variable: VariableNode(name: NameNode(value: 'timezone')),
+          variable: VariableNode(name: NameNode(value: 'timezoneName')),
           type: NamedTypeNode(
             name: NameNode(value: 'String'),
             isNonNull: false,
@@ -4325,8 +4352,8 @@ const documentNodeMutationUpdateUser = DocumentNode(
                 ),
               ),
               ArgumentNode(
-                name: NameNode(value: 'timezone'),
-                value: VariableNode(name: NameNode(value: 'timezone')),
+                name: NameNode(value: 'timezoneName'),
+                value: VariableNode(name: NameNode(value: 'timezoneName')),
               ),
               ArgumentNode(
                 name: NameNode(value: 'activityMergeTime'),
@@ -4388,3 +4415,465 @@ const documentNodeMutationUpdateUser = DocumentNode(
     fragmentDefinitionUserFragment,
   ],
 );
+
+class Variables$Mutation$DeleteCustomList {
+  factory Variables$Mutation$DeleteCustomList({
+    String? name,
+    Enum$MediaType? type,
+  }) => Variables$Mutation$DeleteCustomList._({
+    if (name != null) r'name': name,
+    if (type != null) r'type': type,
+  });
+
+  Variables$Mutation$DeleteCustomList._(this._$data);
+
+  factory Variables$Mutation$DeleteCustomList.fromJson(
+    Map<String, dynamic> data,
+  ) {
+    final result$data = <String, dynamic>{};
+    if (data.containsKey('name')) {
+      final l$name = data['name'];
+      result$data['name'] = (l$name as String?);
+    }
+    if (data.containsKey('type')) {
+      final l$type = data['type'];
+      result$data['type'] = l$type == null
+          ? null
+          : fromJson$Enum$MediaType((l$type as String));
+    }
+    return Variables$Mutation$DeleteCustomList._(result$data);
+  }
+
+  Map<String, dynamic> _$data;
+
+  String? get name => (_$data['name'] as String?);
+
+  Enum$MediaType? get type => (_$data['type'] as Enum$MediaType?);
+
+  Map<String, dynamic> toJson() {
+    final result$data = <String, dynamic>{};
+    if (_$data.containsKey('name')) {
+      final l$name = name;
+      result$data['name'] = l$name;
+    }
+    if (_$data.containsKey('type')) {
+      final l$type = type;
+      result$data['type'] = l$type == null
+          ? null
+          : toJson$Enum$MediaType(l$type);
+    }
+    return result$data;
+  }
+
+  CopyWith$Variables$Mutation$DeleteCustomList<
+    Variables$Mutation$DeleteCustomList
+  >
+  get copyWith => CopyWith$Variables$Mutation$DeleteCustomList(this, (i) => i);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Variables$Mutation$DeleteCustomList ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$name = name;
+    final lOther$name = other.name;
+    if (_$data.containsKey('name') != other._$data.containsKey('name')) {
+      return false;
+    }
+    if (l$name != lOther$name) {
+      return false;
+    }
+    final l$type = type;
+    final lOther$type = other.type;
+    if (_$data.containsKey('type') != other._$data.containsKey('type')) {
+      return false;
+    }
+    if (l$type != lOther$type) {
+      return false;
+    }
+    return true;
+  }
+
+  @override
+  int get hashCode {
+    final l$name = name;
+    final l$type = type;
+    return Object.hashAll([
+      _$data.containsKey('name') ? l$name : const {},
+      _$data.containsKey('type') ? l$type : const {},
+    ]);
+  }
+}
+
+abstract class CopyWith$Variables$Mutation$DeleteCustomList<TRes> {
+  factory CopyWith$Variables$Mutation$DeleteCustomList(
+    Variables$Mutation$DeleteCustomList instance,
+    TRes Function(Variables$Mutation$DeleteCustomList) then,
+  ) = _CopyWithImpl$Variables$Mutation$DeleteCustomList;
+
+  factory CopyWith$Variables$Mutation$DeleteCustomList.stub(TRes res) =
+      _CopyWithStubImpl$Variables$Mutation$DeleteCustomList;
+
+  TRes call({String? name, Enum$MediaType? type});
+}
+
+class _CopyWithImpl$Variables$Mutation$DeleteCustomList<TRes>
+    implements CopyWith$Variables$Mutation$DeleteCustomList<TRes> {
+  _CopyWithImpl$Variables$Mutation$DeleteCustomList(this._instance, this._then);
+
+  final Variables$Mutation$DeleteCustomList _instance;
+
+  final TRes Function(Variables$Mutation$DeleteCustomList) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({Object? name = _undefined, Object? type = _undefined}) => _then(
+    Variables$Mutation$DeleteCustomList._({
+      ..._instance._$data,
+      if (name != _undefined) 'name': (name as String?),
+      if (type != _undefined) 'type': (type as Enum$MediaType?),
+    }),
+  );
+}
+
+class _CopyWithStubImpl$Variables$Mutation$DeleteCustomList<TRes>
+    implements CopyWith$Variables$Mutation$DeleteCustomList<TRes> {
+  _CopyWithStubImpl$Variables$Mutation$DeleteCustomList(this._res);
+
+  TRes _res;
+
+  call({String? name, Enum$MediaType? type}) => _res;
+}
+
+class Mutation$DeleteCustomList {
+  Mutation$DeleteCustomList({
+    this.DeleteCustomList,
+    this.$__typename = 'Mutation',
+  });
+
+  factory Mutation$DeleteCustomList.fromJson(Map<String, dynamic> json) {
+    final l$DeleteCustomList = json['DeleteCustomList'];
+    final l$$__typename = json['__typename'];
+    return Mutation$DeleteCustomList(
+      DeleteCustomList: l$DeleteCustomList == null
+          ? null
+          : Mutation$DeleteCustomList$DeleteCustomList.fromJson(
+              (l$DeleteCustomList as Map<String, dynamic>),
+            ),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final Mutation$DeleteCustomList$DeleteCustomList? DeleteCustomList;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$DeleteCustomList = DeleteCustomList;
+    _resultData['DeleteCustomList'] = l$DeleteCustomList?.toJson();
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$DeleteCustomList = DeleteCustomList;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$DeleteCustomList, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$DeleteCustomList ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$DeleteCustomList = DeleteCustomList;
+    final lOther$DeleteCustomList = other.DeleteCustomList;
+    if (l$DeleteCustomList != lOther$DeleteCustomList) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Mutation$DeleteCustomList
+    on Mutation$DeleteCustomList {
+  CopyWith$Mutation$DeleteCustomList<Mutation$DeleteCustomList> get copyWith =>
+      CopyWith$Mutation$DeleteCustomList(this, (i) => i);
+}
+
+abstract class CopyWith$Mutation$DeleteCustomList<TRes> {
+  factory CopyWith$Mutation$DeleteCustomList(
+    Mutation$DeleteCustomList instance,
+    TRes Function(Mutation$DeleteCustomList) then,
+  ) = _CopyWithImpl$Mutation$DeleteCustomList;
+
+  factory CopyWith$Mutation$DeleteCustomList.stub(TRes res) =
+      _CopyWithStubImpl$Mutation$DeleteCustomList;
+
+  TRes call({
+    Mutation$DeleteCustomList$DeleteCustomList? DeleteCustomList,
+    String? $__typename,
+  });
+  CopyWith$Mutation$DeleteCustomList$DeleteCustomList<TRes>
+  get DeleteCustomList;
+}
+
+class _CopyWithImpl$Mutation$DeleteCustomList<TRes>
+    implements CopyWith$Mutation$DeleteCustomList<TRes> {
+  _CopyWithImpl$Mutation$DeleteCustomList(this._instance, this._then);
+
+  final Mutation$DeleteCustomList _instance;
+
+  final TRes Function(Mutation$DeleteCustomList) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({
+    Object? DeleteCustomList = _undefined,
+    Object? $__typename = _undefined,
+  }) => _then(
+    Mutation$DeleteCustomList(
+      DeleteCustomList: DeleteCustomList == _undefined
+          ? _instance.DeleteCustomList
+          : (DeleteCustomList as Mutation$DeleteCustomList$DeleteCustomList?),
+      $__typename: $__typename == _undefined || $__typename == null
+          ? _instance.$__typename
+          : ($__typename as String),
+    ),
+  );
+
+  CopyWith$Mutation$DeleteCustomList$DeleteCustomList<TRes>
+  get DeleteCustomList {
+    final local$DeleteCustomList = _instance.DeleteCustomList;
+    return local$DeleteCustomList == null
+        ? CopyWith$Mutation$DeleteCustomList$DeleteCustomList.stub(
+            _then(_instance),
+          )
+        : CopyWith$Mutation$DeleteCustomList$DeleteCustomList(
+            local$DeleteCustomList,
+            (e) => call(DeleteCustomList: e),
+          );
+  }
+}
+
+class _CopyWithStubImpl$Mutation$DeleteCustomList<TRes>
+    implements CopyWith$Mutation$DeleteCustomList<TRes> {
+  _CopyWithStubImpl$Mutation$DeleteCustomList(this._res);
+
+  TRes _res;
+
+  call({
+    Mutation$DeleteCustomList$DeleteCustomList? DeleteCustomList,
+    String? $__typename,
+  }) => _res;
+
+  CopyWith$Mutation$DeleteCustomList$DeleteCustomList<TRes>
+  get DeleteCustomList =>
+      CopyWith$Mutation$DeleteCustomList$DeleteCustomList.stub(_res);
+}
+
+const documentNodeMutationDeleteCustomList = DocumentNode(
+  definitions: [
+    OperationDefinitionNode(
+      type: OperationType.mutation,
+      name: NameNode(value: 'DeleteCustomList'),
+      variableDefinitions: [
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'name')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'String'),
+            isNonNull: false,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'type')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'MediaType'),
+            isNonNull: false,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
+      ],
+      directives: [],
+      selectionSet: SelectionSetNode(
+        selections: [
+          FieldNode(
+            name: NameNode(value: 'DeleteCustomList'),
+            alias: null,
+            arguments: [
+              ArgumentNode(
+                name: NameNode(value: 'customList'),
+                value: VariableNode(name: NameNode(value: 'name')),
+              ),
+              ArgumentNode(
+                name: NameNode(value: 'type'),
+                value: VariableNode(name: NameNode(value: 'type')),
+              ),
+            ],
+            directives: [],
+            selectionSet: SelectionSetNode(
+              selections: [
+                FieldNode(
+                  name: NameNode(value: 'deleted'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+                FieldNode(
+                  name: NameNode(value: '__typename'),
+                  alias: null,
+                  arguments: [],
+                  directives: [],
+                  selectionSet: null,
+                ),
+              ],
+            ),
+          ),
+          FieldNode(
+            name: NameNode(value: '__typename'),
+            alias: null,
+            arguments: [],
+            directives: [],
+            selectionSet: null,
+          ),
+        ],
+      ),
+    ),
+  ],
+);
+
+class Mutation$DeleteCustomList$DeleteCustomList {
+  Mutation$DeleteCustomList$DeleteCustomList({
+    this.deleted,
+    this.$__typename = 'Deleted',
+  });
+
+  factory Mutation$DeleteCustomList$DeleteCustomList.fromJson(
+    Map<String, dynamic> json,
+  ) {
+    final l$deleted = json['deleted'];
+    final l$$__typename = json['__typename'];
+    return Mutation$DeleteCustomList$DeleteCustomList(
+      deleted: (l$deleted as bool?),
+      $__typename: (l$$__typename as String),
+    );
+  }
+
+  final bool? deleted;
+
+  final String $__typename;
+
+  Map<String, dynamic> toJson() {
+    final _resultData = <String, dynamic>{};
+    final l$deleted = deleted;
+    _resultData['deleted'] = l$deleted;
+    final l$$__typename = $__typename;
+    _resultData['__typename'] = l$$__typename;
+    return _resultData;
+  }
+
+  @override
+  int get hashCode {
+    final l$deleted = deleted;
+    final l$$__typename = $__typename;
+    return Object.hashAll([l$deleted, l$$__typename]);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) {
+      return true;
+    }
+    if (other is! Mutation$DeleteCustomList$DeleteCustomList ||
+        runtimeType != other.runtimeType) {
+      return false;
+    }
+    final l$deleted = deleted;
+    final lOther$deleted = other.deleted;
+    if (l$deleted != lOther$deleted) {
+      return false;
+    }
+    final l$$__typename = $__typename;
+    final lOther$$__typename = other.$__typename;
+    if (l$$__typename != lOther$$__typename) {
+      return false;
+    }
+    return true;
+  }
+}
+
+extension UtilityExtension$Mutation$DeleteCustomList$DeleteCustomList
+    on Mutation$DeleteCustomList$DeleteCustomList {
+  CopyWith$Mutation$DeleteCustomList$DeleteCustomList<
+    Mutation$DeleteCustomList$DeleteCustomList
+  >
+  get copyWith =>
+      CopyWith$Mutation$DeleteCustomList$DeleteCustomList(this, (i) => i);
+}
+
+abstract class CopyWith$Mutation$DeleteCustomList$DeleteCustomList<TRes> {
+  factory CopyWith$Mutation$DeleteCustomList$DeleteCustomList(
+    Mutation$DeleteCustomList$DeleteCustomList instance,
+    TRes Function(Mutation$DeleteCustomList$DeleteCustomList) then,
+  ) = _CopyWithImpl$Mutation$DeleteCustomList$DeleteCustomList;
+
+  factory CopyWith$Mutation$DeleteCustomList$DeleteCustomList.stub(TRes res) =
+      _CopyWithStubImpl$Mutation$DeleteCustomList$DeleteCustomList;
+
+  TRes call({bool? deleted, String? $__typename});
+}
+
+class _CopyWithImpl$Mutation$DeleteCustomList$DeleteCustomList<TRes>
+    implements CopyWith$Mutation$DeleteCustomList$DeleteCustomList<TRes> {
+  _CopyWithImpl$Mutation$DeleteCustomList$DeleteCustomList(
+    this._instance,
+    this._then,
+  );
+
+  final Mutation$DeleteCustomList$DeleteCustomList _instance;
+
+  final TRes Function(Mutation$DeleteCustomList$DeleteCustomList) _then;
+
+  static const _undefined = <dynamic, dynamic>{};
+
+  TRes call({Object? deleted = _undefined, Object? $__typename = _undefined}) =>
+      _then(
+        Mutation$DeleteCustomList$DeleteCustomList(
+          deleted: deleted == _undefined
+              ? _instance.deleted
+              : (deleted as bool?),
+          $__typename: $__typename == _undefined || $__typename == null
+              ? _instance.$__typename
+              : ($__typename as String),
+        ),
+      );
+}
+
+class _CopyWithStubImpl$Mutation$DeleteCustomList$DeleteCustomList<TRes>
+    implements CopyWith$Mutation$DeleteCustomList$DeleteCustomList<TRes> {
+  _CopyWithStubImpl$Mutation$DeleteCustomList$DeleteCustomList(this._res);
+
+  TRes _res;
+
+  call({bool? deleted, String? $__typename}) => _res;
+}

@@ -39,7 +39,7 @@ class ThreadCard extends StatelessWidget {
                           children: [
                             Icon(Icons.remove_red_eye_outlined),
                             SizedBox(width: 2),
-                            Text((thread.replyCount ?? 0).abbreviate()),
+                            Text((thread.viewCount ?? 0).abbreviate()),
                             SizedBox(width: 10),
                             Icon(Icons.mode_comment_outlined),
                             SizedBox(width: 2),
@@ -81,7 +81,7 @@ class ThreadCard extends StatelessWidget {
                   children: [
                     Icon(Icons.remove_red_eye_outlined),
                     SizedBox(width: 2),
-                    Text((thread.replyCount ?? 0).abbreviate()),
+                    Text((thread.viewCount ?? 0).abbreviate()),
                     SizedBox(width: 10),
                     Icon(Icons.mode_comment_outlined),
                     SizedBox(width: 2),

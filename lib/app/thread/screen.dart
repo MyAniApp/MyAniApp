@@ -207,63 +207,152 @@ class ThreadScreen extends HookConsumerWidget {
                 ),
               ),
             ),
-            if (threadData?.isLocked == false)
+            if (threadData?.isLocked == false ||
+                (snapshot.parsedData?.comments?.pageInfo?.lastPage ?? 0) > 1)
               SliverAppBar(
                 primary: false,
                 automaticallyImplyLeading: false,
                 pinned: true,
                 surfaceTintColor: Colors.transparent,
                 flexibleSpace: FlexibleSpaceBar(
-                  background: InkWell(
-                    onTap: () => MarkdownEditor.show(
-                      context,
-                      hint: "Write a reply",
-                      onSave: (text) => mutationSaveComment(
-                        text,
-                        threadId: id,
-                      ).then((value) => refetch()),
-                      leading: Comment(
-                        collapsible: false,
-                        avatar:
-                            (threadData ?? placeholder)!.user!.avatar!.large!,
-                        username: (threadData ?? placeholder)!.user!.name,
-                        createdAt: (threadData ?? placeholder)!.createdAt,
-                        body: MarkdownWidget.body(
-                          data: threadData!.body!,
-                          padding: const EdgeInsets.only(
-                            left: 8,
-                            right: 8,
-                            bottom: 8,
-                          ),
-                          selectable: true,
-                        ),
-                      ),
-                    ),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        border: Border(
-                          bottom: BorderSide(
-                            width: 1,
-                            color: context
-                                .theme
-                                .colorScheme
-                                .surfaceContainerHighest,
-                          ),
-                        ),
-                      ),
-                      padding: const EdgeInsets.all(8),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            "Post a reply",
-                            style: context.theme.textTheme.bodyLarge?.copyWith(
-                              color: context.theme.hintColor,
+                  background: Row(
+                    children: [
+                      if (threadData?.isLocked != true)
+                        Expanded(
+                          child: InkWell(
+                            onTap: () => MarkdownEditor.show(
+                              context,
+                              hint: "Write a reply",
+                              onSave: (text) => mutationSaveComment(
+                                text,
+                                threadId: id,
+                              ).then((value) => refetch()),
+                              leading: Comment(
+                                collapsible: false,
+                                avatar: (threadData ?? placeholder)!
+                                    .user!
+                                    .avatar!
+                                    .large!,
+                                username:
+                                    (threadData ?? placeholder)!.user!.name,
+                                createdAt:
+                                    (threadData ?? placeholder)!.createdAt,
+                                body: MarkdownWidget.body(
+                                  data: threadData!.body!,
+                                  padding: const EdgeInsets.only(
+                                    left: 8,
+                                    right: 8,
+                                    bottom: 8,
+                                  ),
+                                  selectable: true,
+                                ),
+                              ),
+                            ),
+                            child: Container(
+                              decoration: BoxDecoration(
+                                border: Border(
+                                  bottom: BorderSide(
+                                    width: 1,
+                                    color: context
+                                        .theme
+                                        .colorScheme
+                                        .surfaceContainerHighest,
+                                  ),
+                                ),
+                              ),
+                              padding: const EdgeInsets.all(8),
+                              child: Align(
+                                alignment: .centerLeft,
+                                child: Text(
+                                  "Post a reply",
+                                  style: context.theme.textTheme.bodyLarge
+                                      ?.copyWith(
+                                        color: context.theme.hintColor,
+                                      ),
+                                ),
+                              ),
                             ),
                           ),
-                        ],
+                        ),
+                      Container(
+                        width: 10,
+                        decoration: BoxDecoration(
+                          border: Border(
+                            left: BorderSide(
+                              width: 2,
+                              color: context
+                                  .theme
+                                  .colorScheme
+                                  .surfaceContainerHighest,
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
+                      Show(
+                        when:
+                            (snapshot
+                                    .parsedData
+                                    ?.comments
+                                    ?.pageInfo
+                                    ?.lastPage ??
+                                0) >
+                            1,
+                        child: () => DropdownMenu(
+                          initialSelection:
+                              (snapshot
+                                  .parsedData
+                                  ?.comments
+                                  ?.pageInfo
+                                  ?.currentPage ??
+                              0),
+                          label: Text(
+                            "Page",
+                            style: TextStyle(
+                              backgroundColor:
+                                  context.theme.colorScheme.surface,
+                            ),
+                          ),
+                          onSelected: (selected) {
+                            if (snapshot
+                                    .parsedData!
+                                    .comments!
+                                    .pageInfo!
+                                    .currentPage ==
+                                selected) {
+                              return;
+                            }
+                            fetchMore(
+                              variables: Variables$Query$Thread.fromJson(
+                                snapshot.request!.variables,
+                              ).copyWith(page: selected).toJson(),
+                              mergeResults: (previousResult, result) => result,
+                            );
+                            if (dataKey.currentContext?.mounted == true) {
+                              scrollController.jumpTo(
+                                dataKey.currentContext!.size!.height,
+                              );
+                            }
+                          },
+                          inputDecorationTheme: const InputDecorationTheme(
+                            border: UnderlineInputBorder(borderSide: .none),
+                          ),
+                          dropdownMenuEntries: [
+                            for (
+                              int i = 1;
+                              i <=
+                                  (snapshot
+                                          .parsedData!
+                                          .comments!
+                                          .pageInfo!
+                                          .lastPage ??
+                                      1);
+                              i++
+                            )
+                              DropdownMenuEntry(value: i, label: i.toString()),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -308,72 +397,18 @@ class ThreadScreen extends HookConsumerWidget {
           ],
         );
 
-        return HidingFloatingButton(
-          button: Container(
-            decoration: BoxDecoration(
-              color: context.theme.colorScheme.surface,
-              borderRadius: imageRadius,
-            ),
-            width: 130,
-            child: Show(
-              when:
-                  (snapshot.parsedData?.comments?.pageInfo?.lastPage ?? 0) > 1,
-              child: () => DropdownMenu(
-                initialSelection:
-                    (snapshot.parsedData?.comments?.pageInfo?.currentPage ?? 0),
-                label: Text(
-                  "Page",
-                  style: TextStyle(
-                    backgroundColor: context.theme.colorScheme.surface,
-                  ),
-                ),
-                onSelected: (selected) {
-                  if (snapshot.parsedData!.comments!.pageInfo!.currentPage ==
-                      selected) {
-                    return;
-                  }
-                  fetchMore(
-                    variables: Variables$Query$Thread.fromJson(
-                      snapshot.request!.variables,
-                    ).copyWith(page: selected).toJson(),
-                    mergeResults: (previousResult, result) => result,
-                  );
-                  if (dataKey.currentContext?.mounted == true) {
-                    scrollController.jumpTo(
-                      dataKey.currentContext!.size!.height,
-                    );
-                  }
-                },
-                inputDecorationTheme: const InputDecorationTheme(
-                  border: OutlineInputBorder(borderRadius: imageRadius),
-                ),
-                dropdownMenuEntries: [
-                  for (
-                    int i = 1;
-                    i <=
-                        (snapshot.parsedData!.comments!.pageInfo!.lastPage ??
-                            1);
-                    i++
-                  )
-                    DropdownMenuEntry(value: i, label: i.toString()),
-                ],
+        return Scaffold(
+          body: Show(
+            when: threadData != null,
+            fallback: view,
+            child: () => GraphqlPagination(
+              pageInfo: snapshot.parsedData!.comments!.pageInfo!,
+              req: (nextPage) => fetchMore(
+                variables: Variables$Query$Thread.fromJson(
+                  snapshot.request!.variables,
+                ).copyWith(page: nextPage).toJson(),
               ),
-            ),
-          ),
-          builder: (button) => Scaffold(
-            floatingActionButton: button,
-            body: Show(
-              when: threadData != null,
-              fallback: view,
-              child: () => GraphqlPagination(
-                pageInfo: snapshot.parsedData!.comments!.pageInfo!,
-                req: (nextPage) => fetchMore(
-                  variables: Variables$Query$Thread.fromJson(
-                    snapshot.request!.variables,
-                  ).copyWith(page: nextPage).toJson(),
-                ),
-                child: view,
-              ),
+              child: view,
             ),
           ),
         );

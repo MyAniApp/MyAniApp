@@ -3533,8 +3533,11 @@ class _CopyWithStubImpl$Query$User$User$favourites$studios<TRes>
 }
 
 class Variables$Mutation$UserToggleFollow {
-  factory Variables$Mutation$UserToggleFollow({int? id}) =>
-      Variables$Mutation$UserToggleFollow._({if (id != null) r'id': id});
+  factory Variables$Mutation$UserToggleFollow({int? id, String? note}) =>
+      Variables$Mutation$UserToggleFollow._({
+        if (id != null) r'id': id,
+        if (note != null) r'note': note,
+      });
 
   Variables$Mutation$UserToggleFollow._(this._$data);
 
@@ -3546,6 +3549,10 @@ class Variables$Mutation$UserToggleFollow {
       final l$id = data['id'];
       result$data['id'] = (l$id as int?);
     }
+    if (data.containsKey('note')) {
+      final l$note = data['note'];
+      result$data['note'] = (l$note as String?);
+    }
     return Variables$Mutation$UserToggleFollow._(result$data);
   }
 
@@ -3553,11 +3560,17 @@ class Variables$Mutation$UserToggleFollow {
 
   int? get id => (_$data['id'] as int?);
 
+  String? get note => (_$data['note'] as String?);
+
   Map<String, dynamic> toJson() {
     final result$data = <String, dynamic>{};
     if (_$data.containsKey('id')) {
       final l$id = id;
       result$data['id'] = l$id;
+    }
+    if (_$data.containsKey('note')) {
+      final l$note = note;
+      result$data['note'] = l$note;
     }
     return result$data;
   }
@@ -3584,13 +3597,25 @@ class Variables$Mutation$UserToggleFollow {
     if (l$id != lOther$id) {
       return false;
     }
+    final l$note = note;
+    final lOther$note = other.note;
+    if (_$data.containsKey('note') != other._$data.containsKey('note')) {
+      return false;
+    }
+    if (l$note != lOther$note) {
+      return false;
+    }
     return true;
   }
 
   @override
   int get hashCode {
     final l$id = id;
-    return Object.hashAll([_$data.containsKey('id') ? l$id : const {}]);
+    final l$note = note;
+    return Object.hashAll([
+      _$data.containsKey('id') ? l$id : const {},
+      _$data.containsKey('note') ? l$note : const {},
+    ]);
   }
 }
 
@@ -3603,7 +3628,7 @@ abstract class CopyWith$Variables$Mutation$UserToggleFollow<TRes> {
   factory CopyWith$Variables$Mutation$UserToggleFollow.stub(TRes res) =
       _CopyWithStubImpl$Variables$Mutation$UserToggleFollow;
 
-  TRes call({int? id});
+  TRes call({int? id, String? note});
 }
 
 class _CopyWithImpl$Variables$Mutation$UserToggleFollow<TRes>
@@ -3616,10 +3641,11 @@ class _CopyWithImpl$Variables$Mutation$UserToggleFollow<TRes>
 
   static const _undefined = <dynamic, dynamic>{};
 
-  TRes call({Object? id = _undefined}) => _then(
+  TRes call({Object? id = _undefined, Object? note = _undefined}) => _then(
     Variables$Mutation$UserToggleFollow._({
       ..._instance._$data,
       if (id != _undefined) 'id': (id as int?),
+      if (note != _undefined) 'note': (note as String?),
     }),
   );
 }
@@ -3630,7 +3656,7 @@ class _CopyWithStubImpl$Variables$Mutation$UserToggleFollow<TRes>
 
   TRes _res;
 
-  call({int? id}) => _res;
+  call({int? id, String? note}) => _res;
 }
 
 class Mutation$UserToggleFollow {
@@ -3776,6 +3802,15 @@ const documentNodeMutationUserToggleFollow = DocumentNode(
           defaultValue: DefaultValueNode(value: null),
           directives: [],
         ),
+        VariableDefinitionNode(
+          variable: VariableNode(name: NameNode(value: 'note')),
+          type: NamedTypeNode(
+            name: NameNode(value: 'String'),
+            isNonNull: false,
+          ),
+          defaultValue: DefaultValueNode(value: null),
+          directives: [],
+        ),
       ],
       directives: [],
       selectionSet: SelectionSetNode(
@@ -3787,6 +3822,10 @@ const documentNodeMutationUserToggleFollow = DocumentNode(
               ArgumentNode(
                 name: NameNode(value: 'userId'),
                 value: VariableNode(name: NameNode(value: 'id')),
+              ),
+              ArgumentNode(
+                name: NameNode(value: 'note'),
+                value: VariableNode(name: NameNode(value: 'note')),
               ),
             ],
             directives: [],

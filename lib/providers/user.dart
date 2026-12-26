@@ -38,6 +38,19 @@ class UserStreamProvider extends StreamNotifier<Fragment$ThisUser?> {
     if (user != null) state = AsyncData(user);
   }
 
+  Future<void> refreshCache() async {
+    final u = await gqlClient
+        .query(
+          GQLRequest(
+            viewerQuery,
+            parseData: Query$Viewer.fromJson,
+            fetchPolicy: .cacheOnly,
+          ),
+        )
+        .last;
+    if (u.parsedData != null) state = AsyncData(u.parsedData?.Viewer);
+  }
+
   void logout() {
     state = AsyncData(null);
   }
