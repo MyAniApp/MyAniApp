@@ -53,7 +53,7 @@ void main() async {
       'background-notifs',
       'simpleNotifsFetch',
       constraints: Constraints(networkType: NetworkType.connected),
-      existingWorkPolicy: .replace,
+      existingWorkPolicy: .update,
     );
 
     PushNotifications().init().then(

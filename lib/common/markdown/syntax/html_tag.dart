@@ -1,5 +1,7 @@
 import 'package:markdown/markdown.dart' as md;
 
+import 'link.dart';
+
 String normalizeAniListMarkup(String source) {
   final codeSpans = <String>[];
   source = _protectMarkdownCodeSpans(source, codeSpans);
@@ -17,7 +19,7 @@ String normalizeAniListMarkup(String source) {
     r'<\s*(/?)\s*(ol|ul|li|hr|center|h[1-6]|br|div)\b([^>]*)>',
     caseSensitive: false,
   );
-  final centerBlocks = RegExp(r'~~~([\s\S]*?)~~~');
+  final centerBlocks = RegExp(r'(~~~|\+\+\+)([\s\S]*?)\1');
   final output = StringBuffer();
   final listTypes = <String>[];
   final listNextNumbers = <int>[];
@@ -44,9 +46,16 @@ String normalizeAniListMarkup(String source) {
     return RegExp(r'^(?: {0,3}> ?)+').firstMatch(linePrefix)?.group(0) ?? '';
   }
 
+  bool isAtxHeaderLine(int index) {
+    final lineStart = index == 0 ? 0 : source.lastIndexOf('\n', index - 1) + 1;
+    return RegExp(
+      r'^ {0,3}#{1,6}',
+    ).hasMatch(source.substring(lineStart, index));
+  }
+
   source = source.replaceAllMapped(
     centerBlocks,
-    (match) => '<center>${match[1]}</center>',
+    (match) => '<center>${match[2]}</center>',
   );
 
   for (final match in blockTags.allMatches(source)) {
@@ -58,6 +67,10 @@ String normalizeAniListMarkup(String source) {
     final tag = match[2]!.toLowerCase();
     final attributes = match[3]!;
     final original = match[0]!;
+    if (tag == 'center' && isAtxHeaderLine(match.start)) {
+      continue;
+    }
+
     switch (tag) {
       case 'ol':
       case 'ul':
@@ -268,6 +281,29 @@ class HtmlInlineTagSyntax extends md.InlineSyntax {
   }
 }
 
+class HtmlImageSyntax extends md.InlineSyntax {
+  HtmlImageSyntax() : super(r'<img\b([^>]*)/?>', caseSensitive: false);
+
+  static final _attributePattern = RegExp(
+    r"""([a-zA-Z_:][\w:.-]*)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))""",
+    caseSensitive: false,
+  );
+
+  @override
+  bool onMatch(md.InlineParser parser, Match match) {
+    final image = md.Element.empty('img');
+    for (final attribute in _attributePattern.allMatches(match[1]!)) {
+      final name = attribute[1]!.toLowerCase();
+      if (name == 'src' || name == 'alt' || name == 'height') {
+        image.attributes[name] =
+            attribute[2] ?? attribute[3] ?? attribute[4] ?? '';
+      }
+    }
+    parser.addNode(image);
+    return true;
+  }
+}
+
 class HtmlBlockTagSyntax extends md.BlockSyntax {
   HtmlBlockTagSyntax();
 
@@ -334,7 +370,10 @@ class HtmlAnchorSyntax extends md.InlineSyntax {
       href == null ? 'span' : 'a',
       parser.document.parseInline(match[2]!),
     );
-    if (href != null) anchor.attributes['href'] = href;
+    if (href != null) {
+      anchor.attributes['href'] = href;
+      attachLinkToImages(anchor);
+    }
     parser.addNode(anchor);
     return true;
   }

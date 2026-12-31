@@ -1,3 +1,4 @@
+import 'package:flutter_hooks/flutter_hooks.dart' show useEffect;
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -23,6 +24,7 @@ import 'package:myaniapp/providers/list_settings.dart';
 import 'package:myaniapp/providers/user.dart';
 import 'package:myaniapp/routes.dart';
 import 'package:mygraphql/graphql.dart';
+import 'package:myaniapp/graphql/__gen/messages.graphql.dart';
 
 class HomeLoggedInOverviewTab extends HookConsumerWidget {
   const HomeLoggedInOverviewTab({super.key});
@@ -49,6 +51,10 @@ class HomeLoggedInOverviewTab extends HookConsumerWidget {
       appBar: AppBar(
         leading: const HomeLeadingIcon(),
         actions: [
+          IconButton(
+            onPressed: () => context.push(Routes.messages),
+            icon: const Icon(Icons.messenger),
+          ),
           IconButton(
             onPressed: () => context.push(Routes.notifications),
             icon: const Icon(Icons.notifications),

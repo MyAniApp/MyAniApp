@@ -1,5 +1,5 @@
-query UserSocials($id: Int!, $followersPage: Int, $followingPage: Int) {
-    followers: Page(page: $followersPage) {
+query UserFollowers($id: Int!, $page: Int) {
+    Page(page: $page) {
         pageInfo {
             ...PageInfo
         }
@@ -7,11 +7,25 @@ query UserSocials($id: Int!, $followersPage: Int, $followingPage: Int) {
             ...UserFragment
         }
     }
-    following: Page(page: $followingPage, perPage: 25) {
+}
+
+query UserFollowing($id: Int!, $page: Int) {
+    Page(page: $page, perPage: 25) {
         pageInfo {
             ...PageInfo
         }
         following(userId: $id, sort: USERNAME) {
+            ...UserFragment
+        }
+    }
+}
+
+query UserMutuals($id: Int!, $page: Int) {
+    Page(page: $page) {
+        pageInfo {
+            ...PageInfo
+        }
+        mutualFollowers(userId: $id, sort: USERNAME) {
             ...UserFragment
         }
     }

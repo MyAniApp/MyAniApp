@@ -6,7 +6,8 @@ import "package:myaniapp/common/image_viewer.dart";
 import "package:myaniapp/common/ink_well_image.dart";
 
 class AnilistImageSyntax extends md2.InlineSyntax {
-  AnilistImageSyntax() : super(r"(?:i|I)mg(\d+)?(%)?\(([^)]*)\)");
+  AnilistImageSyntax()
+    : super(r"img(\d+)?(%)?\(([^)]*)\)", caseSensitive: false);
 
   @override
   bool onMatch(md2.InlineParser parser, Match match) {
@@ -33,6 +34,10 @@ class AnilistImageSyntax extends md2.InlineSyntax {
 }
 
 class ImageBuilder extends MarkdownElementBuilder {
+  ImageBuilder({this.onTapLink});
+
+  final void Function(String text, String? href, String title)? onTapLink;
+
   @override
   Widget? visitElementAfterWithContext(
     BuildContext context,
@@ -47,10 +52,19 @@ class ImageBuilder extends MarkdownElementBuilder {
     final height = double.tryParse(
       element.attributes['height']?.replaceAll("px", "") ?? "",
     );
+    final linkHref = element.attributes['data-link-href'];
+    final linkTitle = element.attributes['data-link-title'] ?? '';
     // final heightPercent = element.attributes['heightPercent'];
     // return Text('dsfh');
     final key = UniqueKey();
     return InkWellImage(
+      onTap: linkHref == null
+          ? null
+          : () => onTapLink?.call(
+              element.attributes['alt'] ?? '',
+              linkHref,
+              linkTitle,
+            ),
       onLongPress: () => ImageViewer.showImage(context, src, tag: key),
       child: Hero(
         tag: key,

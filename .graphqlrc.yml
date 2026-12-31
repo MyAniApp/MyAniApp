@@ -1,0 +1,3 @@
+# .graphqlrc.yml or graphql.config.yml
+schema: './lib/graphql/schema.graphql'
+documents: 'lib/graphql/**/*.graphql'

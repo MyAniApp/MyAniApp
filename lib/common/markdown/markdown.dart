@@ -9,6 +9,8 @@ import 'package:myaniapp/common/ink_well_image.dart';
 import 'package:myaniapp/common/markdown/generator/image.dart';
 import 'package:myaniapp/common/markdown/generator/spoiler.dart';
 import 'package:myaniapp/common/markdown/syntax/html_tag.dart';
+import 'package:myaniapp/common/markdown/syntax/heading.dart';
+import 'package:myaniapp/common/markdown/syntax/link.dart';
 import 'package:myaniapp/common/markdown/syntax/loose_emphasis.dart';
 import 'package:myaniapp/common/markdown/syntax/user_mention.dart';
 import 'package:myaniapp/routes.dart';
@@ -50,13 +52,13 @@ class MarkdownWidget extends StatelessWidget {
       md2.DecodeHtmlSyntax(),
       HtmlAnchorSyntax(),
       AnilistImageSyntax(),
+      HtmlImageSyntax(),
       HtmlInlineTagSyntax(),
       UserMentionSyntax(),
-      md2.LinkSyntax(),
+      MarkdownLinkSyntax(),
       md2.AutolinkSyntax(),
       md2.LineBreakSyntax(),
-      md2.EmphasisSyntax.asterisk(),
-      md2.EmphasisSyntax.underscore(),
+      LooseEmphasisSyntax(),
       md2.StrikethroughSyntax(),
       md2.CodeSyntax(),
       md2.ImageSyntax(),
@@ -68,7 +70,7 @@ class MarkdownWidget extends StatelessWidget {
       const md2.FootnoteDefSyntax(),
       const md2.EmptyBlockSyntax(),
       const md2.SetextHeaderSyntax(),
-      const md2.HeaderSyntax(),
+      CustomHeaderSyntax(),
       const md2.CodeBlockSyntax(),
       const md2.BlockquoteSyntax(),
       const md2.HorizontalRuleSyntax(),
@@ -82,7 +84,9 @@ class MarkdownWidget extends StatelessWidget {
     final builders = {
       'center': CenterBuilder(),
       'spoiler': SpoilerBuilder(),
-      'img': ImageBuilder(),
+      'img': ImageBuilder(
+        onTapLink: (text, href, title) => onTapLink(context, text, href, title),
+      ),
     };
     final markdownData = normalizeMultilineSpoilers(
       normalizeAniListMarkup(data),

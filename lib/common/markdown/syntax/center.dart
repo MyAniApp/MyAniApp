@@ -1,7 +1,7 @@
 import 'package:markdown/markdown.dart';
 
 class CenterInlineSyntax extends InlineSyntax {
-  CenterInlineSyntax() : super(r"((?:~~~)|(?:```))([\s\S]+)(?:\1)");
+  CenterInlineSyntax() : super(r"((?:~~~)|(?:```)|(?:\+\+\+))([\s\S]+)(?:\1)");
 
   @override
   bool onMatch(InlineParser parser, Match match) {

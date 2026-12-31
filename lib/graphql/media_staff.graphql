@@ -1,6 +1,3 @@
-# import '/graphql/fragments/page_info.graphql'
-# import '/graphql/fragments/staff.graphql'
-
 query MediaStaff($mediaId: Int, $page: Int) {
   Media(id: $mediaId) {
     id

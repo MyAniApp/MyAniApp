@@ -104,11 +104,6 @@ class ThreadScreen extends HookConsumerWidget {
                       data: threadData!.body!,
                       selectable: true,
                     ),
-                    // child: () => MarkdownWidget.body(
-                    //   data: threadData!.body!,
-                    //   padding: const EdgeInsets.symmetric(horizontal: 8),
-                    //   selectable: true,
-                    // ),
                   ),
                   footer: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 8),
@@ -127,7 +122,7 @@ class ThreadScreen extends HookConsumerWidget {
                                   child: ActionChip(
                                     label: Text(cat!.name),
                                     onPressed: () => context.push(
-                                      Routes.forums(
+                                      Routes.forumsOverlay(
                                         ForumTabs.recent,
                                         category: cat.id,
                                       ),

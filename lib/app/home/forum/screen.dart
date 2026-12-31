@@ -41,11 +41,18 @@ final allCategories = [
 ];
 
 class ForumScreen extends StatefulWidget {
-  const ForumScreen({super.key, this.search, this.category, required this.tab});
+  const ForumScreen({
+    super.key,
+    this.search,
+    this.category,
+    required this.tab,
+    this.overlay = false,
+  });
 
   final String tab;
   final String? search;
   final int? category;
+  final bool overlay;
 
   @override
   State<ForumScreen> createState() => _ForumScreenState();
@@ -55,13 +62,18 @@ class _ForumScreenState extends State<ForumScreen> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   void goTo(ForumTabs tab, {int? category, String? search}) {
-    context.go(
-      Routes.forums(
-        category != null && tab == ForumTabs.overview ? ForumTabs.recent : tab,
-        search: search,
-        category: category,
-      ),
-    );
+    final targetTab = category != null && tab == ForumTabs.overview
+        ? ForumTabs.recent
+        : tab;
+    final location = widget.overlay
+        ? Routes.forumsOverlay(targetTab, search: search, category: category)
+        : Routes.forums(targetTab, search: search, category: category);
+
+    if (widget.overlay) {
+      context.replace(location);
+    } else {
+      context.go(location);
+    }
   }
 
   @override
@@ -121,6 +133,7 @@ class _ForumScreenState extends State<ForumScreen> {
                 crossAxisAlignment: .center,
                 spacing: 10,
                 children: [
+                  if (widget.overlay && context.canPop()) BackButton(),
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 130),
                     child: SheetDropdownMenu(

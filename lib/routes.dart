@@ -14,6 +14,7 @@ import 'package:myaniapp/app/login/anilist.screen.dart';
 import 'package:myaniapp/app/login/screen.dart';
 import 'package:myaniapp/app/login/token.screen.dart';
 import 'package:myaniapp/app/media/screen.dart';
+import 'package:myaniapp/app/messages/screen.dart';
 import 'package:myaniapp/app/notifications/screen.dart';
 import 'package:myaniapp/app/recommendations/screen.dart';
 import 'package:myaniapp/app/review/screen.dart';
@@ -93,17 +94,15 @@ final goRouter = GoRouter(
             GoRoute(path: "/dummy", builder: (context, state) => SizedBox()),
             GoRoute(
               path: Routes._forums,
-              builder: (context, state) => ForumScreen(
-                tab: state.pathParameters["tab"]!,
-                category: int.tryParse(
-                  state.uri.queryParameters["category"] ?? "",
-                ),
-                search: state.uri.queryParameters['search'],
-              ),
+              builder: (context, state) => _forumScreen(state),
             ),
           ],
         ),
       ],
+    ),
+    GoRoute(
+      path: Routes._forumsOverlay,
+      builder: (context, state) => _forumScreen(state, overlay: true),
     ),
     // i would use "StatefulShellRoute" but a path param cant be the initial path
     // and getting the data around all the branches is kinda weird
@@ -316,6 +315,10 @@ final goRouter = GoRouter(
       path: Routes.settings,
       builder: (context, state) => SettingsScreen(),
     ),
+    GoRoute(
+      path: Routes.messages,
+      builder: (context, state) => MessagesScreen(),
+    ),
   ],
 );
 
@@ -330,6 +333,14 @@ Widget parseIdOr404(String id, Widget Function(int id) builder) {
   }
 }
 
+ForumScreen _forumScreen(GoRouterState state, {bool overlay = false}) =>
+    ForumScreen(
+      tab: state.pathParameters["tab"]!,
+      category: int.tryParse(state.uri.queryParameters["category"] ?? ""),
+      search: state.uri.queryParameters['search'],
+      overlay: overlay,
+    );
+
 final class Routes {
   static String media(int id) =>
       _media.replaceFirst(":id", "$id").replaceFirst(":tab", "info");
@@ -342,7 +353,16 @@ final class Routes {
       .replaceFirst(":commentId", "$commentId");
   static String activity(int id) => _activity.replaceFirst(":id", "$id");
   static String forums(ForumTabs tab, {String? search, int? category}) =>
-      "${_forums.replaceFirst(":tab", tab.name)}?${[if (search?.isNotEmpty == true) "search=$search", if (category != null) "category=$category"].join("&")}";
+      _forumLocation(_forums, tab, search: search, category: category);
+  static String forumsOverlay(ForumTabs tab, {String? search, int? category}) =>
+      _forumLocation(_forumsOverlay, tab, search: search, category: category);
+  static String _forumLocation(
+    String path,
+    ForumTabs tab, {
+    String? search,
+    int? category,
+  }) =>
+      "${path.replaceFirst(":tab", tab.name)}?${[if (search?.isNotEmpty == true) "search=$search", if (category != null) "category=$category"].join("&")}";
   // static String searchStaff(String? search) =>
   //     "$_searchStaff${search != null ? "?search=$search" : ""}";
   // static String searchCharacter(String? search) =>
@@ -371,6 +391,7 @@ final class Routes {
   static String calendaer = "/calendar";
   static String settings = "/settings";
   static String search = "/search";
+  static String messages = "/messages";
 
   static final String _media = "/media/:id/:tab";
   static final String _review = "/review/:id";
@@ -380,6 +401,7 @@ final class Routes {
   static final String _threadComment = "/thread/:id/comment/:commentId";
   static final String _activity = "/activity/:id";
   static final String _forums = "/forums/:tab";
+  static final String _forumsOverlay = "/forums/overlay/:tab";
   static final String _auth = "/auth";
   static final String _searchStaff = "/search/staff";
   static final String _searchCharacter = "/search/character";

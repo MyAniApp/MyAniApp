@@ -182,10 +182,10 @@ class ActivityCard extends StatelessWidget {
       return Card(
         child: Comment(
           decoration: BoxDecoration(),
-          avatar: a.messenger!.avatar!.large!,
-          username: a.messenger!.name,
+          avatar: a.messenger?.avatar?.large ?? anilistDefaultImage,
+          username: a.messenger?.name ?? "Unknown",
           createdAt: a.createdAt,
-          body: HTMLWidget.body(data: a.message!, selectable: true),
+          body: MarkdownWidget.body(data: a.message!, selectable: true),
           footer: footer,
           collapsible: false,
           onTap: hasTap
@@ -194,6 +194,9 @@ class ActivityCard extends StatelessWidget {
                   extra: {"placeholder": a},
                 )
               : null,
+          badge: [
+            if (a.isPrivate == true) CommentBadge(text: ["Private"]),
+          ],
           onAvatarTap: () => context.push(
             Routes.user(a.messenger!.name),
             extra: {"placeholder": a.messenger},

@@ -1,0 +1,25 @@
+query SentMessages($messengerId: Int, $page: Int, $perPage: Int) {
+  Page(page: $page, perPage: $perPage) {
+    pageInfo {
+      ...PageInfo
+    }
+    activities(messengerId: $messengerId, type: MESSAGE, sort: ID_DESC) {
+      ... on MessageActivity {
+        ...MessageActivity
+      }
+    }
+  }
+}
+
+query ReceivedMessages($userId: Int, $page: Int, $perPage: Int) {
+  Page(page: $page, perPage: $perPage) {
+    pageInfo {
+      ...PageInfo
+    }
+    activities(userId: $userId, type: MESSAGE, sort: ID_DESC) {
+      ... on MessageActivity {
+        ...MessageActivity
+      }
+    }
+  }
+}

@@ -79,7 +79,8 @@ class CreateThread extends HookConsumerWidget {
                 ),
               ).then((t) {
                 if (t.parsedData?.saveThread?.id != null && context.mounted) {
-                  context.replace(Routes.thread(t.parsedData!.saveThread!.id));
+                  context.pop();
+                  context.push(Routes.thread(t.parsedData!.saveThread!.id));
                 }
               });
             },

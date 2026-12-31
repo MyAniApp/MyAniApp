@@ -1,6 +1,3 @@
-# import './media.graphql'
-# import './user.graphql'
-
 fragment ThreadFragment on Thread {
   id
   title

@@ -1,5 +1,3 @@
-# import './user.graphql'
-
 fragment MessageActivity on MessageActivity {
   id
   type

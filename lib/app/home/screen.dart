@@ -151,6 +151,11 @@ class Drawer extends ConsumerWidget {
           onTap: () => context.push(Routes.settings),
         ),
         ListTile(
+          leading: const Icon(Icons.messenger),
+          title: const Text("Messages"),
+          onTap: () => context.push(Routes.messages),
+        ),
+        ListTile(
           onTap: () => showAboutDialog(
             context: context,
             applicationVersion: ref.read(appInfoProvider).version,

@@ -10,7 +10,6 @@ import 'package:myaniapp/constants.dart';
 import 'package:myaniapp/extensions.dart';
 import 'package:myaniapp/graphql/__gen/user.graphql.dart';
 import 'package:myaniapp/graphql/__gen/schema.graphql.dart';
-import 'package:myaniapp/providers/user.dart';
 import 'package:myaniapp/routes.dart';
 
 class UserInfoTab extends ConsumerWidget {
@@ -23,7 +22,7 @@ class UserInfoTab extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.all(0),
       children: [
-        if (user.about != null || ref.read(userProvider).value?.id == user.id)
+        if (user.about != null)
           Container(
             constraints: const BoxConstraints(maxHeight: 250),
             margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),

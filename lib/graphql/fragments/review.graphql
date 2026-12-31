@@ -1,5 +1,3 @@
-# import '/graphql/fragments/user.graphql'
-
 fragment ReviewFragment on Review {
   id
   rating
