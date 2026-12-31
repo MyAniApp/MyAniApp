@@ -38,14 +38,13 @@ dependencies:
   hive_ce: ^2.11.3
   hive_ce_flutter: ^2.3.1
   material_ui: any
-  flutter_markdown_plus:
-    path: "./packages/flutter_markdown_plus"
   workmanager: ^0.10.10
   timeago: ^3.7.1
   hyper_render: ^1.14.1
   flutter_widget_from_html_core: ^0.17.4
   cached_network_image_ce: ^4.14.0
   material_hooks: ^0.1.0
+  flutter_markdown_plus: ^2.0.2
 dev_dependencies:
   graphql_codegen: ^3.0.0
   flutter_test:

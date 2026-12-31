@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart' as md3;
 import 'package:go_router/go_router.dart';
 import "package:markdown/markdown.dart" as md2;
+import 'package:material_ui/material_ui.dart';
 import 'package:myaniapp/common/cached_image.dart';
 import 'package:myaniapp/common/dialogs/confirmation.dart';
 import 'package:myaniapp/common/image_viewer.dart';
@@ -43,10 +43,11 @@ class MarkdownWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final styleSheet = md3.MarkdownStyleSheet.fromTheme(Theme.of(context))
-      ..styles['u'] = Theme.of(
-        context,
-      ).textTheme.bodyMedium?.copyWith(decoration: TextDecoration.underline);
+    final styleSheet =
+        md3.MarkdownStyleSheet.fromMaterialUiTheme(Theme.of(context))
+          ..styles['u'] = Theme.of(context).textTheme.bodyMedium?.copyWith(
+            decoration: TextDecoration.underline,
+          );
     final inlineSyntaxes = [
       SpoilerSyntax(),
       md2.DecodeHtmlSyntax(),
@@ -103,8 +104,6 @@ class MarkdownWidget extends StatelessWidget {
           blockSyntaxes: blockSyntaxes,
           inlineSyntaxes: inlineSyntaxes,
           extensionSet: md2.ExtensionSet.gitHubFlavored,
-          withDefaultBlockSyntaxes: false,
-          withDefaultInlineSyntaxes: false,
           builders: builders,
           onTapLink: (text, href, title) =>
               onTapLink(context, text, href, title),
@@ -121,8 +120,6 @@ class MarkdownWidget extends StatelessWidget {
       blockSyntaxes: blockSyntaxes,
       inlineSyntaxes: inlineSyntaxes,
       extensionSet: md2.ExtensionSet.gitHubFlavored,
-      withDefaultBlockSyntaxes: false,
-      withDefaultInlineSyntaxes: false,
       builders: builders,
       onTapLink: (text, href, title) => onTapLink(context, text, href, title),
     );

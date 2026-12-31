@@ -27,6 +27,7 @@ String normalizeAniListMarkup(String source) {
   var position = 0;
   var endsWithNewline = true;
   var quotePrefix = '';
+  final listHasItems = <bool>[];
 
   void write(String value) {
     output.write(value);
@@ -79,9 +80,16 @@ String normalizeAniListMarkup(String source) {
           if (listTypes.isNotEmpty) {
             listTypes.removeLast();
             listNextNumbers.removeLast();
+            listHasItems.removeLast();
           }
         } else {
+          while (listHasItems.isNotEmpty && !listHasItems.last) {
+            listTypes.removeLast();
+            listNextNumbers.removeLast();
+            listHasItems.removeLast();
+          }
           listTypes.add(tag);
+          listHasItems.add(false);
           final startMatch = tag == 'ol'
               ? RegExp(
                   r'''(?:^|\s)start\s*=\s*(?:"(\d+)"|'(\d+)'|(\d+))''',
@@ -102,6 +110,9 @@ String normalizeAniListMarkup(String source) {
       case 'li':
         newline();
         if (!closing) {
+          if (listHasItems.isNotEmpty) {
+            listHasItems[listHasItems.length - 1] = true;
+          }
           final depth = listTypes.isNotEmpty ? listTypes.length - 1 : 0;
           var marker = '- ';
           if (listTypes.isNotEmpty && listTypes.last == 'ol') {
